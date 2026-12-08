@@ -1,0 +1,399 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-90ab-caballerito001",
+    "name": "Hospedaje Caballerito — API REST",
+    "description": "Colección oficial de endpoints REST para Hospedaje Caballerito (Logroño, Morona Santiago, Ecuador). Ejecuta primero '01. Salud y Público -> Disponibilidad' y '02. Autenticación -> 1) Obtener CSRF Token + 2) Login SuperAdmin' para poblar automáticamente las variables y cookies de sesión.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "01. Salud y Público",
+      "item": [
+        {
+          "name": "Health Check (App + PostgreSQL)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "Consultar Disponibilidad y Extras",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.rooms && data.rooms.length > 0) {",
+                  "  const available = data.rooms.find(r => r.isAvailable) || data.rooms[0];",
+                  "  pm.environment.set('roomTypeId', available.id);",
+                  "}",
+                  "if (data.extras && data.extras.length > 0) {",
+                  "  pm.environment.set('extraServiceId', data.extras[0].id);",
+                  "}",
+                  "pm.test('Disponibilidad responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/availability?checkIn={{checkIn}}&checkOut={{checkOut}}&adults=2&children=0&rooms=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "availability"],
+              "query": [
+                { "key": "checkIn", "value": "{{checkIn}}" },
+                { "key": "checkOut", "value": "{{checkOut}}" },
+                { "key": "adults", "value": "2" },
+                { "key": "children", "value": "0" },
+                { "key": "rooms", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Validar Cupón (AMAZONIA10)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"AMAZONIA10\",\n  \"amount\": 150\n}"
+            },
+            "url": "{{baseUrl}}/api/coupons/validate"
+          }
+        },
+        {
+          "name": "Suscribir Newsletter (LOPDP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"viajero.amazonia@ejemplo.ec\",\n  \"consent\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/public/newsletter"
+          }
+        },
+        {
+          "name": "Registrar Lista de Espera",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestName\": \"María Loja\",\n  \"guestEmail\": \"maria.loja@ejemplo.ec\",\n  \"guestPhone\": \"+593991234567\",\n  \"checkIn\": \"2027-05-01\",\n  \"checkOut\": \"2027-05-03\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"notes\": \"Preferencia vista al jardín amazónico\"\n}"
+            },
+            "url": "{{baseUrl}}/api/waitlist"
+          }
+        },
+        {
+          "name": "Exportar Feed iCal (.ics)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/ical/{{icalToken}}.ics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Autenticación y Cuenta",
+      "item": [
+        {
+          "name": "1) Obtener CSRF Token (Auth.js)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.csrfToken) pm.environment.set('csrfToken', data.csrfToken);",
+                  "pm.test('CSRF obtenido', () => pm.expect(data.csrfToken).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/csrf"
+          }
+        },
+        {
+          "name": "2) Login Credenciales (SuperAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrfToken", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "email", "value": "{{adminEmail}}", "type": "text" },
+                { "key": "password", "value": "{{adminPassword}}", "type": "text" },
+                { "key": "json", "value": "true", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/auth/callback/credentials"
+          }
+        },
+        {
+          "name": "Consultar Sesión Actual",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/session"
+          }
+        },
+        {
+          "name": "Registrar Nuevo Huésped",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Guamán\",\n  \"email\": \"carlos.guaman@ejemplo.ec\",\n  \"password\": \"Caballerito2026!\",\n  \"phone\": \"+593987654321\",\n  \"documentType\": \"CEDULA\",\n  \"documentNumber\": \"1400123456\",\n  \"consentAccepted\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Solicitar Recuperación de Contraseña",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{guestEmail}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/forgot-password"
+          }
+        },
+        {
+          "name": "Configurar 2FA TOTP (QR + Secreto)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/2fa/setup"
+          }
+        },
+        {
+          "name": "Mi Cuenta — Obtener Perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/account/profile"
+          }
+        },
+        {
+          "name": "Cerrar Todas las Sesiones",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/logout-all"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Reservas, Pagos y Facturación",
+      "item": [
+        {
+          "name": "Crear Reserva Atómica ($transaction)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.reservation && data.reservation.code) {",
+                  "  pm.environment.set('reservationCode', data.reservation.code);",
+                  "}",
+                  "pm.test('Reserva creada', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomTypeId\": \"{{roomTypeId}}\",\n  \"roomsCount\": 1,\n  \"checkIn\": \"{{checkIn}}\",\n  \"checkOut\": \"{{checkOut}}\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"couponCode\": \"AMAZONIA10\",\n  \"guest\": {\n    \"firstName\": \"Andrés\",\n    \"lastName\": \"Mendoza\",\n    \"email\": \"andres.postman@ejemplo.ec\",\n    \"phone\": \"+593991112233\",\n    \"documentType\": \"CEDULA\",\n    \"documentNumber\": \"0109876543\",\n    \"city\": \"Cuenca\",\n    \"country\": \"Ecuador\"\n  },\n  \"specialRequests\": \"Llegada alrededor de las 15:00\"\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations"
+          }
+        },
+        {
+          "name": "Listar Mis Reservas (Autenticado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations"
+          }
+        },
+        {
+          "name": "Consultar Reserva por Código",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{reservationCode}}"
+          }
+        },
+        {
+          "name": "Descargar Comprobante Reserva PDF + QR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{reservationCode}}/pdf"
+          }
+        },
+        {
+          "name": "Procesar Pago (PayPhone / Stripe / Transferencia)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.invoice && data.invoice.id) {",
+                  "  pm.environment.set('invoiceId', data.invoice.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservationCode\": \"{{reservationCode}}\",\n  \"provider\": \"PAYPHONE\",\n  \"paymentMode\": \"FULL\"\n}"
+            },
+            "url": "{{baseUrl}}/api/payments/checkout"
+          }
+        },
+        {
+          "name": "Descargar Factura Secuencial PDF (SRI)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/invoices/{{invoiceId}}/pdf"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Chatbot IA y WhatsApp",
+      "item": [
+        {
+          "name": "Enviar Mensaje al Chatbot IA",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionKey\": \"{{chatSessionKey}}\",\n  \"action\": \"MESSAGE\",\n  \"message\": \"¿Cuáles son sus habitaciones disponibles y precios?\",\n  \"currentPage\": \"/\"\n}"
+            },
+            "url": "{{baseUrl}}/api/chat"
+          }
+        },
+        {
+          "name": "Historial del Chat por SessionKey",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/chat?sessionKey={{chatSessionKey}}"
+          }
+        },
+        {
+          "name": "Verificación Webhook WhatsApp Cloud API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=caballerito_whatsapp_verify_2026&hub.challenge=123456"
+          }
+        },
+        {
+          "name": "Bandeja Admin Live Chat / WhatsApp",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/chat"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Panel Administrativo (Requiere Login Admin)",
+      "item": [
+        {
+          "name": "Dashboard KPIs (Ocupación, ADR, RevPAR)",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/overview" }
+        },
+        {
+          "name": "Listar Reservas y Timeline",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/reservations" }
+        },
+        {
+          "name": "Listar Habitaciones e iCal",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/rooms" }
+        },
+        {
+          "name": "Listar Tarifas, Temporadas y Cupones",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/rates" }
+        },
+        {
+          "name": "CRM Huéspedes y Fidelidad",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/guests" }
+        },
+        {
+          "name": "Pagos, Caja, Facturas y Reembolsos",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/payments" }
+        },
+        {
+          "name": "Housekeeping y Tickets Mantenimiento",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/housekeeping" }
+        },
+        {
+          "name": "Servicios Extra y Consumos",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/services" }
+        },
+        {
+          "name": "Contenido (Reseñas, Blog, FAQs, Plantillas)",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/content" }
+        },
+        {
+          "name": "Usuarios y Bitácora de Auditoría",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/users" }
+        },
+        {
+          "name": "Matriz de Permisos por Rol (RBAC)",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/roles" }
+        },
+        {
+          "name": "Configuración Global del Hotel",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/settings" }
+        },
+        {
+          "name": "Exportar Reporte Reservas (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/reports/export?type=reservations&format=csv"
+          }
+        }
+      ]
+    }
+  ]
+}
