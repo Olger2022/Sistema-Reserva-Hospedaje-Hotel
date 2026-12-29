@@ -88,8 +88,8 @@ docker compose --profile pgadmin up -d
 ```
 
 - **URL de ejecución web (Docker)**: `http://localhost:3000`
-- **PostgreSQL (Docker)**: `postgresql://postgres:caballerito_pg_password@localhost:5433/hospedaje_caballerito?schema=public`
-- **pgAdmin 4**: `http://localhost:5050` (servidores registrados en grupo **Hospedaje Caballerito**: Docker Local `caballerito_postgres:5432` y Supabase Cloud `db.hhhesgncvvrugxosynja.supabase.co:5432`; definición versionada en [`pgadmin/servers.json`](./pgadmin/servers.json))
+- **PostgreSQL 17 (Docker)**: contenedor `caballerito` (`--restart always`) → `postgresql://caballerito:caballerito@localhost:5433/reservas-caballerito?schema=public`
+- **pgAdmin 4**: `http://localhost:5050` (servidores registrados en grupo **Hospedaje Caballerito**: Docker Local `caballerito:5432` / BD `reservas-caballerito` y Supabase Cloud `db.hhhesgncvvrugxosynja.supabase.co:5432`; definición versionada en [`pgadmin/servers.json`](./pgadmin/servers.json))
 - **Supabase (Producción)**: `https://hhhesgncvvrugxosynja.supabase.co` (41 tablas migradas con RLS habilitado y datos iniciales sincronizados; migración Prisma en [`prisma/migrations/`](./prisma/migrations/))
 - **Vercel (Producción)**: configurado con [`vercel.json`](./vercel.json), `postinstall: prisma generate`, y variables `DATABASE_URL` (Transaction Pooler) + `DIRECT_URL` (Direct/Session) + `AUTH_SECRET` + `AUTH_URL` + `NEXT_PUBLIC_APP_URL`.
 

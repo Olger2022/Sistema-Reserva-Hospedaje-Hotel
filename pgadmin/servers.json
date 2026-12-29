@@ -3,12 +3,12 @@
     "1": {
       "Name": "Hospedaje Caballerito (Docker Local)",
       "Group": "Hospedaje Caballerito",
-      "Host": "caballerito_postgres",
+      "Host": "caballerito",
       "Port": 5432,
-      "MaintenanceDB": "hospedaje_caballerito",
-      "Username": "postgres",
+      "MaintenanceDB": "reservas-caballerito",
+      "Username": "caballerito",
       "SSLMode": "prefer",
-      "Comment": "PostgreSQL 16 local en Docker (puerto host 5433 -> 5432 interno)"
+      "Comment": "PostgreSQL 17 oficial en Docker (contenedor: caballerito, puerto host 5433 -> 5432 interno)"
     },
     "2": {
       "Name": "Hospedaje Caballerito (Supabase Cloud)",

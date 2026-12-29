@@ -1,22 +1,22 @@
 services:
   db:
-    image: postgres:16-alpine
-    container_name: caballerito_postgres
-    restart: unless-stopped
+    image: postgres:17
+    container_name: caballerito
+    restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: caballerito_pg_password
-      POSTGRES_DB: hospedaje_caballerito
+      POSTGRES_USER: caballerito
+      POSTGRES_PASSWORD: caballerito
+      POSTGRES_DB: reservas-caballerito
     ports:
       - "5433:5432"
     volumes:
-      - pg_data:/var/lib/postgresql/data
+      - caballerito_pg17_data:/var/lib/postgresql/data
       - ./backups:/backups
     networks:
       - default
       - postgres-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d hospedaje_caballerito"]
+      test: ["CMD-SHELL", "pg_isready -U caballerito -d reservas-caballerito"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -24,14 +24,14 @@ services:
   web:
     build: .
     container_name: caballerito_web
-    restart: unless-stopped
+    restart: always
     ports:
       - "3000:3000"
     env_file:
       - .env
     environment:
-      DATABASE_URL: "postgresql://postgres:caballerito_pg_password@db:5432/hospedaje_caballerito?schema=public"
-      DIRECT_URL: "postgresql://postgres:caballerito_pg_password@db:5432/hospedaje_caballerito?schema=public"
+      DATABASE_URL: "postgresql://caballerito:caballerito@caballerito:5432/reservas-caballerito?schema=public"
+      DIRECT_URL: "postgresql://caballerito:caballerito@caballerito:5432/reservas-caballerito?schema=public"
       NEXT_PUBLIC_APP_URL: "http://localhost:3000"
       AUTH_URL: "http://localhost:3000"
     depends_on:
@@ -69,5 +69,6 @@ networks:
     name: postgres-net
 
 volumes:
-  pg_data:
+  caballerito_pg17_data:
+    external: true
   pgadmin_caballerito_data:
