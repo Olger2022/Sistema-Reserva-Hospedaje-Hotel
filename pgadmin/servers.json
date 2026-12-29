@@ -13,12 +13,12 @@
     "2": {
       "Name": "Hospedaje Caballerito (Supabase Cloud)",
       "Group": "Hospedaje Caballerito",
-      "Host": "db.hhhesgncvvrugxosynja.supabase.co",
+      "Host": "aws-1-us-west-2.pooler.supabase.com",
       "Port": 5432,
       "MaintenanceDB": "postgres",
-      "Username": "postgres",
+      "Username": "caballerito_app.hhhesgncvvrugxosynja",
       "SSLMode": "require",
-      "Comment": "Base de datos en produccion Supabase (https://hhhesgncvvrugxosynja.supabase.co)"
+      "Comment": "Base de datos en produccion Supabase Session Pooler IPv4 (https://hhhesgncvvrugxosynja.supabase.co)"
     }
   }
 }
