@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { checkRolePermission } from "@/lib/auth/rbac";
 import { createAtomicReservation } from "@/lib/booking/reservation-service";
 import { logAudit } from "@/lib/audit";
+import { normalizarBusqueda } from "@/lib/utils";
 
 export async function GET(req: Request) {
   const session = await auth();
@@ -14,7 +15,8 @@ export async function GET(req: Request) {
 
   const { searchParams } = new URL(req.url);
   const status = searchParams.get("status");
-  const q = searchParams.get("q")?.trim();
+  const rawQ = searchParams.get("q")?.trim();
+  const q = rawQ ? normalizarBusqueda(rawQ) : "";
 
   const [reservations, rooms, roomTypes] = await Promise.all([
     prisma.reservation.findMany({
@@ -23,10 +25,11 @@ export async function GET(req: Request) {
         ...(q
           ? {
               OR: [
-                { code: { contains: q } },
-                { guest: { firstName: { contains: q } } },
-                { guest: { lastName: { contains: q } } },
-                { guest: { email: { contains: q } } },
+                { code: { contains: q, mode: "insensitive" } },
+                { guest: { firstName: { contains: q, mode: "insensitive" } } },
+                { guest: { lastName: { contains: q, mode: "insensitive" } } },
+                { guest: { email: { contains: q, mode: "insensitive" } } },
+                { rooms: { some: { room: { number: { contains: q, mode: "insensitive" } } } } },
               ],
             }
           : {}),

@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency, formatDateEC } from "@/lib/utils";
+import { coincideBusqueda, formatCurrency, formatDateEC } from "@/lib/utils";
 import { traducirCanalReserva, traducirEstadoReserva } from "@/lib/estados-es";
 import type { ReservaAdministracion } from "./tipos-reservas-admin";
 
@@ -167,6 +167,21 @@ export function TablaReservas({
     columns: columnas,
     state: { globalFilter: filtroGlobal },
     onGlobalFilterChange: alCambiarFiltroGlobal,
+    globalFilterFn: (row, _columnId, filterValue) => {
+      const r = row.original;
+      return coincideBusqueda(
+        [
+          r.code,
+          r.guest.firstName,
+          r.guest.lastName,
+          r.guest.email,
+          traducirCanalReserva(r.source),
+          traducirEstadoReserva(r.status),
+          ...r.rooms.flatMap((rm) => [rm.room.number, rm.roomType.name]),
+        ],
+        String(filterValue ?? "")
+      );
+    },
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
   });
@@ -177,7 +192,7 @@ export function TablaReservas({
         <div className="relative w-full sm:max-w-xs">
           <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
           <Input
-            placeholder="Buscar codigo o huesped..."
+            placeholder="Buscar codigo, huesped o habitacion..."
             value={filtroGlobal}
             onChange={(e) => alCambiarFiltroGlobal(e.target.value)}
             className="pl-9"
@@ -194,6 +209,7 @@ export function TablaReservas({
           <option value="CHECKED_IN">En estadia</option>
           <option value="CHECKED_OUT">Finalizadas</option>
           <option value="CANCELLED">Canceladas</option>
+          <option value="NO_SHOW">No se presento</option>
         </Select>
       </CardHeader>
       <CardContent className="overflow-x-auto">

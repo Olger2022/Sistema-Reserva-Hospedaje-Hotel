@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { Shield, Plus, Activity } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Shield, Plus, Activity, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { formatDateEC } from "@/lib/utils";
+import { coincideBusqueda, formatDateEC } from "@/lib/utils";
 import { traducirModuloSistema } from "@/lib/estados-es";
 
 interface RoleMatrixItem {
@@ -31,6 +31,27 @@ export default function AdminUsersPage() {
 
   const [newUser, setNewUser] = useState({ name: "", email: "", roleId: "" });
   const [msg, setMsg] = useState<string | null>(null);
+  const [busquedaUsr, setBusquedaUsr] = useState("");
+  const [filtroRol, setFiltroRol] = useState("ALL");
+  const [filtroModuloAudit, setFiltroModuloAudit] = useState("ALL");
+
+  const usuariosFiltrados = useMemo(
+    () =>
+      users.filter((u) => {
+        if (filtroRol !== "ALL" && u.role?.id !== filtroRol) return false;
+        return coincideBusqueda([u.name, u.email, u.role?.name], busquedaUsr);
+      }),
+    [users, busquedaUsr, filtroRol]
+  );
+
+  const logsFiltrados = useMemo(
+    () =>
+      auditLogs.filter((l) => {
+        if (filtroModuloAudit !== "ALL" && l.module !== filtroModuloAudit) return false;
+        return coincideBusqueda([l.action, l.module, l.details, l.user?.name, l.ipAddress], busquedaUsr);
+      }),
+    [auditLogs, busquedaUsr, filtroModuloAudit]
+  );
 
   const applyUsersData = useCallback((
     uData: {
@@ -130,37 +151,62 @@ export default function AdminUsersPage() {
 
       {/* Users */}
       <Card>
-        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <CardTitle className="text-base">Personal y Usuarios ({users.length})</CardTitle>
-          <form onSubmit={createUser} className="flex flex-wrap gap-2">
-            <Input
-              required
-              placeholder="Nombre"
-              value={newUser.name}
-              onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-              className="w-36"
-            />
-            <Input
-              required
-              type="email"
-              placeholder="correo@hotel.com"
-              value={newUser.email}
-              onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-              className="w-44"
-            />
+        <CardHeader className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <CardTitle className="text-base">
+              Personal y Usuarios ({usuariosFiltrados.length} de {users.length})
+            </CardTitle>
+            <form onSubmit={createUser} className="flex flex-wrap gap-2">
+              <Input
+                required
+                placeholder="Nombre"
+                value={newUser.name}
+                onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
+                className="w-36"
+              />
+              <Input
+                required
+                type="email"
+                placeholder="correo@hotel.com"
+                value={newUser.email}
+                onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                className="w-44"
+              />
+              <Select
+                value={newUser.roleId}
+                onChange={(e) => setNewUser({ ...newUser, roleId: e.target.value })}
+                className="w-40"
+              >
+                {roles.map((r) => (
+                  <option key={r.id} value={r.id}>{r.name}</option>
+                ))}
+              </Select>
+              <Button type="submit" size="sm">
+                <Plus className="h-4 w-4" /> Crear
+              </Button>
+            </form>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <div className="relative w-full sm:w-56">
+              <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+              <Input
+                placeholder="Buscar usuario, correo o accion..."
+                value={busquedaUsr}
+                onChange={(e) => setBusquedaUsr(e.target.value)}
+                className="pl-9"
+              />
+            </div>
             <Select
-              value={newUser.roleId}
-              onChange={(e) => setNewUser({ ...newUser, roleId: e.target.value })}
-              className="w-40"
+              value={filtroRol}
+              onChange={(e) => setFiltroRol(e.target.value)}
+              className="w-full sm:w-48"
             >
+              <option value="ALL">Todos los roles</option>
               {roles.map((r) => (
                 <option key={r.id} value={r.id}>{r.name}</option>
               ))}
             </Select>
-            <Button type="submit" size="sm">
-              <Plus className="h-4 w-4" /> Crear
-            </Button>
-          </form>
+          </div>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-sm text-left">
@@ -173,7 +219,7 @@ export default function AdminUsersPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60">
-              {users.map((u) => (
+              {usuariosFiltrados.map((u) => (
                 <tr key={u.id}>
                   <td className="py-2.5 pr-4">
                     <p className="font-bold">{u.name}</p>
@@ -247,13 +293,23 @@ export default function AdminUsersPage() {
 
       {/* Audit Log */}
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <CardTitle className="text-base flex items-center gap-2">
-            <Activity className="h-4 w-4 text-primary" /> Bitacora de Auditoria
+            <Activity className="h-4 w-4 text-primary" /> Bitacora de Auditoria ({logsFiltrados.length})
           </CardTitle>
+          <Select
+            value={filtroModuloAudit}
+            onChange={(e) => setFiltroModuloAudit(e.target.value)}
+            className="w-full sm:w-44"
+          >
+            <option value="ALL">Todos los modulos</option>
+            {Array.from(new Set(auditLogs.map((l) => l.module))).map((m) => (
+              <option key={m} value={m}>{traducirModuloSistema(m)}</option>
+            ))}
+          </Select>
         </CardHeader>
         <CardContent className="space-y-2 text-xs max-h-80 overflow-y-auto">
-          {auditLogs.map((log) => (
+          {logsFiltrados.map((log) => (
             <div key={log.id} className="flex justify-between border-b border-border/50 pb-1.5">
               <div>
                 <span className="font-bold text-primary">{log.action}</span> ({log.module}) —{" "}

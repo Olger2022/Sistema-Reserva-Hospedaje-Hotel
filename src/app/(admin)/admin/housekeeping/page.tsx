@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { Sparkles, Wrench, CheckCircle2, Plus } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Sparkles, Wrench, CheckCircle2, Plus, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { coincideBusqueda } from "@/lib/utils";
 import {
   traducirEstadoHabitacion,
   traducirEstadoLimpieza,
@@ -23,6 +24,41 @@ export default function AdminHousekeepingPage() {
   const [taskAssignee, setTaskAssignee] = useState("");
   const [ticketRoomId, setTicketRoomId] = useState("");
   const [ticketTitle, setTicketTitle] = useState("");
+  const [busquedaHk, setBusquedaHk] = useState("");
+  const [filtroLimpieza, setFiltroLimpieza] = useState("ALL");
+  const [filtroEstadoTarea, setFiltroEstadoTarea] = useState("ALL");
+
+  const habitacionesFiltradas = useMemo(
+    () =>
+      rooms.filter((rm) => {
+        if (filtroLimpieza !== "ALL" && rm.cleaningStatus !== filtroLimpieza) return false;
+        return coincideBusqueda(
+          [rm.number, rm.roomType.name, traducirEstadoLimpieza(rm.cleaningStatus), traducirEstadoHabitacion(rm.status)],
+          busquedaHk
+        );
+      }),
+    [rooms, busquedaHk, filtroLimpieza]
+  );
+
+  const tareasFiltradas = useMemo(
+    () =>
+      tasks.filter((t) => {
+        if (filtroEstadoTarea !== "ALL" && t.status !== filtroEstadoTarea) return false;
+        return coincideBusqueda(
+          [t.room.number, t.assignedTo?.name, t.notes, traducirTipoTareaLimpieza(t.taskType), traducirEstadoOperativo(t.status)],
+          busquedaHk
+        );
+      }),
+    [tasks, busquedaHk, filtroEstadoTarea]
+  );
+
+  const ticketsFiltrados = useMemo(
+    () =>
+      tickets.filter((tk) =>
+        coincideBusqueda([tk.room?.number, tk.title, traducirEstadoOperativo(tk.status)], busquedaHk)
+      ),
+    [tickets, busquedaHk]
+  );
 
   const applyHousekeepingData = useCallback((data: {
     rooms?: typeof rooms;
@@ -93,18 +129,52 @@ export default function AdminHousekeepingPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-primary" /> Limpieza y Mantenimiento
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Control de estado de limpieza por habitacion, tareas asignadas e incidencias tecnicas.
-        </p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold flex items-center gap-2">
+            <Sparkles className="h-6 w-6 text-primary" /> Limpieza y Mantenimiento
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Control de estado de limpieza por habitacion, tareas asignadas e incidencias tecnicas.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <div className="relative w-full sm:w-52">
+            <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+            <Input
+              placeholder="Buscar hab., responsable..."
+              value={busquedaHk}
+              onChange={(e) => setBusquedaHk(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Select
+            value={filtroLimpieza}
+            onChange={(e) => setFiltroLimpieza(e.target.value)}
+            className="w-full sm:w-40"
+          >
+            <option value="ALL">Limpieza: Todas</option>
+            <option value="CLEAN">Limpia</option>
+            <option value="DIRTY">Sucia</option>
+            <option value="INSPECTING">En revision</option>
+          </Select>
+          <Select
+            value={filtroEstadoTarea}
+            onChange={(e) => setFiltroEstadoTarea(e.target.value)}
+            className="w-full sm:w-40"
+          >
+            <option value="ALL">Tareas: Todas</option>
+            <option value="PENDING">Pendiente</option>
+            <option value="IN_PROGRESS">En progreso</option>
+            <option value="COMPLETED">Completada</option>
+            <option value="VERIFIED">Verificada</option>
+          </Select>
+        </div>
       </div>
 
       {/* Room Cleaning Matrix */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        {rooms.map((rm) => (
+        {habitacionesFiltradas.map((rm) => (
           <Card key={rm.id} className="p-4 space-y-2">
             <div className="flex justify-between items-center">
               <span className="font-extrabold">Hab. #{rm.number}</span>
@@ -142,7 +212,7 @@ export default function AdminHousekeepingPage() {
             </form>
 
             <div className="space-y-2 text-xs">
-              {tasks.map((t) => (
+              {tareasFiltradas.map((t) => (
                 <div key={t.id} className="flex items-center justify-between border-b border-border/50 pb-2">
                   <div>
                     <p className="font-bold">
@@ -195,7 +265,7 @@ export default function AdminHousekeepingPage() {
             </form>
 
             <div className="space-y-2 text-xs">
-              {tickets.map((tk) => (
+              {ticketsFiltrados.map((tk) => (
                 <div key={tk.id} className="flex items-center justify-between border-b border-border/50 pb-2">
                   <div>
                     <p className="font-bold">

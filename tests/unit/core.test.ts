@@ -10,7 +10,7 @@ import { generateTotpSecret, verifyTotpCode } from "@/lib/auth/totp";
 import { generateSriAccessKey } from "@/lib/payments/invoice";
 import { parseIcalText } from "@/lib/booking/ical";
 import { isEcuadorHolidayOrWeekend } from "@/lib/booking/pricing";
-import { normalizeWhatsAppLink, diffNights } from "@/lib/utils";
+import { normalizeWhatsAppLink, diffNights, normalizarBusqueda, coincideBusqueda } from "@/lib/utils";
 
 describe("Seguridad y Cifrado", () => {
   it("valida politica de contraseña segura", () => {
@@ -94,5 +94,15 @@ describe("WhatsApp Helper", () => {
     const url = normalizeWhatsAppLink("+593961167612", "Hola Hospedaje Caballerito");
     expect(url).toContain("https://wa.me/593961167612?text=");
     expect(crypto.createHash("sha256").update(url).digest("hex")).toHaveLength(64);
+  });
+});
+
+describe("Filtros y Busqueda Normalizada", () => {
+  it("normaliza tildes y mayusculas conservando la ñ", () => {
+    expect(normalizarBusqueda("Habitacion Amazonica Logroño")).toBe("habitacion amazonica logroño");
+    expect(normalizarBusqueda("Sofía Pérez")).toBe("sofia perez");
+    expect(coincideBusqueda(["Suite Amazonica Caballerito", "301"], "amazónica")).toBe(true);
+    expect(coincideBusqueda(["Cabaña Familiar Rio Upano"], "cabaña")).toBe(true);
+    expect(coincideBusqueda(["Habitacion Doble"], "suite")).toBe(false);
   });
 });

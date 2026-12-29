@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { FileText, Star, Plus, MessageSquare } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { FileText, Star, Plus, MessageSquare, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input, Textarea } from "@/components/ui/input";
+import { Input, Select, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { coincideBusqueda } from "@/lib/utils";
 import { traducirEstadoResena } from "@/lib/estados-es";
 
 export default function AdminContentPage() {
@@ -17,6 +18,27 @@ export default function AdminContentPage() {
   const [blogForm, setBlogForm] = useState({ title: "", category: "Turismo Amazonico", content: "" });
   const [faqForm, setFaqForm] = useState({ question: "", answer: "" });
   const [replyText, setReplyText] = useState<Record<string, string>>({});
+  const [busquedaCont, setBusquedaCont] = useState("");
+  const [filtroEstadoResena, setFiltroEstadoResena] = useState("ALL");
+
+  const resenasFiltradas = useMemo(
+    () =>
+      reviews.filter((rev) => {
+        if (filtroEstadoResena !== "ALL" && rev.status !== filtroEstadoResena) return false;
+        return coincideBusqueda([rev.authorName, rev.comment, traducirEstadoResena(rev.status)], busquedaCont);
+      }),
+    [reviews, busquedaCont, filtroEstadoResena]
+  );
+
+  const postsFiltrados = useMemo(
+    () => posts.filter((p) => coincideBusqueda([p.title, p.category], busquedaCont)),
+    [posts, busquedaCont]
+  );
+
+  const faqsFiltradas = useMemo(
+    () => faqs.filter((f) => coincideBusqueda([f.question, f.answer], busquedaCont)),
+    [faqs, busquedaCont]
+  );
 
   const applyContentData = useCallback((data: {
     reviews?: typeof reviews;
@@ -83,24 +105,47 @@ export default function AdminContentPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <FileText className="h-6 w-6 text-primary" /> Contenido, Reseñas, Blog y Plantillas
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Modera opiniones de huespedes, publica articulos de Logroño, edita FAQs y plantillas de comunicacion.
-        </p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold flex items-center gap-2">
+            <FileText className="h-6 w-6 text-primary" /> Contenido, Reseñas, Blog y Plantillas
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Modera opiniones de huespedes, publica articulos de Logroño, edita FAQs y plantillas de comunicacion.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <div className="relative w-full sm:w-56">
+            <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+            <Input
+              placeholder="Buscar reseña, blog o FAQ..."
+              value={busquedaCont}
+              onChange={(e) => setBusquedaCont(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Select
+            value={filtroEstadoResena}
+            onChange={(e) => setFiltroEstadoResena(e.target.value)}
+            className="w-full sm:w-44"
+          >
+            <option value="ALL">Reseñas: Todas</option>
+            <option value="PENDING">Pendientes</option>
+            <option value="APPROVED">Aprobadas</option>
+            <option value="REJECTED">Ocultas</option>
+          </Select>
+        </div>
       </div>
 
       {/* Reviews */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Star className="h-4 w-4 text-amber-500" /> Moderacion de Reseñas ({reviews.length})
+            <Star className="h-4 w-4 text-amber-500" /> Moderacion de Reseñas ({resenasFiltradas.length} de {reviews.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {reviews.map((rev) => (
+          {resenasFiltradas.map((rev) => (
             <div key={rev.id} className="rounded-xl border border-border p-4 space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="font-bold">{rev.authorName} ({rev.rating}★)</span>
@@ -148,7 +193,7 @@ export default function AdminContentPage() {
               </Button>
             </form>
             <div className="space-y-1 text-xs">
-              {posts.map((p) => (
+              {postsFiltrados.map((p) => (
                 <div key={p.id} className="border-b border-border/50 py-1.5 flex justify-between">
                   <span className="font-semibold">{p.title}</span>
                   <Badge variant="secondary">{p.category}</Badge>
@@ -182,7 +227,7 @@ export default function AdminContentPage() {
               </Button>
             </form>
             <div className="space-y-2 text-xs">
-              {faqs.map((f) => (
+              {faqsFiltradas.map((f) => (
                 <div key={f.id} className="border-b border-border/50 pb-1.5">
                   <p className="font-bold">{f.question}</p>
                   <p className="text-muted-foreground">{f.answer}</p>

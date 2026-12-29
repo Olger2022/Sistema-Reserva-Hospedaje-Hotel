@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Users, Award, Ban } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Users, Award, Ban, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency } from "@/lib/utils";
+import { coincideBusqueda, formatCurrency } from "@/lib/utils";
 
 interface GuestRow {
   id: string;
@@ -26,6 +27,23 @@ interface GuestRow {
 
 export default function AdminGuestsPage() {
   const [guests, setGuests] = useState<GuestRow[]>([]);
+  const [busqueda, setBusqueda] = useState("");
+  const [filtroNivel, setFiltroNivel] = useState("ALL");
+  const [filtroEstado, setFiltroEstado] = useState("ALL");
+
+  const huespedesFiltrados = useMemo(
+    () =>
+      guests.filter((g) => {
+        if (filtroNivel !== "ALL" && g.loyaltyTier !== filtroNivel) return false;
+        if (filtroEstado === "ACTIVE" && g.isBlacklisted) return false;
+        if (filtroEstado === "BLACKLISTED" && !g.isBlacklisted) return false;
+        return coincideBusqueda(
+          [g.firstName, g.lastName, g.email, g.phone, g.documentNumber, g.city, g.loyaltyTier],
+          busqueda
+        );
+      }),
+    [guests, busqueda, filtroNivel, filtroEstado]
+  );
 
   async function load() {
     const res = await fetch("/api/admin/guests");
@@ -86,8 +104,41 @@ export default function AdminGuestsPage() {
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Directorio ({guests.length})</CardTitle>
+        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <CardTitle className="text-base">
+            Directorio ({huespedesFiltrados.length} de {guests.length})
+          </CardTitle>
+          <div className="flex flex-wrap gap-2">
+            <div className="relative w-full sm:w-56">
+              <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+              <Input
+                placeholder="Buscar nombre, correo o cedula..."
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+            <Select
+              value={filtroNivel}
+              onChange={(e) => setFiltroNivel(e.target.value)}
+              className="w-full sm:w-40"
+            >
+              <option value="ALL">Todos los niveles</option>
+              <option value="BRONCE">Bronce</option>
+              <option value="PLATA">Plata</option>
+              <option value="ORO">Oro</option>
+              <option value="AMAZONIA_VIP">Amazonia VIP</option>
+            </Select>
+            <Select
+              value={filtroEstado}
+              onChange={(e) => setFiltroEstado(e.target.value)}
+              className="w-full sm:w-36"
+            >
+              <option value="ALL">Todos</option>
+              <option value="ACTIVE">Activos</option>
+              <option value="BLACKLISTED">Lista negra</option>
+            </Select>
+          </div>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-sm text-left">
@@ -102,7 +153,7 @@ export default function AdminGuestsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60">
-              {guests.map((g) => (
+              {huespedesFiltrados.map((g) => (
                 <tr key={g.id}>
                   <td className="py-3 pr-4">
                     <p className="font-bold">

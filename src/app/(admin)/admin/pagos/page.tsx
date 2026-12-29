@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { CreditCard, CheckCircle2, XCircle, Receipt, RotateCcw } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { CreditCard, CheckCircle2, XCircle, Receipt, RotateCcw, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency, formatDateEC } from "@/lib/utils";
+import { coincideBusqueda, formatCurrency, formatDateEC } from "@/lib/utils";
 import {
   traducirEstadoPago,
   traducirEstadoSri,
@@ -40,6 +41,41 @@ export default function AdminPaymentsPage() {
     status: string;
     reservation: { code: string };
   }>>([]);
+  const [busquedaPago, setBusquedaPago] = useState("");
+  const [filtroEstadoPago, setFiltroEstadoPago] = useState("ALL");
+  const [filtroProveedor, setFiltroProveedor] = useState("ALL");
+
+  const pagosFiltrados = useMemo(
+    () =>
+      payments.filter((p) => {
+        if (filtroEstadoPago !== "ALL" && p.status !== filtroEstadoPago) return false;
+        if (filtroProveedor !== "ALL" && p.provider !== filtroProveedor) return false;
+        return coincideBusqueda(
+          [
+            p.reservation.code,
+            p.reservation.guest.firstName,
+            p.reservation.guest.lastName,
+            p.bankReference,
+            p.transactionId,
+            traducirProveedorPago(p.provider),
+            traducirEstadoPago(p.status),
+          ],
+          busquedaPago
+        );
+      }),
+    [payments, busquedaPago, filtroEstadoPago, filtroProveedor]
+  );
+
+  const facturasFiltradas = useMemo(
+    () =>
+      invoices.filter((inv) =>
+        coincideBusqueda(
+          [inv.invoiceNumber, inv.customerName, inv.customerDocument, inv.sriAccessKey, traducirEstadoSri(inv.sriStatus)],
+          busquedaPago
+        )
+      ),
+    [invoices, busquedaPago]
+  );
 
   const applyPaymentsData = useCallback((data: {
     payments?: typeof payments;
@@ -93,8 +129,46 @@ export default function AdminPaymentsPage() {
 
       {/* Pending Transfers & Transactions */}
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Transacciones y Caja ({payments.length})</CardTitle>
+        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <CardTitle className="text-base">
+            Transacciones y Caja ({pagosFiltrados.length} de {payments.length})
+          </CardTitle>
+          <div className="flex flex-wrap gap-2">
+            <div className="relative w-full sm:w-56">
+              <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+              <Input
+                placeholder="Buscar reserva, huesped o ref..."
+                value={busquedaPago}
+                onChange={(e) => setBusquedaPago(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+            <Select
+              value={filtroEstadoPago}
+              onChange={(e) => setFiltroEstadoPago(e.target.value)}
+              className="w-full sm:w-40"
+            >
+              <option value="ALL">Todos los estados</option>
+              <option value="PENDING">Pendiente</option>
+              <option value="UNDER_REVIEW">En revision</option>
+              <option value="COMPLETED">Pagado</option>
+              <option value="FAILED">Fallido</option>
+              <option value="REFUNDED">Reembolsado</option>
+            </Select>
+            <Select
+              value={filtroProveedor}
+              onChange={(e) => setFiltroProveedor(e.target.value)}
+              className="w-full sm:w-44"
+            >
+              <option value="ALL">Todas las pasarelas</option>
+              <option value="PAYPHONE">PayPhone Ecuador</option>
+              <option value="STRIPE">Stripe (Tarjeta)</option>
+              <option value="PAYPAL">PayPal</option>
+              <option value="BANK_TRANSFER">Transferencia Bancaria</option>
+              <option value="HOTEL_CASH">Pago en Hotel</option>
+              <option value="CARD_POS">Tarjeta POS</option>
+            </Select>
+          </div>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-sm text-left">
@@ -109,7 +183,7 @@ export default function AdminPaymentsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60">
-              {payments.map((p) => (
+              {pagosFiltrados.map((p) => (
                 <tr key={p.id}>
                   <td className="py-3 pr-4 font-mono font-bold text-primary">{p.reservation.code}</td>
                   <td className="py-3 pr-4">
@@ -172,7 +246,7 @@ export default function AdminPaymentsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
-          {invoices.map((inv) => (
+          {facturasFiltradas.map((inv) => (
             <div key={inv.id} className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border/50 pb-3 gap-2">
               <div>
                 <p className="font-mono font-bold text-primary">{inv.invoiceNumber}</p>

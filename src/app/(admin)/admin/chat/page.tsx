@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   MessageSquare,
   Send,
@@ -9,13 +9,14 @@ import {
   Bot,
   Users,
   StickyNote,
+  Search,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { formatDateEC } from "@/lib/utils";
-import { traducirEstadoChat, traducirRemitenteChat } from "@/lib/estados-es";
+import { coincideBusqueda, formatDateEC } from "@/lib/utils";
+import { traducirCanalChat, traducirEstadoChat, traducirRemitenteChat } from "@/lib/estados-es";
 
 interface Conversation {
   id: string;
@@ -56,6 +57,30 @@ export default function AdminChatPage() {
   const [replyText, setReplyText] = useState("");
   const [isInternalNote, setIsInternalNote] = useState(false);
   const [agentStatus, setAgentStatus] = useState<"ONLINE" | "AWAY">("ONLINE");
+  const [busquedaChat, setBusquedaChat] = useState("");
+  const [filtroCanalChat, setFiltroCanalChat] = useState("ALL");
+  const [filtroEstadoChat, setFiltroEstadoChat] = useState("ALL");
+
+  const conversacionesFiltradas = useMemo(
+    () =>
+      conversations.filter((c) => {
+        if (filtroCanalChat !== "ALL" && c.channel !== filtroCanalChat) return false;
+        if (filtroEstadoChat !== "ALL" && c.status !== filtroEstadoChat) return false;
+        return coincideBusqueda(
+          [
+            c.guestName,
+            c.guestEmail,
+            c.guestPhone,
+            c.sessionKey,
+            c.assignedTo?.name,
+            traducirCanalChat(c.channel),
+            traducirEstadoChat(c.status),
+          ],
+          busquedaChat
+        );
+      }),
+    [conversations, busquedaChat, filtroCanalChat, filtroEstadoChat]
+  );
 
   const applyChatData = useCallback((data: {
     conversations?: Conversation[];
@@ -172,14 +197,49 @@ export default function AdminChatPage() {
       {/* Inbox Split */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-1">
-          <CardHeader>
-            <CardTitle className="text-sm">Conversaciones ({conversations.length})</CardTitle>
+          <CardHeader className="space-y-2">
+            <CardTitle className="text-sm">
+              Conversaciones ({conversacionesFiltradas.length} de {conversations.length})
+            </CardTitle>
+            <div className="relative">
+              <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-muted-foreground" />
+              <Input
+                placeholder="Buscar conversacion..."
+                value={busquedaChat}
+                onChange={(e) => setBusquedaChat(e.target.value)}
+                className="pl-8 h-9 text-xs"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Select
+                value={filtroCanalChat}
+                onChange={(e) => setFiltroCanalChat(e.target.value)}
+                className="h-8 text-xs"
+              >
+                <option value="ALL">Canal: Todos</option>
+                <option value="AI_WIDGET">Asistente IA</option>
+                <option value="LIVE_CHAT">Chat en vivo</option>
+                <option value="WHATSAPP">WhatsApp</option>
+              </Select>
+              <Select
+                value={filtroEstadoChat}
+                onChange={(e) => setFiltroEstadoChat(e.target.value)}
+                className="h-8 text-xs"
+              >
+                <option value="ALL">Estado: Todos</option>
+                <option value="BOT">Asistente IA</option>
+                <option value="WAITING_AGENT">Esperando asesor</option>
+                <option value="OPEN">En atencion</option>
+                <option value="RESOLVED">Resuelta</option>
+                <option value="CLOSED">Cerrada</option>
+              </Select>
+            </div>
           </CardHeader>
           <CardContent className="space-y-2 max-h-[480px] overflow-y-auto">
-            {conversations.length === 0 ? (
-              <p className="text-xs text-muted-foreground">Aun no hay conversaciones activas.</p>
+            {conversacionesFiltradas.length === 0 ? (
+              <p className="text-xs text-muted-foreground">No hay conversaciones que coincidan con el filtro.</p>
             ) : (
-              conversations.map((c) => (
+              conversacionesFiltradas.map((c) => (
                 <button
                   key={c.id}
                   type="button"
@@ -193,7 +253,7 @@ export default function AdminChatPage() {
                       {c.guestName || c.guestPhone || c.sessionKey}
                     </span>
                     <Badge variant={c.channel === "WHATSAPP" ? "success" : "secondary"}>
-                      {c.channel}
+                      {traducirCanalChat(c.channel)}
                     </Badge>
                   </div>
                   <div className="flex justify-between text-muted-foreground">

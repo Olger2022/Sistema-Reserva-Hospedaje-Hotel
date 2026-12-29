@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { Utensils, Plus } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Utensils, Plus, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
-import { formatCurrency } from "@/lib/utils";
+import { coincideBusqueda, formatCurrency } from "@/lib/utils";
 import { traducirCategoriaServicio } from "@/lib/estados-es";
 
 export default function AdminServicesPage() {
@@ -15,6 +15,17 @@ export default function AdminServicesPage() {
   const [newSvc, setNewSvc] = useState({ name: "", category: "RESTAURANT", price: "12" });
   const [charge, setCharge] = useState({ reservationId: "", extraServiceId: "", quantity: "1" });
   const [msg, setMsg] = useState<string | null>(null);
+  const [busquedaSvc, setBusquedaSvc] = useState("");
+  const [filtroCatSvc, setFiltroCatSvc] = useState("ALL");
+
+  const serviciosFiltrados = useMemo(
+    () =>
+      services.filter((s) => {
+        if (filtroCatSvc !== "ALL" && s.category !== filtroCatSvc) return false;
+        return coincideBusqueda([s.name, traducirCategoriaServicio(s.category)], busquedaSvc);
+      }),
+    [services, busquedaSvc, filtroCatSvc]
+  );
 
   const applyServicesData = useCallback((data: {
     services?: typeof services;
@@ -135,30 +146,72 @@ export default function AdminServicesPage() {
       </Card>
 
       <Card>
-        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <CardTitle className="text-base">Catalogo de Servicios ({services.length})</CardTitle>
-          <form onSubmit={handleCreateService} className="flex gap-2">
-            <Input
-              required
-              placeholder="Nombre servicio"
-              value={newSvc.name}
-              onChange={(e) => setNewSvc({ ...newSvc, name: e.target.value })}
-            />
-            <Input
-              required
-              type="number"
-              placeholder="USD"
-              value={newSvc.price}
-              onChange={(e) => setNewSvc({ ...newSvc, price: e.target.value })}
-              className="w-24"
-            />
-            <Button type="submit" size="sm">
-              <Plus className="h-4 w-4" /> Agregar
-            </Button>
-          </form>
+        <CardHeader className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <CardTitle className="text-base">
+              Catalogo de Servicios ({serviciosFiltrados.length} de {services.length})
+            </CardTitle>
+            <form onSubmit={handleCreateService} className="flex flex-wrap gap-2">
+              <Input
+                required
+                placeholder="Nombre servicio"
+                value={newSvc.name}
+                onChange={(e) => setNewSvc({ ...newSvc, name: e.target.value })}
+              />
+              <Select
+                value={newSvc.category}
+                onChange={(e) => setNewSvc({ ...newSvc, category: e.target.value })}
+                className="w-40"
+              >
+                <option value="BREAKFAST">Desayuno</option>
+                <option value="RESTAURANT">Restaurante</option>
+                <option value="TOUR">Excursion / Tour</option>
+                <option value="TRANSPORT">Transporte</option>
+                <option value="LATE_CHECKOUT">Late Check-Out</option>
+                <option value="EXTRA_BED">Cama Adicional</option>
+                <option value="OTHER">Otro servicio</option>
+              </Select>
+              <Input
+                required
+                type="number"
+                placeholder="USD"
+                value={newSvc.price}
+                onChange={(e) => setNewSvc({ ...newSvc, price: e.target.value })}
+                className="w-24"
+              />
+              <Button type="submit" size="sm">
+                <Plus className="h-4 w-4" /> Agregar
+              </Button>
+            </form>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <div className="relative w-full sm:w-56">
+              <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+              <Input
+                placeholder="Buscar servicio..."
+                value={busquedaSvc}
+                onChange={(e) => setBusquedaSvc(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+            <Select
+              value={filtroCatSvc}
+              onChange={(e) => setFiltroCatSvc(e.target.value)}
+              className="w-full sm:w-48"
+            >
+              <option value="ALL">Todas las categorias</option>
+              <option value="BREAKFAST">Desayuno</option>
+              <option value="RESTAURANT">Restaurante</option>
+              <option value="TOUR">Excursion / Tour</option>
+              <option value="TRANSPORT">Transporte</option>
+              <option value="LATE_CHECKOUT">Late Check-Out</option>
+              <option value="EXTRA_BED">Cama Adicional</option>
+              <option value="OTHER">Otro servicio</option>
+            </Select>
+          </div>
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-          {services.map((s) => (
+          {serviciosFiltrados.map((s) => (
             <div key={s.id} className="rounded-xl border border-border p-4 flex justify-between items-center">
               <div>
                 <p className="font-bold">{s.name}</p>

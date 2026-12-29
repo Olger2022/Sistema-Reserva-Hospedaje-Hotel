@@ -64,3 +64,28 @@ export function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "");
 }
+
+/**
+ * Normaliza texto para busquedas y filtros insensibles a mayusculas y tildes
+ * conservando la letra ñ.
+ */
+export function normalizarBusqueda(texto: string | null | undefined): string {
+  if (!texto) return "";
+  return texto
+    .toLowerCase()
+    .replace(/[áàäâ]/g, "a")
+    .replace(/[éèëê]/g, "e")
+    .replace(/[íìïî]/g, "i")
+    .replace(/[óòöô]/g, "o")
+    .replace(/[úùüû]/g, "u")
+    .trim();
+}
+
+export function coincideBusqueda(
+  campos: Array<string | number | null | undefined>,
+  consulta: string
+): boolean {
+  const q = normalizarBusqueda(consulta);
+  if (!q) return true;
+  return campos.some((campo) => normalizarBusqueda(String(campo ?? "")).includes(q));
+}

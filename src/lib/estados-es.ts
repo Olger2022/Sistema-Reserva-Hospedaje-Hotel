@@ -1,6 +1,6 @@
 /**
- * Diccionario centralizado para traducir a español los estados, canales,
- * metodos de pago y enumeraciones provenientes de la base de datos.
+ * Diccionario centralizado para traducir a español (sin tildes) los estados,
+ * canales, metodos de pago y enumeraciones provenientes de la base de datos.
  */
 
 const ESTADOS_RESERVA: Record<string, string> = {
@@ -19,12 +19,14 @@ const CANALES_RESERVA: Record<string, string> = {
   WHATSAPP: "WhatsApp",
   BOOKING: "Booking.com",
   AIRBNB: "Airbnb",
+  CHATBOT: "Chatbot IA",
   OTHER: "Otro canal",
 };
 
 const ESTADOS_HABITACION: Record<string, string> = {
   AVAILABLE: "Disponible",
   OCCUPIED: "Ocupada",
+  CLEANING: "En limpieza",
   MAINTENANCE: "Mantenimiento",
   BLOCKED: "Bloqueada",
 };
@@ -39,11 +41,13 @@ const ESTADOS_LIMPIEZA: Record<string, string> = {
 const ESTADOS_PAGO: Record<string, string> = {
   PENDING: "Pendiente",
   UNDER_REVIEW: "En revision",
+  APPROVED: "Aprobado",
   COMPLETED: "Pagado",
   PAID: "Pagado",
   SUCCEEDED: "Pagado",
   FAILED: "Fallido",
   REFUNDED: "Reembolsado",
+  PARTIAL_REFUND: "Reembolso parcial",
   CANCELLED: "Cancelado",
   REJECTED: "Rechazado",
   PROCESSED: "Procesado",
@@ -55,9 +59,12 @@ const PROVEEDORES_PAGO: Record<string, string> = {
   PAYPAL: "PayPal",
   BANK_TRANSFER: "Transferencia Bancaria",
   HOTEL_CASH: "Pago en Hotel",
+  CARD_POS: "Tarjeta POS",
 };
 
 const ESTADOS_SRI: Record<string, string> = {
+  PENDING_XML: "Pendiente XML",
+  READY: "Lista SRI",
   AUTHORIZED: "Autorizada",
   EMITTED: "Emitida",
   PENDING: "Pendiente",
@@ -84,6 +91,7 @@ const ESTADOS_TAREA_Y_TICKET: Record<string, string> = {
 
 const PRIORIDADES: Record<string, string> = {
   LOW: "Baja",
+  NORMAL: "Normal",
   MEDIUM: "Media",
   HIGH: "Alta",
   URGENT: "Urgente",
@@ -103,6 +111,12 @@ const ESTADOS_CHAT: Record<string, string> = {
   RESOLVED: "Resuelta",
 };
 
+const CANALES_CHAT: Record<string, string> = {
+  AI_WIDGET: "Asistente IA",
+  LIVE_CHAT: "Chat en vivo",
+  WHATSAPP: "WhatsApp",
+};
+
 const REMITENTES_CHAT: Record<string, string> = {
   GUEST: "Huesped",
   BOT: "Asistente IA",
@@ -111,9 +125,12 @@ const REMITENTES_CHAT: Record<string, string> = {
 };
 
 const CATEGORIAS_SERVICIO: Record<string, string> = {
+  BREAKFAST: "Desayuno",
   RESTAURANT: "Restaurante",
   TOUR: "Excursion / Tour",
   TRANSPORT: "Transporte",
+  LATE_CHECKOUT: "Late Check-Out",
+  EXTRA_BED: "Cama Adicional",
   SPA: "Bienestar",
   LAUNDRY: "Lavanderia",
   OTHER: "Otro servicio",
@@ -123,13 +140,15 @@ const MODULOS_SISTEMA: Record<string, string> = {
   dashboard: "Panel Principal",
   reservations: "Reservas",
   rooms: "Habitaciones",
-  rates: "Tarifas y Promociones",
+  rates: "Tarifas y Temporadas",
+  promotions: "Promociones",
   guests: "Huespedes",
   payments: "Pagos y Facturas",
   housekeeping: "Limpieza y Mantenimiento",
   services: "Servicios",
   chat: "Chat en Vivo",
   content: "Contenido",
+  communications: "Comunicaciones",
   reviews: "Reseñas",
   reports: "Reportes",
   users: "Usuarios y Roles",
@@ -153,6 +172,7 @@ export const traducirEstadoOperativo = (estado: string) => buscarEtiqueta(ESTADO
 export const traducirPrioridad = (prioridad: string) => buscarEtiqueta(PRIORIDADES, prioridad);
 export const traducirEstadoResena = (estado: string) => buscarEtiqueta(ESTADOS_RESENA, estado);
 export const traducirEstadoChat = (estado: string) => buscarEtiqueta(ESTADOS_CHAT, estado);
+export const traducirCanalChat = (canal: string) => buscarEtiqueta(CANALES_CHAT, canal);
 export const traducirRemitenteChat = (remitente: string) => buscarEtiqueta(REMITENTES_CHAT, remitente);
 export const traducirCategoriaServicio = (categoria: string) => buscarEtiqueta(CATEGORIAS_SERVICIO, categoria);
 export const traducirModuloSistema = (modulo: string) => buscarEtiqueta(MODULOS_SISTEMA, modulo);

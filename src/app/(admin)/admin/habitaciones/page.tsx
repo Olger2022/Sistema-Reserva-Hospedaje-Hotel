@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { BedDouble, Wrench, CheckCircle2, CalendarSync, Copy, Plus } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { BedDouble, Wrench, CheckCircle2, CalendarSync, Copy, Plus, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency } from "@/lib/utils";
+import { coincideBusqueda, formatCurrency } from "@/lib/utils";
 import { traducirCanalReserva, traducirEstadoHabitacion } from "@/lib/estados-es";
 
 interface RoomRow {
@@ -38,6 +38,22 @@ export default function AdminRoomsPage() {
   const [icalRoomId, setIcalRoomId] = useState("");
   const [icalSource, setIcalSource] = useState("BOOKING");
   const [msg, setMsg] = useState<string | null>(null);
+  const [busquedaHab, setBusquedaHab] = useState("");
+  const [filtroTipoHab, setFiltroTipoHab] = useState("ALL");
+  const [filtroEstadoHab, setFiltroEstadoHab] = useState("ALL");
+
+  const habitacionesFiltradas = useMemo(
+    () =>
+      rooms.filter((rm) => {
+        if (filtroTipoHab !== "ALL" && rm.roomType.id !== filtroTipoHab) return false;
+        if (filtroEstadoHab !== "ALL" && rm.status !== filtroEstadoHab) return false;
+        return coincideBusqueda(
+          [rm.number, rm.roomType.name, traducirEstadoHabitacion(rm.status)],
+          busquedaHab
+        );
+      }),
+    [rooms, busquedaHab, filtroTipoHab, filtroEstadoHab]
+  );
 
   function applyRoomsData(data: {
     rooms?: RoomRow[];
@@ -152,30 +168,65 @@ export default function AdminRoomsPage() {
 
       {/* Physical Rooms */}
       <Card>
-        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <BedDouble className="h-5 w-5 text-primary" /> Habitaciones Fisicas ({rooms.length})
-          </CardTitle>
-          <form onSubmit={createRoom} className="flex gap-2">
-            <Input
-              required
-              placeholder="Nro. (ej. 303)"
-              value={newRoomNum}
-              onChange={(e) => setNewRoomNum(e.target.value)}
-              className="w-28"
-            />
-            <Select value={newRoomTypeId} onChange={(e) => setNewRoomTypeId(e.target.value)} className="w-44">
+        <CardHeader className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <BedDouble className="h-5 w-5 text-primary" /> Habitaciones Fisicas ({habitacionesFiltradas.length} de {rooms.length})
+            </CardTitle>
+            <form onSubmit={createRoom} className="flex gap-2">
+              <Input
+                required
+                placeholder="Nro. (ej. 303)"
+                value={newRoomNum}
+                onChange={(e) => setNewRoomNum(e.target.value)}
+                className="w-28"
+              />
+              <Select value={newRoomTypeId} onChange={(e) => setNewRoomTypeId(e.target.value)} className="w-44">
+                {roomTypes.map((rt) => (
+                  <option key={rt.id} value={rt.id}>{rt.name}</option>
+                ))}
+              </Select>
+              <Button type="submit" size="sm">
+                <Plus className="h-4 w-4" /> Crear
+              </Button>
+            </form>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <div className="relative w-full sm:w-56">
+              <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
+              <Input
+                placeholder="Buscar numero o tipo..."
+                value={busquedaHab}
+                onChange={(e) => setBusquedaHab(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+            <Select
+              value={filtroTipoHab}
+              onChange={(e) => setFiltroTipoHab(e.target.value)}
+              className="w-full sm:w-52"
+            >
+              <option value="ALL">Todos los tipos</option>
               {roomTypes.map((rt) => (
                 <option key={rt.id} value={rt.id}>{rt.name}</option>
               ))}
             </Select>
-            <Button type="submit" size="sm">
-              <Plus className="h-4 w-4" /> Crear
-            </Button>
-          </form>
+            <Select
+              value={filtroEstadoHab}
+              onChange={(e) => setFiltroEstadoHab(e.target.value)}
+              className="w-full sm:w-44"
+            >
+              <option value="ALL">Todos los estados</option>
+              <option value="AVAILABLE">Disponible</option>
+              <option value="OCCUPIED">Ocupada</option>
+              <option value="CLEANING">En limpieza</option>
+              <option value="MAINTENANCE">Mantenimiento</option>
+              <option value="BLOCKED">Bloqueada</option>
+            </Select>
+          </div>
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {rooms.map((rm) => (
+          {habitacionesFiltradas.map((rm) => (
             <div key={rm.id} className="rounded-2xl border border-border p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <div>
