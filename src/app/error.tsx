@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import Link from "next/link";
-import { AlertTriangle, RotateCcw, Home } from "lucide-react";
+import React from "react";
+import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function GlobalError({
@@ -12,36 +11,27 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  useEffect(() => {
-    console.error("[Application Error]", error);
-  }, [error]);
-
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-background">
-      <div className="max-w-md w-full text-center space-y-6 rounded-3xl border border-border bg-card p-8 shadow-sm">
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center">
-          <AlertTriangle className="w-8 h-8" />
+    <div className="min-h-[70vh] flex items-center justify-center px-4">
+      <div className="max-w-md w-full rounded-2xl border border-border bg-card p-6 text-center space-y-4 shadow-sm">
+        <div className="mx-auto w-12 h-12 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-600">
+          <AlertTriangle className="h-6 w-6" />
         </div>
-        <div className="space-y-2">
-          <p className="text-sm font-bold uppercase tracking-widest text-accent">
-            Error 500
+        <h2 className="text-xl font-extrabold">No se pudo cargar la pagina</h2>
+        <p className="text-sm text-muted-foreground">
+          Ocurrio un problema al conectar con los datos del servidor. Intenta recargar en unos segundos.
+        </p>
+        {error?.digest && (
+          <p className="text-[11px] font-mono text-muted-foreground">
+            Codigo de referencia: {error.digest}
           </p>
-          <h1 className="text-2xl font-bold">Algo salio mal</h1>
-          <p className="text-sm text-muted-foreground">
-            Ocurrio un inconveniente inesperado. Nuestro equipo tecnico ha registrado el evento.
-          </p>
-        </div>
-        <div className="flex gap-3 justify-center">
-          <Button onClick={reset}>
-            <RotateCcw className="w-4 h-4" /> Reintentar
+        )}
+        <div className="flex justify-center gap-2 pt-2">
+          <Button onClick={() => reset()}>
+            <RotateCcw className="h-4 w-4" /> Reintentar
           </Button>
-          <Link href="/">
-            <Button variant="outline">
-              <Home className="w-4 h-4" /> Inicio
-            </Button>
-          </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
