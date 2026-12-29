@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getPublicHotelSettings } from "@/lib/settings";
-import { PublicNavbar } from "@/components/public/navbar";
-import { PublicFooter } from "@/components/public/footer";
+import { BarraNavegacion } from "@/components/publico/barra-navegacion";
+import { PiePagina } from "@/components/publico/pie-pagina";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export default async function TermsPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <PublicNavbar settings={settings} />
+      <BarraNavegacion settings={settings} />
       <main className="flex-1 mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-6">
         <h1 className="text-3xl font-extrabold">Términos y Condiciones de Reserva</h1>
 
@@ -48,7 +48,7 @@ export default async function TermsPage() {
           ← Volver al inicio
         </Link>
       </main>
-      <PublicFooter settings={settings} />
+      <PiePagina settings={settings} />
     </div>
   );
 }

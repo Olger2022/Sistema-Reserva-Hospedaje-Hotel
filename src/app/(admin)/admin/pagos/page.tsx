@@ -6,6 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency, formatDateEC } from "@/lib/utils";
+import {
+  traducirEstadoPago,
+  traducirEstadoSri,
+  traducirProveedorPago,
+} from "@/lib/estados-es";
 
 export default function AdminPaymentsPage() {
   const [payments, setPayments] = useState<Array<{
@@ -111,7 +116,7 @@ export default function AdminPaymentsPage() {
                     {p.reservation.guest.firstName} {p.reservation.guest.lastName}
                   </td>
                   <td className="py-3 pr-4 text-xs">
-                    <strong>{p.provider}</strong>
+                    <strong>{traducirProveedorPago(p.provider)}</strong>
                     <p className="text-muted-foreground">{p.bankReference || p.transactionId}</p>
                   </td>
                   <td className="py-3 pr-4 font-bold">{formatCurrency(p.amount)}</td>
@@ -125,7 +130,7 @@ export default function AdminPaymentsPage() {
                           : "destructive"
                       }
                     >
-                      {p.status}
+                      {traducirEstadoPago(p.status)}
                     </Badge>
                     <p className="text-[10px] text-muted-foreground">{formatDateEC(p.createdAt)}</p>
                   </td>
@@ -176,7 +181,7 @@ export default function AdminPaymentsPage() {
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <Badge variant="success">{inv.sriStatus}</Badge>
+                <Badge variant="success">{traducirEstadoSri(inv.sriStatus)}</Badge>
                 <span className="font-bold">{formatCurrency(inv.totalAmount)}</span>
                 <a href={`/api/invoices/${inv.id}/pdf`}>
                   <Button size="sm" variant="outline">PDF</Button>
@@ -205,7 +210,7 @@ export default function AdminPaymentsPage() {
                 <div className="flex items-center gap-2">
                   <span className="font-bold">{formatCurrency(rf.amount)}</span>
                   <Badge variant={rf.status === "PROCESSED" ? "success" : "warning"}>
-                    {rf.status}
+                    {traducirEstadoPago(rf.status)}
                   </Badge>
                   {rf.status === "PENDING" && (
                     <Button

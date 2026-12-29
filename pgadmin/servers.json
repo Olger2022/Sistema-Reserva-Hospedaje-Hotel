@@ -1,0 +1,24 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Hospedaje Caballerito (Docker Local)",
+      "Group": "Hospedaje Caballerito",
+      "Host": "caballerito_postgres",
+      "Port": 5432,
+      "MaintenanceDB": "hospedaje_caballerito",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "Comment": "PostgreSQL 16 local en Docker (puerto host 5433 -> 5432 interno)"
+    },
+    "2": {
+      "Name": "Hospedaje Caballerito (Supabase Cloud)",
+      "Group": "Hospedaje Caballerito",
+      "Host": "db.hhhesgncvvrugxosynja.supabase.co",
+      "Port": 5432,
+      "MaintenanceDB": "postgres",
+      "Username": "postgres",
+      "SSLMode": "require",
+      "Comment": "Base de datos en producción Supabase (https://hhhesgncvvrugxosynja.supabase.co)"
+    }
+  }
+}

@@ -20,8 +20,9 @@ import { Input, Label } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency, formatDateEC } from "@/lib/utils";
+import { traducirEstadoReserva } from "@/lib/estados-es";
 
-interface AccountProps {
+interface PanelMiCuentaProps {
   user: {
     id: string;
     name: string;
@@ -54,92 +55,94 @@ interface AccountProps {
   }>;
 }
 
-export function AccountDashboard({ user, reservations, auditLogs }: AccountProps) {
+/**
+ * Panel privado del huésped para gestionar reservas, perfil personal y seguridad 2FA.
+ */
+export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaProps) {
   const router = useRouter();
-  const [name, setName] = useState(user.name);
-  const [phone, setPhone] = useState(user.phone || "");
-  const [documentNumber, setDocumentNumber] = useState(user.documentNumber || "");
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [msg, setMsg] = useState<string | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [nombre, setNombre] = useState(user.name);
+  const [telefono, setTelefono] = useState(user.phone || "");
+  const [numeroDocumento, setNumeroDocumento] = useState(user.documentNumber || "");
+  const [contrasenaActual, setContrasenaActual] = useState("");
+  const [nuevaContrasena, setNuevaContrasena] = useState("");
+  const [mensaje, setMensaje] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ocupado, setOcupado] = useState(false);
 
-  async function handleSaveProfile(e: React.FormEvent) {
+  async function manejarGuardarPerfil(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
-    setMsg(null);
-    setErr(null);
+    setOcupado(true);
+    setMensaje(null);
+    setError(null);
     const res = await fetch("/api/account/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone, documentNumber }),
+      body: JSON.stringify({ name: nombre, phone: telefono, documentNumber: numeroDocumento }),
     });
     const data = await res.json();
-    if (res.ok) setMsg(data.message);
-    else setErr(data.error);
-    setBusy(false);
+    if (res.ok) setMensaje(data.message);
+    else setError(data.error);
+    setOcupado(false);
     router.refresh();
   }
 
-  async function handleChangePassword(e: React.FormEvent) {
+  async function manejarCambioContrasena(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
-    setMsg(null);
-    setErr(null);
+    setOcupado(true);
+    setMensaje(null);
+    setError(null);
     const res = await fetch("/api/account/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ currentPassword, newPassword }),
+      body: JSON.stringify({ currentPassword: contrasenaActual, newPassword: nuevaContrasena }),
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg(data.message);
-      setCurrentPassword("");
-      setNewPassword("");
-    } else setErr(data.error);
-    setBusy(false);
+      setMensaje(data.message);
+      setContrasenaActual("");
+      setNuevaContrasena("");
+    } else setError(data.error);
+    setOcupado(false);
   }
 
-  async function handleCancelReservation(code: string) {
-    if (!confirm(`¿Seguro que deseas cancelar la reserva ${code}?`)) return;
-    const res = await fetch(`/api/reservations/${code}`, {
+  async function manejarCancelarReserva(codigo: string) {
+    if (!confirm(`¿Seguro que deseas cancelar la reserva ${codigo}?`)) return;
+    const res = await fetch(`/api/reservations/${codigo}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "cancel", reason: "Cancelada desde Mi Cuenta" }),
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg(
+      setMensaje(
         data.penaltyApplies
           ? `Reserva cancelada con penalidad de $${data.penaltyAmount}. Reembolso pendiente: $${data.refundable}.`
           : `Reserva cancelada sin penalidad. Reembolso pendiente: $${data.refundable}.`
       );
       router.refresh();
     } else {
-      setErr(data.error || "No se pudo cancelar");
+      setError(data.error || "No se pudo cancelar");
     }
   }
 
-  async function handleLogoutAll() {
+  async function manejarCerrarTodasSesiones() {
     await fetch("/api/auth/logout-all", { method: "POST" });
     await signOut({ callbackUrl: "/login" });
   }
 
   return (
     <div className="space-y-8">
-      {msg && (
+      {mensaje && (
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
-          {msg}
+          {mensaje}
         </div>
       )}
-      {err && (
+      {error && (
         <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600">
-          {err}
+          {error}
         </div>
       )}
 
-      {/* Reservations */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
@@ -170,7 +173,7 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
                           : "warning"
                       }
                     >
-                      {r.status}
+                      {traducirEstadoReserva(r.status)}
                     </Badge>
                   </div>
                   <p className="text-sm font-medium">{r.roomNames.join(", ")}</p>
@@ -185,7 +188,7 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
                   </Link>
                   <a href={`/api/reservations/${r.code}/pdf`}>
                     <Button size="sm" variant="secondary">
-                      <FileDown className="h-3.5 w-3.5" /> PDF
+                      <FileDown className="h-3.5 w-3.5" /> Comprobante PDF
                     </Button>
                   </a>
                   {r.invoiceId && (
@@ -199,7 +202,7 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
                     <Button
                       size="sm"
                       variant="destructive"
-                      onClick={() => handleCancelReservation(r.code)}
+                      onClick={() => manejarCancelarReserva(r.code)}
                     >
                       <XCircle className="h-3.5 w-3.5" /> Cancelar
                     </Button>
@@ -212,7 +215,6 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Profile */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -220,32 +222,31 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSaveProfile} className="space-y-4">
+            <form onSubmit={manejarGuardarPerfil} className="space-y-4">
               <div className="space-y-1">
                 <Label>Correo electrónico</Label>
                 <Input value={user.email} disabled />
               </div>
               <div className="space-y-1">
                 <Label>Nombre completo</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} />
+                <Input value={nombre} onChange={(e) => setNombre(e.target.value)} />
               </div>
               <div className="space-y-1">
                 <Label>Teléfono / WhatsApp</Label>
-                <Input value={phone} onChange={(e) => setPhone(e.target.value)} />
+                <Input value={telefono} onChange={(e) => setTelefono(e.target.value)} />
               </div>
               <div className="space-y-1">
                 <Label>Cédula / Pasaporte</Label>
-                <Input value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} />
+                <Input value={numeroDocumento} onChange={(e) => setNumeroDocumento(e.target.value)} />
               </div>
-              <Button type="submit" disabled={busy}>
-                {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+              <Button type="submit" disabled={ocupado}>
+                {ocupado && <Loader2 className="h-4 w-4 animate-spin" />}
                 Guardar Cambios
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Security */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -267,21 +268,21 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
               </Link>
             </div>
 
-            <form onSubmit={handleChangePassword} className="space-y-3 border-t border-border pt-4">
+            <form onSubmit={manejarCambioContrasena} className="space-y-3 border-t border-border pt-4">
               <p className="font-semibold text-sm">Cambiar Contraseña</p>
               <Input
                 type="password"
                 placeholder="Contraseña actual"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
+                value={contrasenaActual}
+                onChange={(e) => setContrasenaActual(e.target.value)}
               />
               <Input
                 type="password"
                 placeholder="Nueva contraseña segura"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
+                value={nuevaContrasena}
+                onChange={(e) => setNuevaContrasena(e.target.value)}
               />
-              <Button type="submit" size="sm" disabled={busy}>
+              <Button type="submit" size="sm" disabled={ocupado}>
                 Actualizar Contraseña
               </Button>
             </form>
@@ -290,7 +291,7 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
               <span className="text-xs text-muted-foreground">
                 ¿Iniciaste sesión en otro dispositivo?
               </span>
-              <Button type="button" size="sm" variant="destructive" onClick={handleLogoutAll}>
+              <Button type="button" size="sm" variant="destructive" onClick={manejarCerrarTodasSesiones}>
                 <LogOut className="h-3.5 w-3.5" /> Cerrar todas las sesiones
               </Button>
             </div>
@@ -298,7 +299,6 @@ export function AccountDashboard({ user, reservations, auditLogs }: AccountProps
         </Card>
       </div>
 
-      {/* Activity History */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Historial de Actividad Reciente</CardTitle>

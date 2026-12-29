@@ -26,6 +26,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatCurrency, formatDateEC } from "@/lib/utils";
+import { traducirCanalReserva, traducirEstadoReserva } from "@/lib/estados-es";
 
 interface OverviewData {
   kpis: {
@@ -128,7 +129,7 @@ export default function AdminDashboardPage() {
         <div className="flex gap-2">
           <Link href="/admin/reservas">
             <Button size="sm">
-              <Clock className="h-4 w-4" /> Ir a Recepción & Timeline
+              <Clock className="h-4 w-4" /> Ir a Recepción y Calendario
             </Button>
           </Link>
         </div>
@@ -197,9 +198,9 @@ export default function AdminDashboardPage() {
           </CardHeader>
           <CardContent className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.revenueBySource}>
+              <BarChart data={data.revenueBySource.map((item) => ({ ...item, sourceLabel: traducirCanalReserva(item.source) }))}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                <XAxis dataKey="source" fontSize={11} />
+                <XAxis dataKey="sourceLabel" fontSize={11} />
                 <YAxis fontSize={11} />
                 <Tooltip />
                 <Bar dataKey="total" name="USD" fill="#14532d" radius={[8, 8, 0, 0]} />
@@ -237,7 +238,7 @@ export default function AdminDashboardPage() {
                     <td className="py-3 pr-4">
                       {r.guest.firstName} {r.guest.lastName}
                     </td>
-                    <td className="py-3 pr-4 text-xs">{r.source}</td>
+                    <td className="py-3 pr-4 text-xs">{traducirCanalReserva(r.source)}</td>
                     <td className="py-3 pr-4 text-xs">
                       {formatDateEC(r.checkIn)} — {formatDateEC(r.checkOut)}
                     </td>
@@ -251,7 +252,7 @@ export default function AdminDashboardPage() {
                             : "warning"
                         }
                       >
-                        {r.status}
+                        {traducirEstadoReserva(r.status)}
                       </Badge>
                     </td>
                     <td className="py-3 text-right font-semibold">{formatCurrency(r.totalAmount)}</td>

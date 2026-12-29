@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { formatDateEC } from "@/lib/utils";
+import { traducirEstadoChat, traducirRemitenteChat } from "@/lib/estados-es";
 
 interface Conversation {
   id: string;
@@ -130,7 +131,7 @@ export default function AdminChatPage() {
             <MessageSquare className="h-6 w-6 text-primary" /> Bandeja Unificada: Chat en Vivo, IA y WhatsApp
           </h1>
           <p className="text-sm text-muted-foreground">
-            Atiende chats escalados del bot, mensajes de WhatsApp Cloud API y leads capturados.
+            Atiende chats escalados del bot, mensajes de WhatsApp Cloud API y prospectos capturados.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -162,7 +163,7 @@ export default function AdminChatPage() {
         </Card>
         <Card className="p-4">
           <p className="text-xs text-muted-foreground flex items-center gap-1">
-            <Users className="h-3.5 w-3.5" /> Leads Capturados
+            <Users className="h-3.5 w-3.5" /> Prospectos Capturados
           </p>
           <p className="text-2xl font-extrabold">{metrics.totalLeads}</p>
         </Card>
@@ -196,7 +197,7 @@ export default function AdminChatPage() {
                     </Badge>
                   </div>
                   <div className="flex justify-between text-muted-foreground">
-                    <span>{c.status}</span>
+                    <span>{traducirEstadoChat(c.status)}</span>
                     <span>{c.assignedTo?.name || "Sin asignar"}</span>
                   </div>
                 </button>
@@ -245,7 +246,7 @@ export default function AdminChatPage() {
                 >
                   <div className="flex justify-between text-[10px] font-bold opacity-75 mb-1">
                     <span>
-                      {m.isInternalNote ? "📌 NOTA INTERNA" : m.senderType}
+                      {m.isInternalNote ? "📌 NOTA INTERNA" : traducirRemitenteChat(m.senderType)}
                     </span>
                     <span>{formatDateEC(m.createdAt)}</span>
                   </div>
@@ -300,7 +301,7 @@ export default function AdminChatPage() {
       {/* Leads */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Leads Capturados por el Asistente ({leads.length})</CardTitle>
+          <CardTitle className="text-base">Prospectos Capturados por el Asistente ({leads.length})</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-xs">
           {leads.map((l) => (

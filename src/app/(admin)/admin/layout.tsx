@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getPublicHotelSettings } from "@/lib/settings";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { MarcoAdministracion } from "@/components/administracion/marco-administracion";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function AdminLayout({
   const settings = await getPublicHotelSettings();
 
   return (
-    <AdminShell
+    <MarcoAdministracion
       hotelName={settings.hotel_name}
       user={{
         name: session.user.name || "Personal",
@@ -32,6 +32,6 @@ export default async function AdminLayout({
       }}
     >
       {children}
-    </AdminShell>
+    </MarcoAdministracion>
   );
 }

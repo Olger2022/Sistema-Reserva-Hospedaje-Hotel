@@ -73,19 +73,25 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## Despliegue con Docker, PostgreSQL y Backups
+## Despliegue con Docker, PostgreSQL, pgAdmin, Supabase y Vercel
 
 ```bash
-# Levantar aplicación + PostgreSQL 16 (puerto host 5433 -> 5432 interno)
+# Levantar aplicación + PostgreSQL 16 (puerto host 5433 -> 5432 interno, enlazado a red postgres-net para pgAdmin)
 docker compose up --build -d
+
+# Opcional: levantar también instancia dedicada de pgAdmin 4 (puerto 5051) con servidores precargados
+docker compose --profile pgadmin up -d
 
 # Copias de seguridad (Windows PowerShell / Linux)
 .\scripts\backup-db.ps1
 ./scripts/backup-db.sh
 ```
 
-- **URL de ejecución web**: `http://localhost:3000`
+- **URL de ejecución web (Docker)**: `http://localhost:3000`
 - **PostgreSQL (Docker)**: `postgresql://postgres:caballerito_pg_password@localhost:5433/hospedaje_caballerito?schema=public`
+- **pgAdmin 4**: `http://localhost:5050` (servidores registrados en grupo **Hospedaje Caballerito**: Docker Local `caballerito_postgres:5432` y Supabase Cloud `db.hhhesgncvvrugxosynja.supabase.co:5432`; definición versionada en [`pgadmin/servers.json`](./pgadmin/servers.json))
+- **Supabase (Producción)**: `https://hhhesgncvvrugxosynja.supabase.co` (41 tablas migradas con RLS habilitado y datos iniciales sincronizados; migración Prisma en [`prisma/migrations/`](./prisma/migrations/))
+- **Vercel (Producción)**: configurado con [`vercel.json`](./vercel.json), `postinstall: prisma generate`, y variables `DATABASE_URL` (Transaction Pooler) + `DIRECT_URL` (Direct/Session) + `AUTH_SECRET` + `AUTH_URL` + `NEXT_PUBLIC_APP_URL`.
 
 ---
 

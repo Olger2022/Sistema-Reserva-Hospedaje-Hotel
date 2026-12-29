@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/utils";
+import { traducirCanalReserva, traducirEstadoHabitacion } from "@/lib/estados-es";
 
 interface RoomRow {
   id: string;
@@ -190,7 +191,7 @@ export default function AdminRoomsPage() {
                       : "warning"
                   }
                 >
-                  {rm.status}
+                  {traducirEstadoHabitacion(rm.status)}
                 </Badge>
               </div>
               <div className="flex gap-2">
@@ -271,7 +272,7 @@ export default function AdminRoomsPage() {
               {icalFeeds.map((f) => (
                 <div key={f.id} className="flex justify-between border-b border-border/50 pb-2">
                   <span>
-                    <strong>Hab. #{f.room.number}</strong> • {f.source} ({f.name})
+                    <strong>Hab. #{f.room.number}</strong> • {traducirCanalReserva(f.source)} ({f.name})
                   </span>
                   <span className="text-muted-foreground">{f.lastStatus || "Pendiente"}</span>
                 </div>

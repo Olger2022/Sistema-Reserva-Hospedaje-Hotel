@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { formatDateEC } from "@/lib/utils";
+import { traducirModuloSistema } from "@/lib/estados-es";
 
 interface RoleMatrixItem {
   id: string;
@@ -217,7 +218,7 @@ export default function AdminUsersPage() {
                 if (!viewPerm) return null;
                 return (
                   <tr key={mod} className="border-b border-border/40">
-                    <td className="p-2 font-bold uppercase">{mod}</td>
+                    <td className="p-2 font-bold">{traducirModuloSistema(mod)}</td>
                     {matrixRoles
                       .filter((r) => r.slug !== "GUEST")
                       .map((role) => {

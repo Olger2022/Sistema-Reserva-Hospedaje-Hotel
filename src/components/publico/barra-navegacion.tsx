@@ -5,16 +5,19 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { Trees, Menu, X, User, Shield, Globe, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SelectorTema } from "@/components/comunes/selector-tema";
 import { useI18n } from "@/lib/i18n/context";
 import type { HotelSettingsMap } from "@/lib/settings";
 
-export function PublicNavbar({ settings }: { settings: HotelSettingsMap }) {
+/**
+ * Barra de navegación principal para el sitio público y acceso de huéspedes o personal.
+ */
+export function BarraNavegacion({ settings }: { settings: HotelSettingsMap }) {
   const { data: session } = useSession();
   const { locale, setLocale, t } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
 
-  const isStaff =
+  const esPersonal =
     session?.user?.roleSlug && session.user.roleSlug !== "GUEST";
 
   return (
@@ -68,11 +71,11 @@ export function PublicNavbar({ settings }: { settings: HotelSettingsMap }) {
             <Globe className="h-3.5 w-3.5" />
             {locale.toUpperCase()}
           </Button>
-          <ThemeToggle />
+          <SelectorTema />
 
           {session?.user ? (
             <>
-              {isStaff && (
+              {esPersonal && (
                 <Link href="/admin">
                   <Button variant="outline" size="sm">
                     <Shield className="h-3.5 w-3.5" /> {t.nav.adminPanel}
@@ -109,34 +112,34 @@ export function PublicNavbar({ settings }: { settings: HotelSettingsMap }) {
         </div>
 
         <div className="flex md:hidden items-center gap-1">
-          <ThemeToggle />
+          <SelectorTema />
           <Button
             variant="ghost"
             size="icon"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            onClick={() => setOpen(!open)}
+            aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setMenuAbierto(!menuAbierto)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuAbierto ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
       </div>
 
-      {open && (
+      {menuAbierto && (
         <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-3">
           <div className="flex flex-col space-y-2 text-sm font-medium">
-            <Link href="/#habitaciones" onClick={() => setOpen(false)} className="py-1.5">
+            <Link href="/#habitaciones" onClick={() => setMenuAbierto(false)} className="py-1.5">
               {t.nav.rooms}
             </Link>
-            <Link href="/#promociones" onClick={() => setOpen(false)} className="py-1.5">
+            <Link href="/#promociones" onClick={() => setMenuAbierto(false)} className="py-1.5">
               {t.nav.promotions}
             </Link>
-            <Link href="/#turismo" onClick={() => setOpen(false)} className="py-1.5">
+            <Link href="/#turismo" onClick={() => setMenuAbierto(false)} className="py-1.5">
               {t.nav.experiences}
             </Link>
-            <Link href="/blog" onClick={() => setOpen(false)} className="py-1.5">
+            <Link href="/blog" onClick={() => setMenuAbierto(false)} className="py-1.5">
               {t.nav.blog}
             </Link>
-            <Link href="/#contacto" onClick={() => setOpen(false)} className="py-1.5">
+            <Link href="/#contacto" onClick={() => setMenuAbierto(false)} className="py-1.5">
               {t.nav.contact}
             </Link>
           </div>
@@ -150,21 +153,21 @@ export function PublicNavbar({ settings }: { settings: HotelSettingsMap }) {
             </Button>
             {session?.user ? (
               <>
-                {isStaff && (
-                  <Link href="/admin" onClick={() => setOpen(false)}>
+                {esPersonal && (
+                  <Link href="/admin" onClick={() => setMenuAbierto(false)}>
                     <Button variant="outline" size="sm">{t.nav.adminPanel}</Button>
                   </Link>
                 )}
-                <Link href="/mi-cuenta" onClick={() => setOpen(false)}>
+                <Link href="/mi-cuenta" onClick={() => setMenuAbierto(false)}>
                   <Button variant="outline" size="sm">{t.nav.myAccount}</Button>
                 </Link>
               </>
             ) : (
-              <Link href="/login" onClick={() => setOpen(false)}>
+              <Link href="/login" onClick={() => setMenuAbierto(false)}>
                 <Button variant="outline" size="sm">{t.nav.login}</Button>
               </Link>
             )}
-            <Link href="/reservar" onClick={() => setOpen(false)} className="w-full">
+            <Link href="/reservar" onClick={() => setMenuAbierto(false)} className="w-full">
               <Button variant="accent" className="w-full">{t.nav.bookNow}</Button>
             </Link>
           </div>

@@ -6,17 +6,20 @@ import { ThemeProvider } from "next-themes";
 import { I18nProvider } from "@/lib/i18n/context";
 import type { Locale } from "@/lib/i18n/dictionaries";
 
-export function Providers({
+/**
+ * Envuelve la aplicación con los proveedores globales de sesión, tema e idioma.
+ */
+export function ProveedoresAplicacion({
   children,
-  initialLocale = "es",
+  idiomaInicial = "es",
 }: {
   children: React.ReactNode;
-  initialLocale?: Locale;
+  idiomaInicial?: Locale;
 }) {
   return (
     <SessionProvider>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <I18nProvider initialLocale={initialLocale}>{children}</I18nProvider>
+        <I18nProvider initialLocale={idiomaInicial}>{children}</I18nProvider>
       </ThemeProvider>
     </SessionProvider>
   );

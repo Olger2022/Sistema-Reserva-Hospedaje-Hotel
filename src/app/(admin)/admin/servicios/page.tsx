@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { formatCurrency } from "@/lib/utils";
+import { traducirCategoriaServicio } from "@/lib/estados-es";
 
 export default function AdminServicesPage() {
   const [services, setServices] = useState<Array<{ id: string; name: string; category: string; price: number; pricingUnit: string }>>([]);
@@ -161,7 +162,7 @@ export default function AdminServicesPage() {
             <div key={s.id} className="rounded-xl border border-border p-4 flex justify-between items-center">
               <div>
                 <p className="font-bold">{s.name}</p>
-                <p className="text-xs text-muted-foreground">{s.category}</p>
+                <p className="text-xs text-muted-foreground">{traducirCategoriaServicio(s.category)}</p>
               </div>
               <span className="font-extrabold text-primary">{formatCurrency(s.price)}</span>
             </div>

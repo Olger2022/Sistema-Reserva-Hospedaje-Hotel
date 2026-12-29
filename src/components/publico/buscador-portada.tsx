@@ -7,37 +7,39 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n/context";
 import type { HotelSettingsMap } from "@/lib/settings";
 
-function getTomorrowIso(offsetDays: number) {
-  const d = new Date();
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().split("T")[0];
+function obtenerFechaIso(diasOffset: number) {
+  const fecha = new Date();
+  fecha.setDate(fecha.getDate() + diasOffset);
+  return fecha.toISOString().split("T")[0];
 }
 
-export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
+/**
+ * Portada principal con imagen o video de fondo y barra de búsqueda de disponibilidad.
+ */
+export function BuscadorPortada({ settings }: { settings: HotelSettingsMap }) {
   const router = useRouter();
   const { t } = useI18n();
 
-  const [checkIn, setCheckIn] = useState(getTomorrowIso(1));
-  const [checkOut, setCheckOut] = useState(getTomorrowIso(3));
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
-  const [rooms, setRooms] = useState(1);
+  const [llegada, setLlegada] = useState(obtenerFechaIso(1));
+  const [salida, setSalida] = useState(obtenerFechaIso(3));
+  const [adultos, setAdultos] = useState(2);
+  const [ninos, setNinos] = useState(0);
+  const [habitaciones, setHabitaciones] = useState(1);
 
-  function handleSearch(e: React.FormEvent) {
+  function manejarBusqueda(e: React.FormEvent) {
     e.preventDefault();
     const params = new URLSearchParams({
-      checkIn,
-      checkOut,
-      adults: String(adults),
-      children: String(children),
-      rooms: String(rooms),
+      checkIn: llegada,
+      checkOut: salida,
+      adults: String(adultos),
+      children: String(ninos),
+      rooms: String(habitaciones),
     });
     router.push(`/reservar?${params.toString()}`);
   }
 
   return (
     <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden">
-      {/* Background image or video */}
       {settings.hero_video_url ? (
         <video
           autoPlay
@@ -56,7 +58,6 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
         />
       )}
 
-      {/* Amazonian warm gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-emerald-950/55 to-background" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 w-full text-center text-white space-y-8">
@@ -74,9 +75,8 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
           </p>
         </div>
 
-        {/* Availability Search Bar */}
         <form
-          onSubmit={handleSearch}
+          onSubmit={manejarBusqueda}
           className="mx-auto max-w-5xl rounded-3xl border border-white/20 bg-card/95 text-card-foreground p-4 sm:p-5 shadow-2xl backdrop-blur-lg"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end text-left">
@@ -88,9 +88,9 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
                 id="hero-checkin"
                 type="date"
                 required
-                min={getTomorrowIso(0)}
-                value={checkIn}
-                onChange={(e) => setCheckIn(e.target.value)}
+                min={obtenerFechaIso(0)}
+                value={llegada}
+                onChange={(e) => setLlegada(e.target.value)}
                 className="w-full h-11 rounded-xl border border-border bg-background px-3 text-sm font-medium"
               />
             </div>
@@ -103,9 +103,9 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
                 id="hero-checkout"
                 type="date"
                 required
-                min={checkIn}
-                value={checkOut}
-                onChange={(e) => setCheckOut(e.target.value)}
+                min={llegada}
+                value={salida}
+                onChange={(e) => setSalida(e.target.value)}
                 className="w-full h-11 rounded-xl border border-border bg-background px-3 text-sm font-medium"
               />
             </div>
@@ -116,8 +116,8 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
               </label>
               <select
                 id="hero-adults"
-                value={adults}
-                onChange={(e) => setAdults(Number(e.target.value))}
+                value={adultos}
+                onChange={(e) => setAdultos(Number(e.target.value))}
                 className="w-full h-11 rounded-xl border border-border bg-background px-3 text-sm font-medium"
               >
                 {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -132,8 +132,8 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
               </label>
               <select
                 id="hero-children"
-                value={children}
-                onChange={(e) => setChildren(Number(e.target.value))}
+                value={ninos}
+                onChange={(e) => setNinos(Number(e.target.value))}
                 className="w-full h-11 rounded-xl border border-border bg-background px-3 text-sm font-medium"
               >
                 {[0, 1, 2, 3, 4].map((n) => (
@@ -148,8 +148,8 @@ export function HeroSearch({ settings }: { settings: HotelSettingsMap }) {
               </label>
               <select
                 id="hero-rooms"
-                value={rooms}
-                onChange={(e) => setRooms(Number(e.target.value))}
+                value={habitaciones}
+                onChange={(e) => setHabitaciones(Number(e.target.value))}
                 className="w-full h-11 rounded-xl border border-border bg-background px-3 text-sm font-medium"
               >
                 {[1, 2, 3, 4].map((n) => (

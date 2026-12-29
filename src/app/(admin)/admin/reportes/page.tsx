@@ -28,7 +28,7 @@ const REPORTS = [
   },
   {
     type: "housekeeping",
-    title: "Productividad de Housekeeping",
+    title: "Productividad de Limpieza y Mantenimiento",
     desc: "Tareas completadas, tiempos y personal asignado.",
   },
 ];

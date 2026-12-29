@@ -17,56 +17,56 @@ import { Input } from "@/components/ui/input";
 import { normalizeWhatsAppLink } from "@/lib/utils";
 import type { HotelSettingsMap } from "@/lib/settings";
 
-interface ChatMsg {
+interface MensajeChat {
   id: string;
   senderType: string;
   content: string;
   metadata?: string | null;
 }
 
-function getChatSessionKey(): string {
+function obtenerClaveSesionChat(): string {
   if (typeof window === "undefined") return "";
-  let key = localStorage.getItem("hc_chat_session");
-  if (!key) {
-    key = `web_${Math.random().toString(36).slice(2, 11)}`;
-    localStorage.setItem("hc_chat_session", key);
+  let clave = localStorage.getItem("hc_chat_session");
+  if (!clave) {
+    clave = `web_${Math.random().toString(36).slice(2, 11)}`;
+    localStorage.setItem("hc_chat_session", clave);
   }
-  return key;
+  return clave;
 }
 
-export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
+/**
+ * Botones flotantes de WhatsApp y Asistente de Chat IA / en vivo para el sitio público.
+ */
+export function WidgetsFlotantes({ settings }: { settings: HotelSettingsMap }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMsg[]>([]);
-  const [chatStatus, setChatStatus] = useState("BOT");
-  const [input, setInput] = useState("");
-  const [sending, setSending] = useState(false);
+  const [abierto, setAbierto] = useState(false);
+  const [mensajes, setMensajes] = useState<MensajeChat[]>([]);
+  const [estadoChat, setEstadoChat] = useState("BOT");
+  const [entrada, setEntrada] = useState("");
+  const [enviando, setEnviando] = useState(false);
 
-  // Lead form
-  const [leadCaptured, setLeadCaptured] = useState(false);
-  const [showLeadForm, setShowLeadForm] = useState(false);
-  const [leadName, setLeadName] = useState("");
-  const [leadEmail, setLeadEmail] = useState("");
-  const [leadPhone, setLeadPhone] = useState("");
+  const [prospectoCapturado, setProspectoCapturado] = useState(false);
+  const [mostrarFormularioContacto, setMostrarFormularioContacto] = useState(false);
+  const [nombreContacto, setNombreContacto] = useState("");
+  const [correoContacto, setCorreoContacto] = useState("");
+  const [telefonoContacto, setTelefonoContacto] = useState("");
 
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  // Hide widgets inside admin panel
-  const isAdmin = pathname?.startsWith("/admin");
+  const referenciaScroll = useRef<HTMLDivElement>(null);
+  const esPanelAdmin = pathname?.startsWith("/admin");
 
   useEffect(() => {
-    const sessionKey = getChatSessionKey();
-    if (!open || !sessionKey || isAdmin) return;
-    const load = () => {
-      fetch(`/api/chat?sessionKey=${encodeURIComponent(sessionKey)}`)
+    const claveSesion = obtenerClaveSesionChat();
+    if (!abierto || !claveSesion || esPanelAdmin) return;
+    const cargar = () => {
+      fetch(`/api/chat?sessionKey=${encodeURIComponent(claveSesion)}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (data) {
-            setChatStatus(data.status || "BOT");
+            setEstadoChat(data.status || "BOT");
             if (Array.isArray(data.messages) && data.messages.length > 0) {
-              setMessages(data.messages);
+              setMensajes(data.messages);
             } else {
-              setMessages([
+              setMensajes([
                 {
                   id: "welcome",
                   senderType: "BOT",
@@ -78,35 +78,38 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
         })
         .catch(() => {});
     };
-    load();
-    const id = setInterval(load, 3000);
+    cargar();
+    const id = setInterval(cargar, 3000);
     return () => clearInterval(id);
-  }, [open, isAdmin, settings.ai_welcome_message]);
+  }, [abierto, esPanelAdmin, settings.ai_welcome_message]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, open]);
+    referenciaScroll.current?.scrollTo({
+      top: referenciaScroll.current.scrollHeight,
+      behavior: "smooth",
+    });
+  }, [mensajes, abierto]);
 
-  if (isAdmin) return null;
+  if (esPanelAdmin) return null;
 
-  const pageContextMsg = pathname?.startsWith("/habitaciones/")
+  const mensajeContexto = pathname?.startsWith("/habitaciones/")
     ? `Hola, quiero información sobre la habitación ${pathname.split("/").pop()?.replace(/-/g, " ")} en ${settings.hotel_name}`
     : pathname?.startsWith("/reservar")
     ? `Hola, necesito ayuda con mi reserva en ${settings.hotel_name}`
     : `Hola, quiero información sobre ${settings.hotel_name}`;
 
-  const whatsappUrl = normalizeWhatsAppLink(settings.hotel_whatsapp, pageContextMsg);
+  const enlaceWhatsapp = normalizeWhatsAppLink(settings.hotel_whatsapp, mensajeContexto);
 
-  async function sendMessage(e: React.FormEvent) {
+  async function enviarMensaje(e: React.FormEvent) {
     e.preventDefault();
-    const sessionKey = getChatSessionKey();
-    if (!input.trim() || !sessionKey) return;
-    const text = input.trim();
-    setInput("");
-    setSending(true);
-    setMessages((prev) => [
+    const claveSesion = obtenerClaveSesionChat();
+    if (!entrada.trim() || !claveSesion) return;
+    const texto = entrada.trim();
+    setEntrada("");
+    setEnviando(true);
+    setMensajes((prev) => [
       ...prev,
-      { id: `tmp-${Date.now()}`, senderType: "GUEST", content: text },
+      { id: `tmp-${Date.now()}`, senderType: "GUEST", content: texto },
     ]);
 
     try {
@@ -114,62 +117,61 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sessionKey,
+          sessionKey: claveSesion,
           action: "MESSAGE",
-          message: text,
+          message: texto,
           currentPage: pathname,
         }),
       });
       const data = await res.json();
       if (data.botReply) {
-        setMessages((prev) => [...prev, data.botReply]);
+        setMensajes((prev) => [...prev, data.botReply]);
       }
     } finally {
-      setSending(false);
+      setEnviando(false);
     }
   }
 
-  async function escalateToHuman() {
-    const sessionKey = getChatSessionKey();
-    if (!sessionKey) return;
+  async function solicitarAsesorHumano() {
+    const claveSesion = obtenerClaveSesionChat();
+    if (!claveSesion) return;
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        sessionKey,
+        sessionKey: claveSesion,
         action: "ESCALATE_HUMAN",
         currentPage: pathname,
       }),
     });
     const data = await res.json();
-    setChatStatus("WAITING_AGENT");
+    setEstadoChat("WAITING_AGENT");
     if (data.message) {
-      setMessages((prev) => [...prev, data.message]);
+      setMensajes((prev) => [...prev, data.message]);
     }
   }
 
-  async function saveLead(e: React.FormEvent) {
+  async function guardarContacto(e: React.FormEvent) {
     e.preventDefault();
-    const sessionKey = getChatSessionKey();
-    if (!sessionKey || !leadName) return;
+    const claveSesion = obtenerClaveSesionChat();
+    if (!claveSesion || !nombreContacto) return;
     await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        sessionKey,
+        sessionKey: claveSesion,
         action: "CAPTURE_LEAD",
         currentPage: pathname,
-        lead: { name: leadName, email: leadEmail, phone: leadPhone },
+        lead: { name: nombreContacto, email: correoContacto, phone: telefonoContacto },
       }),
     });
-    setLeadCaptured(true);
-    setShowLeadForm(false);
+    setProspectoCapturado(true);
+    setMostrarFormularioContacto(false);
   }
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-      {/* Chatbot / Live Chat Window */}
-      {open && (
+      {abierto && (
         <div
           role="dialog"
           aria-label={settings.ai_assistant_name}
@@ -183,9 +185,9 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
               <div className="leading-tight">
                 <p className="font-bold text-sm">{settings.ai_assistant_name}</p>
                 <p className="text-[11px] opacity-85">
-                  {chatStatus === "OPEN"
+                  {estadoChat === "OPEN"
                     ? "En línea con Asesor"
-                    : chatStatus === "WAITING_AGENT"
+                    : estadoChat === "WAITING_AGENT"
                     ? "Conectando con recepción..."
                     : "Asistente IA 24/7"}
                 </p>
@@ -194,49 +196,52 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
             <button
               type="button"
               aria-label="Cerrar chat"
-              onClick={() => setOpen(false)}
+              onClick={() => setAbierto(false)}
               className="rounded-full p-1 hover:bg-white/15"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 bg-background/50 text-sm">
-            {messages.map((m) => {
-              let actionMeta: { type?: string; url?: string; label?: string } | null = null;
+          <div
+            ref={referenciaScroll}
+            className="flex-1 overflow-y-auto p-4 space-y-3 bg-background/50 text-sm"
+          >
+            {mensajes.map((m) => {
+              let accionMeta: { type?: string; url?: string; label?: string } | null = null;
               if (m.metadata) {
                 try {
-                  actionMeta = JSON.parse(m.metadata);
+                  accionMeta = JSON.parse(m.metadata);
                 } catch {
-                  actionMeta = null;
+                  accionMeta = null;
                 }
               }
-              const isGuest = m.senderType === "GUEST";
-              const isSystem = m.senderType === "SYSTEM";
+              const esHuesped = m.senderType === "GUEST";
+              const esSistema = m.senderType === "SYSTEM";
               return (
                 <div
                   key={m.id}
                   className={`flex flex-col ${
-                    isGuest ? "items-end" : isSystem ? "items-center" : "items-start"
+                    esHuesped ? "items-end" : esSistema ? "items-center" : "items-start"
                   }`}
                 >
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 whitespace-pre-line text-xs leading-relaxed ${
-                      isGuest
+                      esHuesped
                         ? "bg-primary text-primary-foreground"
-                        : isSystem
+                        : esSistema
                         ? "bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 text-center"
                         : "bg-card border border-border text-foreground shadow-sm"
                     }`}
                   >
                     {m.content}
                   </div>
-                  {actionMeta?.url && (
+                  {accionMeta?.url && (
                     <Link
-                      href={actionMeta.url}
+                      href={accionMeta.url}
                       className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
                     >
-                      {actionMeta.label || "Ir ahora"} <ExternalLink className="h-3 w-3" />
+                      {accionMeta.label || "Ir ahora"} <ExternalLink className="h-3 w-3" />
                     </Link>
                   )}
                 </div>
@@ -244,27 +249,26 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
             })}
           </div>
 
-          {/* Quick Actions & Lead Capture */}
           <div className="px-3 py-2 border-t border-border bg-card flex flex-wrap gap-1.5 justify-between items-center">
             <button
               type="button"
-              onClick={escalateToHuman}
+              onClick={solicitarAsesorHumano}
               className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-muted hover:bg-muted/80"
             >
               <UserCheck className="h-3 w-3 text-primary" /> Hablar con un asesor
             </button>
             <div className="flex gap-1.5">
-              {!leadCaptured && (
+              {!prospectoCapturado && (
                 <button
                   type="button"
-                  onClick={() => setShowLeadForm(!showLeadForm)}
+                  onClick={() => setMostrarFormularioContacto(!mostrarFormularioContacto)}
                   className="text-[11px] font-semibold px-2.5 py-1 rounded-full border border-border hover:bg-muted"
                 >
                   Dejar mis datos
                 </button>
               )}
               <a
-                href={whatsappUrl}
+                href={enlaceWhatsapp}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-600 text-white hover:bg-emerald-700"
@@ -274,27 +278,27 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
             </div>
           </div>
 
-          {showLeadForm && (
-            <form onSubmit={saveLead} className="p-3 border-t border-border bg-muted/40 space-y-2">
+          {mostrarFormularioContacto && (
+            <form onSubmit={guardarContacto} className="p-3 border-t border-border bg-muted/40 space-y-2">
               <Input
                 required
                 placeholder="Tu nombre"
-                value={leadName}
-                onChange={(e) => setLeadName(e.target.value)}
+                value={nombreContacto}
+                onChange={(e) => setNombreContacto(e.target.value)}
                 className="h-8 text-xs"
               />
               <div className="flex gap-2">
                 <Input
                   type="email"
                   placeholder="Correo"
-                  value={leadEmail}
-                  onChange={(e) => setLeadEmail(e.target.value)}
+                  value={correoContacto}
+                  onChange={(e) => setCorreoContacto(e.target.value)}
                   className="h-8 text-xs"
                 />
                 <Input
                   placeholder="Teléfono"
-                  value={leadPhone}
-                  onChange={(e) => setLeadPhone(e.target.value)}
+                  value={telefonoContacto}
+                  onChange={(e) => setTelefonoContacto(e.target.value)}
                   className="h-8 text-xs"
                 />
               </div>
@@ -304,24 +308,23 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
             </form>
           )}
 
-          <form onSubmit={sendMessage} className="p-3 border-t border-border flex gap-2 bg-card">
+          <form onSubmit={enviarMensaje} className="p-3 border-t border-border flex gap-2 bg-card">
             <Input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
+              value={entrada}
+              onChange={(e) => setEntrada(e.target.value)}
               placeholder="Pregunta sobre tarifas, fechas o código..."
               className="h-9 text-xs"
             />
-            <Button type="submit" size="icon" className="h-9 w-9 shrink-0" disabled={sending}>
+            <Button type="submit" size="icon" className="h-9 w-9 shrink-0" disabled={enviando}>
               <Send className="h-4 w-4" />
             </Button>
           </form>
         </div>
       )}
 
-      {/* Floating Buttons */}
       <div className="flex items-center gap-2.5">
         <a
-          href={whatsappUrl}
+          href={enlaceWhatsapp}
           target="_blank"
           rel="noreferrer"
           aria-label="Chatear por WhatsApp"
@@ -333,7 +336,7 @@ export function FloatingWidgets({ settings }: { settings: HotelSettingsMap }) {
 
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          onClick={() => setAbierto(!abierto)}
           aria-label="Abrir asistente de Hospedaje Caballerito"
           className="h-13 w-13 rounded-full bg-primary hover:opacity-95 text-primary-foreground shadow-xl flex items-center justify-center transition hover:scale-105 relative"
         >

@@ -8,27 +8,30 @@ import { Input } from "@/components/ui/input";
 import { normalizeWhatsAppLink } from "@/lib/utils";
 import type { HotelSettingsMap } from "@/lib/settings";
 
-export function PublicFooter({ settings }: { settings: HotelSettingsMap }) {
-  const [email, setEmail] = useState("");
-  const [subStatus, setSubStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+/**
+ * Pie de página institucional con datos de contacto, políticas y suscripción al boletín.
+ */
+export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
+  const [correo, setCorreo] = useState("");
+  const [estadoSuscripcion, setEstadoSuscripcion] = useState<"idle" | "loading" | "done" | "error">("idle");
 
-  async function handleNewsletter(e: React.FormEvent) {
+  async function manejarSuscripcion(e: React.FormEvent) {
     e.preventDefault();
-    setSubStatus("loading");
+    setEstadoSuscripcion("loading");
     try {
       const res = await fetch("/api/public/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: correo }),
       });
       if (res.ok) {
-        setSubStatus("done");
-        setEmail("");
+        setEstadoSuscripcion("done");
+        setCorreo("");
       } else {
-        setSubStatus("error");
+        setEstadoSuscripcion("error");
       }
     } catch {
-      setSubStatus("error");
+      setEstadoSuscripcion("error");
     }
   }
 
@@ -104,7 +107,7 @@ export function PublicFooter({ settings }: { settings: HotelSettingsMap }) {
               <li className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary shrink-0" />
                 <span>
-                  Check-in {settings.check_in_time} / Check-out {settings.check_out_time}
+                  Entrada {settings.check_in_time} / Salida {settings.check_out_time}
                 </span>
               </li>
             </ul>
@@ -117,7 +120,7 @@ export function PublicFooter({ settings }: { settings: HotelSettingsMap }) {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link href="/reservar" className="hover:text-primary">
-                  Motor de Reservas Online
+                  Motor de Reservas en Línea
                 </Link>
               </li>
               <li>
@@ -145,27 +148,27 @@ export function PublicFooter({ settings }: { settings: HotelSettingsMap }) {
 
           <div className="space-y-3">
             <h4 className="font-bold text-sm uppercase tracking-wider text-accent">
-              Ofertas Amazónicas (Newsletter)
+              Ofertas Amazónicas (Boletín)
             </h4>
             <p className="text-xs text-muted-foreground">
               Recibe promociones de temporada, feriados de Ecuador y guías de aventura en Morona Santiago.
             </p>
-            {subStatus === "done" ? (
+            {estadoSuscripcion === "done" ? (
               <div className="flex items-center gap-2 text-xs text-emerald-600 font-semibold p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 ¡Suscripción confirmada! Gracias por unirte.
               </div>
             ) : (
-              <form onSubmit={handleNewsletter} className="flex gap-2">
+              <form onSubmit={manejarSuscripcion} className="flex gap-2">
                 <Input
                   type="email"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={correo}
+                  onChange={(e) => setCorreo(e.target.value)}
                   placeholder="tu@correo.com"
-                  aria-label="Correo para newsletter"
+                  aria-label="Correo para boletín informativo"
                 />
-                <Button type="submit" size="icon" aria-label="Suscribirse" disabled={subStatus === "loading"}>
+                <Button type="submit" size="icon" aria-label="Suscribirse" disabled={estadoSuscripcion === "loading"}>
                   <Send className="h-4 w-4" />
                 </Button>
               </form>

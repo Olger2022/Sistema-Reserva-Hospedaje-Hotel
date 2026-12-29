@@ -12,8 +12,11 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./backups:/backups
+    networks:
+      - default
+      - postgres-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hospedaje_caballerito"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,11 +31,43 @@ services:
       - .env
     environment:
       DATABASE_URL: "postgresql://postgres:caballerito_pg_password@db:5432/hospedaje_caballerito?schema=public"
+      DIRECT_URL: "postgresql://postgres:caballerito_pg_password@db:5432/hospedaje_caballerito?schema=public"
       NEXT_PUBLIC_APP_URL: "http://localhost:3000"
       AUTH_URL: "http://localhost:3000"
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: caballerito_pgadmin
+    profiles: ["pgadmin"]
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@hospedajecaballerito.com
+      PGADMIN_DEFAULT_PASSWORD: caballerito_pg_password
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5051:80"
+    volumes:
+      - pgadmin_caballerito_data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+      - postgres-net
+
+networks:
+  default:
+    name: sistema-reserva-hospedaje-hotel_default
+  postgres-net:
+    external: true
+    name: postgres-net
 
 volumes:
   pg_data:
+  pgadmin_caballerito_data:

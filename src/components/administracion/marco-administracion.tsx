@@ -26,10 +26,10 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SelectorTema } from "@/components/comunes/selector-tema";
 import { canAccessModuleFromList } from "@/lib/auth/rbac";
 
-interface AdminShellProps {
+interface MarcoAdministracionProps {
   children: React.ReactNode;
   hotelName: string;
   user: {
@@ -41,70 +41,72 @@ interface AdminShellProps {
   };
 }
 
-const NAV_ITEMS = [
-  { href: "/admin", label: "Dashboard", module: "dashboard", icon: LayoutDashboard },
-  { href: "/admin/reservas", label: "Reservas & Timeline", module: "reservations", icon: CalendarRange },
-  { href: "/admin/habitaciones", label: "Habitaciones & iCal", module: "rooms", icon: BedDouble },
-  { href: "/admin/tarifas", label: "Tarifas & Promos", module: "rates", icon: Tags },
-  { href: "/admin/huespedes", label: "Huéspedes (CRM)", module: "guests", icon: Users },
-  { href: "/admin/pagos", label: "Pagos & Facturas", module: "payments", icon: CreditCard },
-  { href: "/admin/housekeeping", label: "Housekeeping", module: "housekeeping", icon: Sparkles },
-  { href: "/admin/servicios", label: "Servicios & Consumos", module: "services", icon: Utensils },
-  { href: "/admin/chat", label: "Chat en Vivo & WA", module: "chat", icon: MessageSquare },
-  { href: "/admin/contenido", label: "Contenido & Reseñas", module: "content", icon: FileText },
-  { href: "/admin/reportes", label: "Reportes (PDF/XLSX)", module: "reports", icon: BarChart3 },
-  { href: "/admin/usuarios", label: "Usuarios & Roles", module: "users", icon: Shield },
-  { href: "/admin/configuracion", label: "Configuración", module: "settings", icon: Settings },
+const ELEMENTOS_MENU_ADMIN = [
+  { href: "/admin", etiqueta: "Panel Principal", modulo: "dashboard", icono: LayoutDashboard },
+  { href: "/admin/reservas", etiqueta: "Reservas y Calendario", modulo: "reservations", icono: CalendarRange },
+  { href: "/admin/habitaciones", etiqueta: "Habitaciones e iCal", modulo: "rooms", icono: BedDouble },
+  { href: "/admin/tarifas", etiqueta: "Tarifas y Promociones", modulo: "rates", icono: Tags },
+  { href: "/admin/huespedes", etiqueta: "Huéspedes (CRM)", modulo: "guests", icono: Users },
+  { href: "/admin/pagos", etiqueta: "Pagos y Facturas", modulo: "payments", icono: CreditCard },
+  { href: "/admin/housekeeping", etiqueta: "Limpieza y Mantenimiento", modulo: "housekeeping", icono: Sparkles },
+  { href: "/admin/servicios", etiqueta: "Servicios y Consumos", modulo: "services", icono: Utensils },
+  { href: "/admin/chat", etiqueta: "Chat en Vivo y WhatsApp", modulo: "chat", icono: MessageSquare },
+  { href: "/admin/contenido", etiqueta: "Contenido y Reseñas", modulo: "content", icono: FileText },
+  { href: "/admin/reportes", etiqueta: "Reportes (PDF/Excel)", modulo: "reports", icono: BarChart3 },
+  { href: "/admin/usuarios", etiqueta: "Usuarios y Roles", modulo: "users", icono: Shield },
+  { href: "/admin/configuracion", etiqueta: "Configuración", modulo: "settings", icono: Settings },
 ];
 
-export function AdminShell({ children, hotelName, user }: AdminShellProps) {
+/**
+ * Contenedor principal del panel administrativo con menú lateral por permisos y notificaciones.
+ */
+export function MarcoAdministracion({ children, hotelName, user }: MarcoAdministracionProps) {
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [notifications, setNotifications] = useState<
+  const [menuLateralAbierto, setMenuLateralAbierto] = useState(false);
+  const [notificaciones, setNotificaciones] = useState<
     Array<{ id: string; title: string; message: string; isRead: boolean; link: string | null }>
   >([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [notifOpen, setNotifOpen] = useState(false);
+  const [cantidadNoLeidas, setCantidadNoLeidas] = useState(0);
+  const [notificacionesAbiertas, setNotificacionesAbiertas] = useState(false);
 
-  const visibleNav = NAV_ITEMS.filter((item) => {
-    if (item.module === "content") {
+  const navegacionVisible = ELEMENTOS_MENU_ADMIN.filter((item) => {
+    if (item.modulo === "content") {
       return (
         canAccessModuleFromList(user.permissions, user.roleSlug, "content", "view") ||
         canAccessModuleFromList(user.permissions, user.roleSlug, "reviews", "view")
       );
     }
-    return canAccessModuleFromList(user.permissions, user.roleSlug, item.module, "view");
+    return canAccessModuleFromList(user.permissions, user.roleSlug, item.modulo, "view");
   });
 
   useEffect(() => {
-    const load = () => {
+    const cargar = () => {
       fetch("/api/admin/notifications")
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (data) {
-            setNotifications(data.notifications || []);
-            setUnreadCount(data.unreadCount || 0);
+            setNotificaciones(data.notifications || []);
+            setCantidadNoLeidas(data.unreadCount || 0);
           }
         })
         .catch(() => {});
     };
-    load();
-    const id = setInterval(load, 15000);
+    cargar();
+    const id = setInterval(cargar, 15000);
     return () => clearInterval(id);
   }, []);
 
-  async function markAllRead() {
+  async function marcarTodasLeidas() {
     await fetch("/api/admin/notifications", { method: "PATCH" });
-    setUnreadCount(0);
-    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    setCantidadNoLeidas(0);
+    setNotificaciones((prev) => prev.map((n) => ({ ...n, isRead: true })));
   }
 
   return (
     <div className="min-h-screen flex bg-background">
-      {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 w-64 border-r border-border bg-card flex flex-col transition-transform lg:static lg:translate-x-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          menuLateralAbierto ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="h-16 px-4 border-b border-border flex items-center justify-between">
@@ -121,17 +123,18 @@ export function AdminShell({ children, hotelName, user }: AdminShellProps) {
           </Link>
           <button
             type="button"
+            aria-label="Cerrar menú lateral"
             className="lg:hidden p-1"
-            onClick={() => setSidebarOpen(false)}
+            onClick={() => setMenuLateralAbierto(false)}
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-          {visibleNav.map((item) => {
-            const Icon = item.icon;
-            const active =
+          {navegacionVisible.map((item) => {
+            const Icono = item.icono;
+            const activo =
               item.href === "/admin"
                 ? pathname === "/admin"
                 : pathname.startsWith(item.href);
@@ -139,15 +142,15 @@ export function AdminShell({ children, hotelName, user }: AdminShellProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setSidebarOpen(false)}
+                onClick={() => setMenuLateralAbierto(false)}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                  active
+                  activo
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                <Icono className="h-4 w-4 shrink-0" />
+                <span>{item.etiqueta}</span>
               </Link>
             );
           })}
@@ -173,7 +176,6 @@ export function AdminShell({ children, hotelName, user }: AdminShellProps) {
         </div>
       </aside>
 
-      {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         <header className="h-16 border-b border-border bg-card/80 backdrop-blur px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
@@ -181,8 +183,9 @@ export function AdminShell({ children, hotelName, user }: AdminShellProps) {
               type="button"
               variant="ghost"
               size="icon"
+              aria-label="Abrir menú lateral"
               className="lg:hidden"
-              onClick={() => setSidebarOpen(true)}
+              onClick={() => setMenuLateralAbierto(true)}
             >
               <Menu className="h-5 w-5" />
             </Button>
@@ -193,44 +196,44 @@ export function AdminShell({ children, hotelName, user }: AdminShellProps) {
           </div>
 
           <div className="flex items-center gap-2 relative">
-            <ThemeToggle />
+            <SelectorTema />
             <Button
               type="button"
               variant="ghost"
               size="icon"
               aria-label="Notificaciones"
-              onClick={() => setNotifOpen(!notifOpen)}
+              onClick={() => setNotificacionesAbiertas(!notificacionesAbiertas)}
               className="relative"
             >
               <Bell className="h-4 w-4" />
-              {unreadCount > 0 && (
+              {cantidadNoLeidas > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-accent text-[10px] font-bold text-white flex items-center justify-center">
-                  {unreadCount}
+                  {cantidadNoLeidas}
                 </span>
               )}
             </Button>
 
-            {notifOpen && (
+            {notificacionesAbiertas && (
               <div className="absolute right-0 top-12 w-80 rounded-2xl border border-border bg-card shadow-xl p-4 space-y-3 z-50">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-xs uppercase">Notificaciones</span>
                   <button
                     type="button"
-                    onClick={markAllRead}
+                    onClick={marcarTodasLeidas}
                     className="text-xs text-primary hover:underline"
                   >
                     Marcar leídas
                   </button>
                 </div>
                 <div className="max-h-64 overflow-y-auto space-y-2">
-                  {notifications.length === 0 ? (
+                  {notificaciones.length === 0 ? (
                     <p className="text-xs text-muted-foreground">Sin notificaciones.</p>
                   ) : (
-                    notifications.map((n) => (
+                    notificaciones.map((n) => (
                       <Link
                         key={n.id}
                         href={n.link || "/admin"}
-                        onClick={() => setNotifOpen(false)}
+                        onClick={() => setNotificacionesAbiertas(false)}
                         className={`block rounded-xl p-2.5 text-xs border ${
                           n.isRead ? "border-border/50 opacity-75" : "border-primary/30 bg-primary/5"
                         }`}

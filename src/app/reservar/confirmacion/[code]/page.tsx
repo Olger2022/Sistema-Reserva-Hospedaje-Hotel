@@ -5,8 +5,9 @@ import { CheckCircle2, FileDown, MessageCircle, Receipt, ArrowRight } from "luci
 import { prisma } from "@/lib/prisma";
 import { getPublicHotelSettings } from "@/lib/settings";
 import { formatCurrency, formatDateEC, normalizeWhatsAppLink } from "@/lib/utils";
-import { PublicNavbar } from "@/components/public/navbar";
-import { PublicFooter } from "@/components/public/footer";
+import { BarraNavegacion } from "@/components/publico/barra-navegacion";
+import { PiePagina } from "@/components/publico/pie-pagina";
+import { traducirEstadoPago, traducirEstadoReserva, traducirProveedorPago } from "@/lib/estados-es";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -47,14 +48,14 @@ export default async function ReservationConfirmationPage({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <PublicNavbar settings={settings} />
+      <BarraNavegacion settings={settings} />
       <main className="flex-1 mx-auto max-w-4xl px-4 py-12 sm:px-6 w-full space-y-6">
         <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <CheckCircle2 className="h-12 w-12 text-emerald-600 shrink-0" />
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                Estado: {reservation.status}
+                Estado: {traducirEstadoReserva(reservation.status)}
               </p>
               <h1 className="text-2xl font-extrabold">
                 Reserva {reservation.code}
@@ -143,11 +144,11 @@ export default async function ReservationConfirmationPage({
                 {reservation.payments.map((p) => (
                   <div key={p.id} className="flex items-center justify-between text-xs">
                     <span>
-                      {p.provider} ({p.transactionId || p.bankReference})
+                      {traducirProveedorPago(p.provider)} ({p.transactionId || p.bankReference})
                     </span>
                     <div className="flex items-center gap-2">
                       <Badge variant={p.status === "COMPLETED" ? "success" : "warning"}>
-                        {p.status}
+                        {traducirEstadoPago(p.status)}
                       </Badge>
                       <span className="font-bold">{formatCurrency(p.amount, settings.currency)}</span>
                     </div>
@@ -187,7 +188,7 @@ export default async function ReservationConfirmationPage({
           </CardContent>
         </Card>
       </main>
-      <PublicFooter settings={settings} />
+      <PiePagina settings={settings} />
     </div>
   );
 }

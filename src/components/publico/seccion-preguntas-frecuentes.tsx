@@ -3,15 +3,18 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-export interface FaqItem {
+export interface ElementoPreguntaFrecuente {
   id: string;
   question: string;
   answer: string;
   category: string;
 }
 
-export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
-  const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
+/**
+ * Acordeón de preguntas frecuentes sobre reservas, pagos y estadía.
+ */
+export function SeccionPreguntasFrecuentes({ faqs }: { faqs: ElementoPreguntaFrecuente[] }) {
+  const [idAbierto, setIdAbierto] = useState<string | null>(faqs[0]?.id ?? null);
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
@@ -26,7 +29,7 @@ export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
 
       <div className="space-y-3">
         {faqs.map((faq) => {
-          const isOpen = openId === faq.id;
+          const abierto = idAbierto === faq.id;
           return (
             <div
               key={faq.id}
@@ -34,18 +37,18 @@ export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
             >
               <button
                 type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenId(isOpen ? null : faq.id)}
+                aria-expanded={abierto}
+                onClick={() => setIdAbierto(abierto ? null : faq.id)}
                 className="w-full flex items-center justify-between gap-4 p-5 text-left font-semibold hover:bg-muted/50 transition"
               >
                 <span>{faq.question}</span>
                 <ChevronDown
                   className={`h-5 w-5 shrink-0 text-primary transition-transform ${
-                    isOpen ? "rotate-180" : ""
+                    abierto ? "rotate-180" : ""
                   }`}
                 />
               </button>
-              {isOpen && (
+              {abierto && (
                 <div className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border/50 pt-3">
                   {faq.answer}
                 </div>

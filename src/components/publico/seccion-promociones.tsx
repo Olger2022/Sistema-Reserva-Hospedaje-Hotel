@@ -6,7 +6,7 @@ import { Timer, Tag, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
-export interface PromoItem {
+export interface ElementoPromocion {
   id: string;
   title: string;
   slug: string;
@@ -18,35 +18,40 @@ export interface PromoItem {
   roomTypeSlug?: string | null;
 }
 
-function Countdown({ endsAt }: { endsAt: string }) {
-  const [text, setText] = useState("Calculando...");
+function CuentaRegresiva({ fechaFin }: { fechaFin: string }) {
+  const [texto, setTexto] = useState("Calculando...");
 
   useEffect(() => {
-    const update = () => {
-      const diff = new Date(endsAt).getTime() - Date.now();
+    const actualizar = () => {
+      const diff = new Date(fechaFin).getTime() - Date.now();
       if (diff <= 0) {
-        setText("Últimas horas");
+        setTexto("Últimas horas");
         return;
       }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      setText(`${days}d ${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`);
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+      setTexto(
+        `${dias}d ${String(horas).padStart(2, "0")}h ${String(minutos).padStart(2, "0")}m ${String(segundos).padStart(2, "0")}s`
+      );
     };
-    update();
-    const id = setInterval(update, 1000);
+    actualizar();
+    const id = setInterval(actualizar, 1000);
     return () => clearInterval(id);
-  }, [endsAt]);
+  }, [fechaFin]);
 
   return (
     <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2.5 py-1 rounded-full">
-      <Timer className="h-3.5 w-3.5" /> {text}
+      <Timer className="h-3.5 w-3.5" /> {texto}
     </span>
   );
 }
 
-export function PromotionsSection({ promotions }: { promotions: PromoItem[] }) {
+/**
+ * Sección de promociones destacadas con cuenta regresiva en tiempo real.
+ */
+export function SeccionPromociones({ promotions }: { promotions: ElementoPromocion[] }) {
   if (promotions.length === 0) return null;
 
   return (
@@ -88,7 +93,7 @@ export function PromotionsSection({ promotions }: { promotions: PromoItem[] }) {
 
             <div className="sm:w-3/5 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-2.5">
-                <Countdown endsAt={promo.endsAt} />
+                <CuentaRegresiva fechaFin={promo.endsAt} />
                 <h3 className="text-xl font-bold">{promo.title}</h3>
                 <p className="text-sm text-muted-foreground">{promo.description}</p>
                 <p className="text-xs font-medium text-primary">

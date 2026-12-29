@@ -3,12 +3,14 @@ WORKDIR /app
 
 FROM base AS deps
 COPY package*.json ./
+COPY prisma ./prisma
 RUN npm ci --legacy-peer-deps
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV DATABASE_URL="postgresql://postgres:postgres@localhost:5432/hospedaje_caballerito?schema=public"
+ENV DIRECT_URL="postgresql://postgres:postgres@localhost:5432/hospedaje_caballerito?schema=public"
 ENV AUTH_SECRET="build-time-placeholder-secret-32-chars"
 RUN npx prisma generate
 RUN npm run build

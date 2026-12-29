@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
-import { Providers } from "@/components/providers";
-import { FloatingWidgets } from "@/components/chat/floating-widgets";
+import { ProveedoresAplicacion } from "@/components/comunes/proveedores-aplicacion";
+import { WidgetsFlotantes } from "@/components/chat/widgets-flotantes";
 import { getPublicHotelSettings } from "@/lib/settings";
 import type { Locale } from "@/lib/i18n/dictionaries";
 
@@ -72,10 +72,10 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Providers initialLocale={initialLocale}>
+        <ProveedoresAplicacion idiomaInicial={initialLocale}>
           {children}
-          <FloatingWidgets settings={settings} />
-        </Providers>
+          <WidgetsFlotantes settings={settings} />
+        </ProveedoresAplicacion>
       </body>
     </html>
   );

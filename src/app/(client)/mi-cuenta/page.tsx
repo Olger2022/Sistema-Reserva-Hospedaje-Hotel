@@ -2,9 +2,9 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { getPublicHotelSettings } from "@/lib/settings";
-import { PublicNavbar } from "@/components/public/navbar";
-import { PublicFooter } from "@/components/public/footer";
-import { AccountDashboard } from "@/components/client/account-dashboard";
+import { BarraNavegacion } from "@/components/publico/barra-navegacion";
+import { PiePagina } from "@/components/publico/pie-pagina";
+import { PanelMiCuenta } from "@/components/cliente/panel-mi-cuenta";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +44,7 @@ export default async function MiCuentaPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <PublicNavbar settings={settings} />
+      <BarraNavegacion settings={settings} />
       <main className="flex-1 mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 w-full space-y-6">
         <div>
           <h1 className="text-3xl font-extrabold">Mi Cuenta</h1>
@@ -53,7 +53,7 @@ export default async function MiCuentaPage() {
           </p>
         </div>
 
-        <AccountDashboard
+        <PanelMiCuenta
           user={{
             id: user.id,
             name: user.name,
@@ -86,7 +86,7 @@ export default async function MiCuentaPage() {
           }))}
         />
       </main>
-      <PublicFooter settings={settings} />
+      <PiePagina settings={settings} />
     </div>
   );
 }

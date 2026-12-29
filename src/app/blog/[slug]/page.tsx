@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getPublicHotelSettings } from "@/lib/settings";
 import { formatDateEC } from "@/lib/utils";
-import { PublicNavbar } from "@/components/public/navbar";
-import { PublicFooter } from "@/components/public/footer";
+import { BarraNavegacion } from "@/components/publico/barra-navegacion";
+import { PiePagina } from "@/components/publico/pie-pagina";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -23,7 +23,7 @@ export default async function BlogDetailPage({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <PublicNavbar settings={settings} />
+      <BarraNavegacion settings={settings} />
       <main className="flex-1 mx-auto max-w-3xl px-4 py-12 sm:px-6 w-full space-y-6">
         <Link href="/blog" className="text-sm font-semibold text-primary hover:underline">
           ← Volver al blog
@@ -56,7 +56,7 @@ export default async function BlogDetailPage({
           </Link>
         </div>
       </main>
-      <PublicFooter settings={settings} />
+      <PiePagina settings={settings} />
     </div>
   );
 }

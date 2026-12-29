@@ -6,6 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import {
+  traducirEstadoHabitacion,
+  traducirEstadoLimpieza,
+  traducirEstadoOperativo,
+  traducirTipoTareaLimpieza,
+} from "@/lib/estados-es";
 
 export default function AdminHousekeepingPage() {
   const [rooms, setRooms] = useState<Array<{ id: string; number: string; status: string; cleaningStatus: string; roomType: { name: string } }>>([]);
@@ -89,7 +95,7 @@ export default function AdminHousekeepingPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-primary" /> Housekeeping y Mantenimiento
+          <Sparkles className="h-6 w-6 text-primary" /> Limpieza y Mantenimiento
         </h1>
         <p className="text-sm text-muted-foreground">
           Control de estado de limpieza por habitación, tareas asignadas e incidencias técnicas.
@@ -103,11 +109,11 @@ export default function AdminHousekeepingPage() {
             <div className="flex justify-between items-center">
               <span className="font-extrabold">Hab. #{rm.number}</span>
               <Badge variant={rm.cleaningStatus === "CLEAN" ? "success" : "warning"}>
-                {rm.cleaningStatus}
+                {traducirEstadoLimpieza(rm.cleaningStatus)}
               </Badge>
             </div>
             <p className="text-[11px] text-muted-foreground truncate">{rm.roomType.name}</p>
-            <p className="text-[11px] font-medium">Estado: {rm.status}</p>
+            <p className="text-[11px] font-medium">Estado: {traducirEstadoHabitacion(rm.status)}</p>
           </Card>
         ))}
       </div>
@@ -140,7 +146,7 @@ export default function AdminHousekeepingPage() {
                 <div key={t.id} className="flex items-center justify-between border-b border-border/50 pb-2">
                   <div>
                     <p className="font-bold">
-                      Hab. #{t.room.number} • {t.taskType}
+                      Hab. #{t.room.number} • {traducirTipoTareaLimpieza(t.taskType)}
                     </p>
                     <p className="text-muted-foreground">
                       {t.assignedTo?.name || "Por asignar"} {t.notes ? `— ${t.notes}` : ""}
@@ -148,7 +154,7 @@ export default function AdminHousekeepingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={t.status === "COMPLETED" || t.status === "VERIFIED" ? "success" : "warning"}>
-                      {t.status}
+                      {traducirEstadoOperativo(t.status)}
                     </Badge>
                     {t.status !== "VERIFIED" && (
                       <Button
@@ -197,7 +203,7 @@ export default function AdminHousekeepingPage() {
                       {tk.title}
                     </p>
                     <Badge variant={tk.status === "RESOLVED" ? "success" : "destructive"}>
-                      {tk.status}
+                      {traducirEstadoOperativo(tk.status)}
                     </Badge>
                   </div>
                   {tk.status !== "RESOLVED" && (

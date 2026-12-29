@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { traducirEstadoResena } from "@/lib/estados-es";
 
 export default function AdminContentPage() {
   const [reviews, setReviews] = useState<Array<{ id: string; authorName: string; rating: number; comment: string; status: string; adminReply: string | null }>>([]);
@@ -103,7 +104,9 @@ export default function AdminContentPage() {
             <div key={rev.id} className="rounded-xl border border-border p-4 space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="font-bold">{rev.authorName} ({rev.rating}★)</span>
-                <Badge variant={rev.status === "APPROVED" ? "success" : "warning"}>{rev.status}</Badge>
+                <Badge variant={rev.status === "APPROVED" ? "success" : "warning"}>
+                  {traducirEstadoResena(rev.status)}
+                </Badge>
               </div>
               <p className="text-muted-foreground">{rev.comment}</p>
               <div className="flex gap-2">

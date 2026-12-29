@@ -25,7 +25,7 @@ const DEMO_ACCOUNTS = [
   { role: "Gerente", email: "gerente@hospedajecaballerito.com" },
   { role: "Recepcionista", email: "recepcion@hospedajecaballerito.com" },
   { role: "Finanzas", email: "finanzas@hospedajecaballerito.com" },
-  { role: "Housekeeping", email: "limpieza@hospedajecaballerito.com" },
+  { role: "Limpieza", email: "limpieza@hospedajecaballerito.com" },
   { role: "Marketing", email: "marketing@hospedajecaballerito.com" },
   { role: "Huésped", email: "huesped@hospedajecaballerito.com" },
 ];
