@@ -56,7 +56,7 @@ interface PanelMiCuentaProps {
 }
 
 /**
- * Panel privado del huésped para gestionar reservas, perfil personal y seguridad 2FA.
+ * Panel privado del huesped para gestionar reservas, perfil personal y seguridad 2FA.
  */
 export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaProps) {
   const router = useRouter();
@@ -154,7 +154,7 @@ export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaPr
         </CardHeader>
         <CardContent className="space-y-4">
           {reservations.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aún no tienes reservaciones registradas.</p>
+            <p className="text-sm text-muted-foreground">Aun no tienes reservaciones registradas.</p>
           ) : (
             reservations.map((r) => (
               <div
@@ -224,7 +224,7 @@ export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaPr
           <CardContent>
             <form onSubmit={manejarGuardarPerfil} className="space-y-4">
               <div className="space-y-1">
-                <Label>Correo electrónico</Label>
+                <Label>Correo electronico</Label>
                 <Input value={user.email} disabled />
               </div>
               <div className="space-y-1">
@@ -232,11 +232,11 @@ export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaPr
                 <Input value={nombre} onChange={(e) => setNombre(e.target.value)} />
               </div>
               <div className="space-y-1">
-                <Label>Teléfono / WhatsApp</Label>
+                <Label>Telefono / WhatsApp</Label>
                 <Input value={telefono} onChange={(e) => setTelefono(e.target.value)} />
               </div>
               <div className="space-y-1">
-                <Label>Cédula / Pasaporte</Label>
+                <Label>Cedula / Pasaporte</Label>
                 <Input value={numeroDocumento} onChange={(e) => setNumeroDocumento(e.target.value)} />
               </div>
               <Button type="submit" disabled={ocupado}>
@@ -256,7 +256,7 @@ export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaPr
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between rounded-xl border border-border p-3">
               <div>
-                <p className="font-semibold text-sm">Autenticación en Dos Pasos (2FA)</p>
+                <p className="font-semibold text-sm">Autenticacion en Dos Pasos (2FA)</p>
                 <p className="text-xs text-muted-foreground">
                   Estado: {user.twoFactorEnabled ? "Activado ✓" : "Desactivado"}
                 </p>
@@ -289,7 +289,7 @@ export function PanelMiCuenta({ user, reservations, auditLogs }: PanelMiCuentaPr
 
             <div className="border-t border-border pt-4 flex items-center justify-between">
               <span className="text-xs text-muted-foreground">
-                ¿Iniciaste sesión en otro dispositivo?
+                ¿Iniciaste sesion en otro dispositivo?
               </span>
               <Button type="button" size="sm" variant="destructive" onClick={manejarCerrarTodasSesiones}>
                 <LogOut className="h-3.5 w-3.5" /> Cerrar todas las sesiones

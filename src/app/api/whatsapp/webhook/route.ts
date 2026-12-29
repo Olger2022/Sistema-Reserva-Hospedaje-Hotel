@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   if (mode === "subscribe" && token === expected) {
     return new NextResponse(challenge || "", { status: 200 });
   }
-  return NextResponse.json({ error: "Verificación fallida" }, { status: 403 });
+  return NextResponse.json({ error: "Verificacion fallida" }, { status: 403 });
 }
 
 export async function POST(req: Request) {

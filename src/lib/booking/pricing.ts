@@ -4,11 +4,11 @@ import { diffNights } from "@/lib/utils";
 
 const ECUADOR_FIXED_HOLIDAYS = new Set([
   "01-01", // Año Nuevo
-  "05-01", // Día del Trabajo
+  "05-01", // Dia del Trabajo
   "05-24", // Batalla de Pichincha
   "08-10", // Primer Grito de Independencia
   "10-09", // Independencia de Guayaquil
-  "11-02", // Día de los Difuntos
+  "11-02", // Dia de los Difuntos
   "11-03", // Independencia de Cuenca
   "12-25", // Navidad
 ]);
@@ -42,7 +42,7 @@ export async function calculateRoomTypeStayPrice(params: {
     where: { id: params.roomTypeId },
   });
   if (!roomType) {
-    throw new Error("Tipo de habitación no encontrado");
+    throw new Error("Tipo de habitacion no encontrado");
   }
 
   const nights = diffNights(params.checkIn, params.checkOut);
@@ -82,7 +82,7 @@ export async function calculateRoomTypeStayPrice(params: {
         : roomType.basePrice;
 
     let multiplier = 1.0;
-    let reason = isWeekend ? "Fin de semana" : "Tarifa estándar";
+    let reason = isWeekend ? "Fin de semana" : "Tarifa estandar";
 
     const matchingSeason = seasons.find(
       (s) => nightDate >= s.startDate && nightDate <= s.endDate

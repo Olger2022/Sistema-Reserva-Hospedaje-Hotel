@@ -114,5 +114,5 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ task });
   }
 
-  return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
+  return NextResponse.json({ error: "Tipo invalido" }, { status: 400 });
 }

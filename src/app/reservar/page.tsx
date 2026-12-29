@@ -15,10 +15,10 @@ export default async function ReservarPage() {
       <main className="flex-1 mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 w-full space-y-6">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight">
-            Reserva tu Estadía en {settings.hotel_name}
+            Reserva tu Estadia en {settings.hotel_name}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Confirmación inmediata, mejor tarifa garantizada y atención en {settings.hotel_city}.
+            Confirmacion inmediata, mejor tarifa garantizada y atencion en {settings.hotel_city}.
           </p>
         </div>
 

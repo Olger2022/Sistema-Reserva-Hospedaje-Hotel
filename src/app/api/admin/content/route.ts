@@ -40,7 +40,7 @@ export async function POST(req: Request) {
         excerpt: body.excerpt || body.content?.slice(0, 140) || "",
         content: body.content,
         coverImage: body.coverImage || null,
-        category: body.category || "Turismo Amazónico",
+        category: body.category || "Turismo Amazonico",
         authorName: session.user.name || "Hospedaje Caballerito",
       },
     });
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ faq }, { status: 201 });
   }
 
-  return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
+  return NextResponse.json({ error: "Tipo invalido" }, { status: 400 });
 }
 
 export async function PATCH(req: Request) {
@@ -95,5 +95,5 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ template: updated });
   }
 
-  return NextResponse.json({ error: "Acción inválida" }, { status: 400 });
+  return NextResponse.json({ error: "Accion invalida" }, { status: 400 });
 }

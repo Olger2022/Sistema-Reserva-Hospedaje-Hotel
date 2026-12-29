@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Botón para alternar entre modo claro y modo oscuro.
+ * Boton para alternar entre modo claro y modo oscuro.
  */
 export function SelectorTema() {
   const { resolvedTheme, setTheme } = useTheme();

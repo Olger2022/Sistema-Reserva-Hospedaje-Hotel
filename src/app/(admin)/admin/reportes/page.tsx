@@ -13,18 +13,18 @@ const REPORTS = [
   },
   {
     type: "occupancy",
-    title: "Ocupación y Noches Vendidas",
-    desc: "Análisis de habitaciones ocupadas, fechas y estancias.",
+    title: "Ocupacion y Noches Vendidas",
+    desc: "Analisis de habitaciones ocupadas, fechas y estancias.",
   },
   {
     type: "channels",
     title: "Rendimiento por Canales",
-    desc: "Comparativa entre Web directa, Recepción, WhatsApp, Booking y Airbnb.",
+    desc: "Comparativa entre Web directa, Recepcion, WhatsApp, Booking y Airbnb.",
   },
   {
     type: "cancellations",
     title: "Cancelaciones y Motivos",
-    desc: "Listado de reservas canceladas para análisis de retención.",
+    desc: "Listado de reservas canceladas para analisis de retencion.",
   },
   {
     type: "housekeeping",

@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Datos de pago inválidos" },
+        { error: parsed.error.issues[0]?.message || "Datos de pago invalidos" },
         { status: 400 }
       );
     }

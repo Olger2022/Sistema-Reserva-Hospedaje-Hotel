@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     const rate = await checkRateLimit(`forgot:${ipAddress}`, 5, 60_000 * 15);
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Has superado el límite de solicitudes. Espera unos minutos." },
+        { error: "Has superado el limite de solicitudes. Espera unos minutos." },
         { status: 429 }
       );
     }
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Correo inválido" }, { status: 400 });
+      return NextResponse.json({ error: "Correo invalido" }, { status: 400 });
     }
 
     const email = parsed.data.email.toLowerCase().trim();
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
     if (!user) {
       return NextResponse.json({
         message:
-          "Si el correo existe en nuestro sistema, recibirás un enlace para restablecer tu contraseña.",
+          "Si el correo existe en nuestro sistema, recibiras un enlace para restablecer tu contraseña.",
       });
     }
 
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       subject: `Restablecer contraseña - ${settings.hotel_name}`,
       html: `
         <div style="font-family:sans-serif;max-width:560px;margin:auto;padding:24px;border:1px solid #e2d9c8;border-radius:12px;">
-          <h2 style="color:#14532d;">Recuperación de contraseña</h2>
+          <h2 style="color:#14532d;">Recuperacion de contraseña</h2>
           <p>Hola ${user.name}, recibimos una solicitud para restablecer tu contraseña en <strong>${settings.hotel_name}</strong>.</p>
           <p style="margin:24px 0;">
             <a href="${resetUrl}" style="background:#b45309;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       message:
-        "Si el correo existe en nuestro sistema, recibirás un enlace para restablecer tu contraseña.",
+        "Si el correo existe en nuestro sistema, recibiras un enlace para restablecer tu contraseña.",
       devResetUrl:
         mailRes.preview === "DEV_CONSOLE_LOGGED" ? resetUrl : undefined,
     });

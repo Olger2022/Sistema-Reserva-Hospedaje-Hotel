@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 
 const ATRACTIVOS_TURISTICOS = [
   {
-    titulo: "Río Upano & Balnearios Naturales",
+    titulo: "Rio Upano & Balnearios Naturales",
     etiqueta: "Naturaleza & Aventura",
     imagen:
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
     descripcion:
-      "Aguas cristalinas rodeadas de vegetación subtropical ideales para rafting, fotografía y descanso.",
+      "Aguas cristalinas rodeadas de vegetacion subtropical ideales para rafting, fotografia y descanso.",
   },
   {
     titulo: "Cultura Viva Shuar",
@@ -18,10 +18,10 @@ const ATRACTIVOS_TURISTICOS = [
     imagen:
       "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=900&q=80",
     descripcion:
-      "Encuentros comunitarios, artesanías en mullos y sabiduría ancestral del bosque amazónico.",
+      "Encuentros comunitarios, artesanias en mullos y sabiduria ancestral del bosque amazonico.",
   },
   {
-    titulo: "Gastronomía de Morona Santiago",
+    titulo: "Gastronomia de Morona Santiago",
     etiqueta: "Sabores Locales",
     imagen:
       "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
@@ -31,7 +31,7 @@ const ATRACTIVOS_TURISTICOS = [
 ];
 
 /**
- * Sección turística dedicada a Logroño y la provincia de Morona Santiago.
+ * Seccion turistica dedicada a Logroño y la provincia de Morona Santiago.
  */
 export function SeccionTurismo({
   ciudadHotel,
@@ -48,15 +48,15 @@ export function SeccionTurismo({
             <Compass className="h-3 w-3 mr-1" /> Descubre {provinciaHotel}
           </Badge>
           <h2 className="text-3xl font-extrabold tracking-tight">
-            Naturaleza, Cultura y Gastronomía en {ciudadHotel}
+            Naturaleza, Cultura y Gastronomia en {ciudadHotel}
           </h2>
           <p className="text-muted-foreground mt-1 max-w-2xl">
-            Vive la magia de la Amazonía ecuatoriana entre cascadas escondidas, senderos ecológicos y hospitalidad local.
+            Vive la magia de la Amazonia ecuatoriana entre cascadas escondidas, senderos ecologicos y hospitalidad local.
           </p>
         </div>
         <Link href="/blog">
           <Button variant="outline">
-            Explorar Blog Turístico <ArrowRight className="h-4 w-4" />
+            Explorar Blog Turistico <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
       </div>

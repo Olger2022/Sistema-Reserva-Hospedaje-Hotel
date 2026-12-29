@@ -73,7 +73,7 @@ export async function PATCH(req: Request) {
     });
     if (!user?.passwordHash) {
       return NextResponse.json(
-        { error: "Tu cuenta usa inicio de sesión con Google" },
+        { error: "Tu cuenta usa inicio de sesion con Google" },
         { status: 400 }
       );
     }
@@ -111,13 +111,13 @@ export async function PATCH(req: Request) {
       entityId: user.id,
     });
 
-    return NextResponse.json({ message: "Contraseña actualizada con éxito" });
+    return NextResponse.json({ message: "Contraseña actualizada con exito" });
   }
 
   const parsed = profileSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message || "Datos inválidos" },
+      { error: parsed.error.issues[0]?.message || "Datos invalidos" },
       { status: 400 }
     );
   }

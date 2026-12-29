@@ -98,7 +98,7 @@ export async function POST(req: Request) {
         if (!otaGuest) {
           otaGuest = await prisma.guest.create({
             data: {
-              firstName: "Huésped",
+              firstName: "Huesped",
               lastName: "Canal Externo (OTA)",
               email: "ota-sync@hospedajecaballerito.com",
             },
@@ -121,7 +121,7 @@ export async function POST(req: Request) {
                 subtotal: 0,
                 taxAmount: 0,
                 totalAmount: 0,
-                internalNotes: `Sincronizado vía iCal: ${ev.summary}`,
+                internalNotes: `Sincronizado via iCal: ${ev.summary}`,
                 rooms: {
                   create: {
                     roomId: room.id,

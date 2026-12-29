@@ -17,7 +17,7 @@ interface LineaTiempoReservasProps {
 }
 
 /**
- * Calendario visual de 10 días con soporte de arrastrar y soltar para reasignar habitaciones.
+ * Calendario visual de 10 dias con soporte de arrastrar y soltar para reasignar habitaciones.
  */
 export function LineaTiempoReservas({
   habitaciones,
@@ -42,14 +42,14 @@ export function LineaTiempoReservas({
     <Card>
       <CardHeader>
         <CardTitle className="text-base">
-          Calendario de Habitaciones (Arrastra una reserva a otra habitación para reasignar)
+          Calendario de Habitaciones (Arrastra una reserva a otra habitacion para reasignar)
         </CardTitle>
       </CardHeader>
       <CardContent className="overflow-x-auto">
         <table className="w-full text-xs border-collapse min-w-[820px]">
           <thead>
             <tr className="border-b border-border text-muted-foreground">
-              <th className="p-2 text-left w-44">Habitación</th>
+              <th className="p-2 text-left w-44">Habitacion</th>
               {diasCalendario.map((d) => (
                 <th key={d.iso} className="p-2 text-center border-l border-border/50">
                   {d.etiqueta}

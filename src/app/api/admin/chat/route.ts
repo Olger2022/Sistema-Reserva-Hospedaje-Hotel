@@ -74,7 +74,7 @@ export async function POST(req: Request) {
   const conv = await prisma.chatConversation.findUnique({
     where: { id: body.conversationId },
   });
-  if (!conv) return NextResponse.json({ error: "Conversación no encontrada" }, { status: 404 });
+  if (!conv) return NextResponse.json({ error: "Conversacion no encontrada" }, { status: 404 });
 
   const msg = await prisma.chatMessage.create({
     data: {

@@ -38,7 +38,7 @@ export default function AdminSettingsPage() {
         updates: settings.map((s) => ({ key: s.key, value: s.value })),
       }),
     });
-    if (res.ok) setMsg("Configuración global de Hospedaje Caballerito guardada.");
+    if (res.ok) setMsg("Configuracion global de Hospedaje Caballerito guardada.");
     setSaving(false);
   }
 
@@ -46,10 +46,10 @@ export default function AdminSettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <Settings className="h-6 w-6 text-primary" /> Configuración Integral del Hotel
+          <Settings className="h-6 w-6 text-primary" /> Configuracion Integral del Hotel
         </h1>
         <p className="text-sm text-muted-foreground">
-          Edita datos del hotel, WhatsApp oficial, IVA (15%), anticipo, horarios, IA y parámetros SRI sin tocar código.
+          Edita datos del hotel, WhatsApp oficial, IVA (15%), anticipo, horarios, IA y parametros SRI sin tocar codigo.
         </p>
       </div>
 
@@ -62,7 +62,7 @@ export default function AdminSettingsPage() {
       <form onSubmit={handleSave} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Parámetros en Base de Datos (Tabla Setting)</CardTitle>
+            <CardTitle className="text-base">Parametros en Base de Datos (Tabla Setting)</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {settings.map((s, idx) => (
@@ -86,7 +86,7 @@ export default function AdminSettingsPage() {
 
         <Button type="submit" size="lg" disabled={saving}>
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          Guardar Toda la Configuración
+          Guardar Toda la Configuracion
         </Button>
       </form>
     </div>

@@ -40,7 +40,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: {
         email: { label: "Correo", type: "email" },
         password: { label: "Contraseña", type: "password" },
-        totpCode: { label: "Código 2FA", type: "text" },
+        totpCode: { label: "Codigo 2FA", type: "text" },
       },
       async authorize(credentials) {
         const parsed = loginSchema.safeParse(credentials);
@@ -116,7 +116,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: user.email,
           image: user.image,
           roleSlug: user.role?.slug ?? "GUEST",
-          roleName: user.role?.name ?? "Cliente (Huésped)",
+          roleName: user.role?.name ?? "Cliente (Huesped)",
           tokenVersion: user.tokenVersion,
           twoFactorEnabled: user.twoFactorEnabled,
         };
@@ -152,7 +152,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.sub = user.id;
         token.roleSlug = (user as { roleSlug?: string }).roleSlug ?? "GUEST";
         token.roleName =
-          (user as { roleName?: string }).roleName ?? "Cliente (Huésped)";
+          (user as { roleName?: string }).roleName ?? "Cliente (Huesped)";
         token.tokenVersion =
           (user as { tokenVersion?: number }).tokenVersion ?? 0;
         token.twoFactorEnabled =
@@ -175,7 +175,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           }
           const slug = dbUser.role?.slug ?? "GUEST";
           token.roleSlug = slug;
-          token.roleName = dbUser.role?.name ?? "Cliente (Huésped)";
+          token.roleName = dbUser.role?.name ?? "Cliente (Huesped)";
           token.tokenVersion = dbUser.tokenVersion;
           token.twoFactorEnabled = dbUser.twoFactorEnabled;
           token.permissions = await getPermissionsForRoleSlug(slug);
@@ -206,7 +206,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.id = token.sub ?? "";
         session.user.roleSlug = (token.roleSlug as string) ?? "GUEST";
         session.user.roleName =
-          (token.roleName as string) ?? "Cliente (Huésped)";
+          (token.roleName as string) ?? "Cliente (Huesped)";
         session.user.twoFactorEnabled = Boolean(token.twoFactorEnabled);
         session.user.permissions = (token.permissions as string[]) ?? [];
       }
@@ -223,7 +223,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             module: "auth",
             entityType: "User",
             entityId: user.id,
-            details: `Inicio de sesión exitoso (${user.email})`,
+            details: `Inicio de sesion exitoso (${user.email})`,
           },
         });
       }

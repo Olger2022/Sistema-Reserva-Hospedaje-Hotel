@@ -11,7 +11,7 @@ export interface ResenaPublica {
 }
 
 /**
- * Muestra los testimonios y calificaciones aprobadas de huéspedes anteriores.
+ * Muestra los testimonios y calificaciones aprobadas de huespedes anteriores.
  */
 export function SeccionResenas({
   resenas,
@@ -27,7 +27,7 @@ export function SeccionResenas({
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-extrabold tracking-tight">
-            Lo que dicen nuestros huéspedes
+            Lo que dicen nuestros huespedes
           </h2>
           <p className="text-muted-foreground mt-1">
             Calificaciones reales de viajeros que eligieron {nombreHotel}.

@@ -78,10 +78,10 @@ export default function AdminGuestsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <Users className="h-6 w-6 text-primary" /> CRM de Huéspedes y Fidelidad
+          <Users className="h-6 w-6 text-primary" /> CRM de Huespedes y Fidelidad
         </h1>
         <p className="text-sm text-muted-foreground">
-          Fichas de huéspedes, puntos de lealtad, historial de consumo y control de lista negra.
+          Fichas de huespedes, puntos de lealtad, historial de consumo y control de lista negra.
         </p>
       </div>
 
@@ -93,9 +93,9 @@ export default function AdminGuestsPage() {
           <table className="w-full text-sm text-left">
             <thead className="border-b border-border text-xs text-muted-foreground">
               <tr>
-                <th className="py-2 pr-4">Huésped</th>
+                <th className="py-2 pr-4">Huesped</th>
                 <th className="py-2 pr-4">Documento</th>
-                <th className="py-2 pr-4">Estadías / Gasto</th>
+                <th className="py-2 pr-4">Estadias / Gasto</th>
                 <th className="py-2 pr-4">Fidelidad</th>
                 <th className="py-2 pr-4">Estado</th>
                 <th className="py-2 text-right">Acciones</th>

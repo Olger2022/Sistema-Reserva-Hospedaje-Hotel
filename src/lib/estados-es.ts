@@ -1,21 +1,21 @@
 /**
  * Diccionario centralizado para traducir a español los estados, canales,
- * métodos de pago y enumeraciones provenientes de la base de datos.
+ * metodos de pago y enumeraciones provenientes de la base de datos.
  */
 
 const ESTADOS_RESERVA: Record<string, string> = {
   PENDING: "Pendiente",
   CONFIRMED: "Confirmada",
-  CHECKED_IN: "En estadía",
+  CHECKED_IN: "En estadia",
   CHECKED_OUT: "Finalizada",
   CANCELLED: "Cancelada",
-  NO_SHOW: "No se presentó",
+  NO_SHOW: "No se presento",
 };
 
 const CANALES_RESERVA: Record<string, string> = {
   WEB: "Sitio Web",
-  RECEPTION: "Recepción",
-  PHONE: "Teléfono",
+  RECEPTION: "Recepcion",
+  PHONE: "Telefono",
   WHATSAPP: "WhatsApp",
   BOOKING: "Booking.com",
   AIRBNB: "Airbnb",
@@ -32,13 +32,13 @@ const ESTADOS_HABITACION: Record<string, string> = {
 const ESTADOS_LIMPIEZA: Record<string, string> = {
   CLEAN: "Limpia",
   DIRTY: "Sucia",
-  INSPECTING: "En revisión",
+  INSPECTING: "En revision",
   CLEANING: "En limpieza",
 };
 
 const ESTADOS_PAGO: Record<string, string> = {
   PENDING: "Pendiente",
-  UNDER_REVIEW: "En revisión",
+  UNDER_REVIEW: "En revision",
   COMPLETED: "Pagado",
   PAID: "Pagado",
   SUCCEEDED: "Pagado",
@@ -68,7 +68,7 @@ const TIPOS_TAREA_LIMPIEZA: Record<string, string> = {
   DAILY_CLEANING: "Limpieza diaria",
   CHECKOUT_CLEANING: "Limpieza de salida",
   DEEP_CLEANING: "Limpieza profunda",
-  TURNDOWN: "Cortesía nocturna",
+  TURNDOWN: "Cortesia nocturna",
 };
 
 const ESTADOS_TAREA_Y_TICKET: Record<string, string> = {
@@ -98,13 +98,13 @@ const ESTADOS_RESENA: Record<string, string> = {
 const ESTADOS_CHAT: Record<string, string> = {
   BOT: "Asistente IA",
   WAITING_AGENT: "Esperando asesor",
-  OPEN: "En atención",
+  OPEN: "En atencion",
   CLOSED: "Cerrada",
   RESOLVED: "Resuelta",
 };
 
 const REMITENTES_CHAT: Record<string, string> = {
-  GUEST: "Huésped",
+  GUEST: "Huesped",
   BOT: "Asistente IA",
   AGENT: "Asesor",
   SYSTEM: "Sistema",
@@ -112,10 +112,10 @@ const REMITENTES_CHAT: Record<string, string> = {
 
 const CATEGORIAS_SERVICIO: Record<string, string> = {
   RESTAURANT: "Restaurante",
-  TOUR: "Excursión / Tour",
+  TOUR: "Excursion / Tour",
   TRANSPORT: "Transporte",
   SPA: "Bienestar",
-  LAUNDRY: "Lavandería",
+  LAUNDRY: "Lavanderia",
   OTHER: "Otro servicio",
 };
 
@@ -124,7 +124,7 @@ const MODULOS_SISTEMA: Record<string, string> = {
   reservations: "Reservas",
   rooms: "Habitaciones",
   rates: "Tarifas y Promociones",
-  guests: "Huéspedes",
+  guests: "Huespedes",
   payments: "Pagos y Facturas",
   housekeeping: "Limpieza y Mantenimiento",
   services: "Servicios",
@@ -133,7 +133,7 @@ const MODULOS_SISTEMA: Record<string, string> = {
   reviews: "Reseñas",
   reports: "Reportes",
   users: "Usuarios y Roles",
-  settings: "Configuración",
+  settings: "Configuracion",
 };
 
 function buscarEtiqueta(mapa: Record<string, string>, valor: string | null | undefined): string {

@@ -68,7 +68,7 @@ export default async function ReservationConfirmationPage({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={qrDataUrl}
-            alt={`Código QR reserva ${reservation.code}`}
+            alt={`Codigo QR reserva ${reservation.code}`}
             className="h-28 w-28 rounded-xl border border-border bg-white p-1"
           />
         </div>
@@ -80,7 +80,7 @@ export default async function ReservationConfirmationPage({
           <CardContent className="space-y-4 text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <p className="text-muted-foreground">Huésped</p>
+                <p className="text-muted-foreground">Huesped</p>
                 <p className="font-bold">
                   {reservation.guest.firstName} {reservation.guest.lastName}
                 </p>
@@ -89,7 +89,7 @@ export default async function ReservationConfirmationPage({
                 </p>
               </div>
               <div>
-                <p className="text-muted-foreground">Fechas de Estadía</p>
+                <p className="text-muted-foreground">Fechas de Estadia</p>
                 <p className="font-bold">
                   {formatDateEC(reservation.checkIn)} — {formatDateEC(reservation.checkOut)}
                 </p>

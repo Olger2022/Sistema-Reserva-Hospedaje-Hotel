@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Correo inválido" }, { status: 400 });
+      return NextResponse.json({ error: "Correo invalido" }, { status: 400 });
     }
 
     const email = parsed.data.email.toLowerCase().trim();
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       },
     });
 
-    return NextResponse.json({ message: "Suscripción confirmada" });
+    return NextResponse.json({ message: "Suscripcion confirmada" });
   } catch (error) {
     console.error("[Newsletter Error]", error);
     return NextResponse.json({ error: "Error interno" }, { status: 500 });

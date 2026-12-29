@@ -13,7 +13,7 @@ import { isEcuadorHolidayOrWeekend } from "@/lib/booking/pricing";
 import { normalizeWhatsAppLink, diffNights } from "@/lib/utils";
 
 describe("Seguridad y Cifrado", () => {
-  it("valida política de contraseña segura", () => {
+  it("valida politica de contraseña segura", () => {
     expect(validatePasswordPolicy("debil").valid).toBe(false);
     expect(validatePasswordPolicy("SinSimbolo1").valid).toBe(false);
     expect(validatePasswordPolicy("Caballerito2026!").valid).toBe(true);
@@ -34,7 +34,7 @@ describe("Seguridad y Cifrado", () => {
 });
 
 describe("TOTP 2FA", () => {
-  it("genera secreto Base32 y rechaza códigos inválidos", () => {
+  it("genera secreto Base32 y rechaza codigos invalidos", () => {
     const secret = generateTotpSecret();
     expect(secret.length).toBeGreaterThanOrEqual(20);
     expect(verifyTotpCode(secret, "000000")).toBe(false);
@@ -42,8 +42,8 @@ describe("TOTP 2FA", () => {
   });
 });
 
-describe("Facturación SRI Ecuador y Motor de Reservas", () => {
-  it("genera clave de acceso SRI de exactamente 49 dígitos numéricos", () => {
+describe("Facturacion SRI Ecuador y Motor de Reservas", () => {
+  it("genera clave de acceso SRI de exactamente 49 digitos numericos", () => {
     const key = generateSriAccessKey({
       issuedAt: new Date("2026-12-08T12:00:00Z"),
       ruc: "1490001234001",

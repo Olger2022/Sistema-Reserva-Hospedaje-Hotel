@@ -62,7 +62,7 @@ export default function AdminServicesPage() {
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg(`Consumo cargado a la habitación (+$${data.charged.toFixed(2)} con IVA)`);
+      setMsg(`Consumo cargado a la habitacion (+$${data.charged.toFixed(2)} con IVA)`);
     }
   }
 
@@ -87,7 +87,7 @@ export default function AdminServicesPage() {
           <Utensils className="h-6 w-6 text-primary" /> Servicios Adicionales y Restaurante
         </h1>
         <p className="text-sm text-muted-foreground">
-          Catálogo de extras, tours y consumos cargados directamente a la cuenta de la habitación.
+          Catalogo de extras, tours y consumos cargados directamente a la cuenta de la habitacion.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export default function AdminServicesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Cargar Consumo / Restaurante a Habitación</CardTitle>
+          <CardTitle className="text-base">Cargar Consumo / Restaurante a Habitacion</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleCharge} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -136,7 +136,7 @@ export default function AdminServicesPage() {
 
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <CardTitle className="text-base">Catálogo de Servicios ({services.length})</CardTitle>
+          <CardTitle className="text-base">Catalogo de Servicios ({services.length})</CardTitle>
           <form onSubmit={handleCreateService} className="flex gap-2">
             <Input
               required

@@ -84,7 +84,7 @@ export default function AdminPaymentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <CreditCard className="h-6 w-6 text-primary" /> Pagos, Conciliación y Facturación SRI
+          <CreditCard className="h-6 w-6 text-primary" /> Pagos, Conciliacion y Facturacion SRI
         </h1>
         <p className="text-sm text-muted-foreground">
           Aprueba transferencias bancarias, procesa reembolsos y descarga facturas secuenciales.
@@ -101,7 +101,7 @@ export default function AdminPaymentsPage() {
             <thead className="border-b border-border text-xs text-muted-foreground">
               <tr>
                 <th className="py-2 pr-4">Reserva</th>
-                <th className="py-2 pr-4">Huésped</th>
+                <th className="py-2 pr-4">Huesped</th>
                 <th className="py-2 pr-4">Pasarela / Ref.</th>
                 <th className="py-2 pr-4">Monto</th>
                 <th className="py-2 pr-4">Estado</th>

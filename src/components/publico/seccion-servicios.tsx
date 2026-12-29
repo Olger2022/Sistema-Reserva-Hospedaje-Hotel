@@ -5,32 +5,32 @@ import { Card } from "@/components/ui/card";
 const SERVICIOS_HOTEL = [
   {
     icono: UtensilsCrossed,
-    titulo: "Restaurante Amazónico",
+    titulo: "Restaurante Amazonico",
     descripcion:
-      "Ayampaco de tilapia, tigrillo, café de altura y té de guayusa fresca preparado al momento.",
+      "Ayampaco de tilapia, tigrillo, cafe de altura y te de guayusa fresca preparado al momento.",
   },
   {
     icono: Waves,
-    titulo: "Ríos y Cascadas de Logroño",
+    titulo: "Rios y Cascadas de Logroño",
     descripcion:
-      "Coordinamos excursiones hacia los balnearios del río Upano, cascadas y cavernas de Morona Santiago.",
+      "Coordinamos excursiones hacia los balnearios del rio Upano, cascadas y cavernas de Morona Santiago.",
   },
   {
     icono: CalendarHeart,
     titulo: "Eventos y Retiros",
     descripcion:
-      "Salón acogedor para talleres, retiros corporativos, bodas íntimas y celebraciones familiares.",
+      "Salon acogedor para talleres, retiros corporativos, bodas intimas y celebraciones familiares.",
   },
   {
     icono: Wifi,
     titulo: "Confort y Conectividad",
     descripcion:
-      "Fibra óptica estable, parqueadero privado vigilado, aire acondicionado y agua caliente 24/7.",
+      "Fibra optica estable, parqueadero privado vigilado, aire acondicionado y agua caliente 24/7.",
   },
 ];
 
 /**
- * Sección de servicios, restaurante y amenidades generales del hospedaje.
+ * Seccion de servicios, restaurante y amenidades generales del hospedaje.
  */
 export function SeccionServicios({ ciudadHotel }: { ciudadHotel: string }) {
   return (
@@ -44,7 +44,7 @@ export function SeccionServicios({ ciudadHotel }: { ciudadHotel: string }) {
             Servicios, Restaurante y Eventos
           </h2>
           <p className="text-muted-foreground mt-2">
-            Todo lo que necesitas para una estadía memorable en {ciudadHotel}.
+            Todo lo que necesitas para una estadia memorable en {ciudadHotel}.
           </p>
         </div>
 

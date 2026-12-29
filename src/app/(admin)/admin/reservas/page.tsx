@@ -142,9 +142,9 @@ export default function PaginaReservasAdministracion() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold">Reservas, Recepción y Calendario</h1>
+          <h1 className="text-2xl font-extrabold">Reservas, Recepcion y Calendario</h1>
           <p className="text-sm text-muted-foreground">
-            Control digital de entradas y salidas, reservas presenciales o telefónicas y reasignación de habitaciones.
+            Control digital de entradas y salidas, reservas presenciales o telefonicas y reasignacion de habitaciones.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -167,7 +167,7 @@ export default function PaginaReservasAdministracion() {
             size="sm"
             onClick={() => setMostrarNuevaReserva(!mostrarNuevaReserva)}
           >
-            <Plus className="h-4 w-4" /> Nueva Reserva Recepción
+            <Plus className="h-4 w-4" /> Nueva Reserva Recepcion
           </Button>
         </div>
       </div>

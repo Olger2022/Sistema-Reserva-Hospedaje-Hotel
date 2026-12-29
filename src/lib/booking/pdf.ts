@@ -75,13 +75,13 @@ export async function generateReservationPdfBuffer(reservation: {
   doc.setFontSize(10);
   doc.text(`Estado: ${reservation.status}`, 14, 53);
   doc.text(
-    `Huésped: ${reservation.guest.firstName} ${reservation.guest.lastName} (${reservation.guest.documentType}: ${reservation.guest.documentNumber || "N/A"})`,
+    `Huesped: ${reservation.guest.firstName} ${reservation.guest.lastName} (${reservation.guest.documentType}: ${reservation.guest.documentNumber || "N/A"})`,
     14,
     59
   );
   doc.text(`Correo: ${reservation.guest.email} | Tel: ${reservation.guest.phone || "N/A"}`, 14, 65);
   doc.text(
-    `Estadía: ${formatDateEC(reservation.checkIn)} al ${formatDateEC(reservation.checkOut)} (${reservation.nights} noches) • ${reservation.adults} adultos, ${reservation.children} niños`,
+    `Estadia: ${formatDateEC(reservation.checkIn)} al ${formatDateEC(reservation.checkOut)} (${reservation.nights} noches) • ${reservation.adults} adultos, ${reservation.children} niños`,
     14,
     71
   );
@@ -142,7 +142,7 @@ export async function generateReservationPdfBuffer(reservation: {
   doc.setFontSize(8);
   doc.setTextColor(100, 100, 100);
   doc.text(
-    `Check-in: ${settings.check_in_time} | Check-out: ${settings.check_out_time} | Cancelación gratuita hasta ${settings.cancellation_hours}h antes.`,
+    `Check-in: ${settings.check_in_time} | Check-out: ${settings.check_out_time} | Cancelacion gratuita hasta ${settings.cancellation_hours}h antes.`,
     14,
     280
   );

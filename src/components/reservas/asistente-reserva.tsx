@@ -27,8 +27,8 @@ function sumarDiasIso(dias: number) {
 }
 
 const PASOS_ASISTENTE = [
-  { numero: 1, titulo: "1. Habitación" },
-  { numero: 2, titulo: "2. Huésped" },
+  { numero: 1, titulo: "1. Habitacion" },
+  { numero: 2, titulo: "2. Huesped" },
   { numero: 3, titulo: "3. Extras" },
   { numero: 4, titulo: "4. Resumen" },
   { numero: 5, titulo: "5. Pago" },
@@ -186,7 +186,7 @@ export function AsistenteReserva({ settings }: { settings: HotelSettingsMap }) {
     });
     const data = await res.json();
     if (!res.ok) {
-      setErrorCupon(data.error || "Cupón inválido");
+      setErrorCupon(data.error || "Cupon invalido");
       setCuponAplicado(null);
     } else {
       setCuponAplicado(data);
@@ -287,7 +287,7 @@ export function AsistenteReserva({ settings }: { settings: HotelSettingsMap }) {
 
       router.push(`/reservar/confirmacion/${codigoReserva}`);
     } catch {
-      setErrorEnvio("Error de conexión al procesar la reserva.");
+      setErrorEnvio("Error de conexion al procesar la reserva.");
       setEnviando(false);
     }
   }

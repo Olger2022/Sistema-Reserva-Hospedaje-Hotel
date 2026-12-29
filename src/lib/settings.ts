@@ -38,9 +38,9 @@ export interface HotelSettingsMap {
 
 export const DEFAULT_SETTINGS: HotelSettingsMap = {
   hotel_name: "Hospedaje Caballerito",
-  hotel_slogan: "Tu refugio cálido en el corazón de la Amazonía ecuatoriana",
+  hotel_slogan: "Tu refugio calido en el corazon de la Amazonia ecuatoriana",
   hotel_description:
-    "Hospitalidad amazónica en Logroño, Morona Santiago. Descansa rodeado de ríos cristalinos, cascadas sagradas, selva viva y gastronomía auténtica.",
+    "Hospitalidad amazonica en Logroño, Morona Santiago. Descansa rodeado de rios cristalinos, cascadas sagradas, selva viva y gastronomia autentica.",
   hotel_address: "Av. 24 de Mayo y Calle Amazonas, Logroño",
   hotel_city: "Logroño",
   hotel_province: "Morona Santiago",
@@ -67,7 +67,7 @@ export const DEFAULT_SETTINGS: HotelSettingsMap = {
   map_lng: -78.2036,
   ai_assistant_name: "Kuri — Asistente de Hospedaje Caballerito",
   ai_welcome_message:
-    "¡Hola! Soy Kuri, asistente virtual de Hospedaje Caballerito en Logroño, Morona Santiago. ¿En qué puedo ayudarte hoy con tu estadía?",
+    "¡Hola! Soy Kuri, asistente virtual de Hospedaje Caballerito en Logroño, Morona Santiago. ¿En que puedo ayudarte hoy con tu estadia?",
   sri_environment: "PRUEBAS",
   sri_establishment: "001",
   sri_emission_point: "001",

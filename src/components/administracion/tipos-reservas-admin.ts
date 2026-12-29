@@ -1,5 +1,5 @@
 /**
- * Tipos compartidos para la gestión de reservas en el panel administrativo.
+ * Tipos compartidos para la gestion de reservas en el panel administrativo.
  */
 
 export interface ReservaAdministracion {

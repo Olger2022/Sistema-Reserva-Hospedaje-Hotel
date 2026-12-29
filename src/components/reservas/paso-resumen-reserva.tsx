@@ -32,7 +32,7 @@ interface PasoResumenReservaProps {
 }
 
 /**
- * Paso 4 del asistente: resumen completo de estadía y desglose económico antes del pago.
+ * Paso 4 del asistente: resumen completo de estadia y desglose economico antes del pago.
  */
 export function PasoResumenReserva({
   settings,
@@ -60,14 +60,14 @@ export function PasoResumenReserva({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Resumen de tu Estadía en {settings.hotel_name}</CardTitle>
+        <CardTitle>Resumen de tu Estadia en {settings.hotel_name}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
           <div className="space-y-2 rounded-2xl border border-border p-4">
             <h4 className="font-bold text-primary">Detalles de Reserva</h4>
             <p>
-              <strong>Habitación:</strong> {habitacionSeleccionada.name} × {cantidadHabitaciones}
+              <strong>Habitacion:</strong> {habitacionSeleccionada.name} × {cantidadHabitaciones}
             </p>
             <p>
               <strong>Entrada (Check-in):</strong> {llegada} (desde {settings.check_in_time})
@@ -76,7 +76,7 @@ export function PasoResumenReserva({
               <strong>Salida (Check-out):</strong> {salida} (hasta {settings.check_out_time})
             </p>
             <p>
-              <strong>Duración:</strong> {noches} noches • {adultos} adultos, {ninos} niños
+              <strong>Duracion:</strong> {noches} noches • {adultos} adultos, {ninos} niños
             </p>
             <p>
               <strong>Titular:</strong> {nombres} {apellidos} ({tipoDocumento}: {numeroDocumento})
@@ -84,7 +84,7 @@ export function PasoResumenReserva({
           </div>
 
           <div className="space-y-2 rounded-2xl border border-border p-4 bg-muted/30">
-            <h4 className="font-bold text-primary">Desglose Económico ({settings.currency})</h4>
+            <h4 className="font-bold text-primary">Desglose Economico ({settings.currency})</h4>
             <div className="flex justify-between">
               <span>Alojamiento ({noches} noches)</span>
               <span>{formatCurrency(subtotalHabitaciones, settings.currency)}</span>
@@ -110,7 +110,7 @@ export function PasoResumenReserva({
               <span className="text-primary">{formatCurrency(montoTotal, settings.currency)}</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Anticipo mínimo requerido ({settings.deposit_percent}%):{" "}
+              Anticipo minimo requerido ({settings.deposit_percent}%):{" "}
               <strong>{formatCurrency(montoAnticipo, settings.currency)}</strong>
             </p>
           </div>

@@ -35,7 +35,7 @@ function obtenerClaveSesionChat(): string {
 }
 
 /**
- * Botones flotantes de WhatsApp y Asistente de Chat IA / en vivo para el sitio público.
+ * Botones flotantes de WhatsApp y Asistente de Chat IA / en vivo para el sitio publico.
  */
 export function WidgetsFlotantes({ settings }: { settings: HotelSettingsMap }) {
   const pathname = usePathname();
@@ -93,10 +93,10 @@ export function WidgetsFlotantes({ settings }: { settings: HotelSettingsMap }) {
   if (esPanelAdmin) return null;
 
   const mensajeContexto = pathname?.startsWith("/habitaciones/")
-    ? `Hola, quiero información sobre la habitación ${pathname.split("/").pop()?.replace(/-/g, " ")} en ${settings.hotel_name}`
+    ? `Hola, quiero informacion sobre la habitacion ${pathname.split("/").pop()?.replace(/-/g, " ")} en ${settings.hotel_name}`
     : pathname?.startsWith("/reservar")
     ? `Hola, necesito ayuda con mi reserva en ${settings.hotel_name}`
-    : `Hola, quiero información sobre ${settings.hotel_name}`;
+    : `Hola, quiero informacion sobre ${settings.hotel_name}`;
 
   const enlaceWhatsapp = normalizeWhatsAppLink(settings.hotel_whatsapp, mensajeContexto);
 
@@ -186,9 +186,9 @@ export function WidgetsFlotantes({ settings }: { settings: HotelSettingsMap }) {
                 <p className="font-bold text-sm">{settings.ai_assistant_name}</p>
                 <p className="text-[11px] opacity-85">
                   {estadoChat === "OPEN"
-                    ? "En línea con Asesor"
+                    ? "En linea con Asesor"
                     : estadoChat === "WAITING_AGENT"
-                    ? "Conectando con recepción..."
+                    ? "Conectando con recepcion..."
                     : "Asistente IA 24/7"}
                 </p>
               </div>
@@ -296,7 +296,7 @@ export function WidgetsFlotantes({ settings }: { settings: HotelSettingsMap }) {
                   className="h-8 text-xs"
                 />
                 <Input
-                  placeholder="Teléfono"
+                  placeholder="Telefono"
                   value={telefonoContacto}
                   onChange={(e) => setTelefonoContacto(e.target.value)}
                   className="h-8 text-xs"
@@ -312,7 +312,7 @@ export function WidgetsFlotantes({ settings }: { settings: HotelSettingsMap }) {
             <Input
               value={entrada}
               onChange={(e) => setEntrada(e.target.value)}
-              placeholder="Pregunta sobre tarifas, fechas o código..."
+              placeholder="Pregunta sobre tarifas, fechas o codigo..."
               className="h-9 text-xs"
             />
             <Button type="submit" size="icon" className="h-9 w-9 shrink-0" disabled={enviando}>

@@ -83,7 +83,7 @@ export default async function RoomDetailPage({
           </div>
           <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div>
-              <p className="text-xs text-muted-foreground">Tarifa estándar desde</p>
+              <p className="text-xs text-muted-foreground">Tarifa estandar desde</p>
               <p className="text-2xl font-extrabold text-primary">
                 {formatCurrency(roomType.basePrice, settings.currency)}
                 <span className="text-xs font-normal text-muted-foreground"> / noche</span>
@@ -109,13 +109,13 @@ export default async function RoomDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <section className="space-y-3">
-              <h2 className="text-2xl font-bold">Descripción y Experiencia</h2>
+              <h2 className="text-2xl font-bold">Descripcion y Experiencia</h2>
               <p className="text-muted-foreground leading-relaxed">{roomType.description}</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <Card className="p-4 text-center space-y-1">
                   <Users className="h-5 w-5 mx-auto text-primary" />
                   <p className="text-xs text-muted-foreground">Capacidad</p>
-                  <p className="font-bold text-sm">{roomType.maxGuests} huéspedes</p>
+                  <p className="font-bold text-sm">{roomType.maxGuests} huespedes</p>
                 </Card>
                 <Card className="p-4 text-center space-y-1">
                   <Maximize2 className="h-5 w-5 mx-auto text-primary" />
@@ -152,7 +152,7 @@ export default async function RoomDetailPage({
 
             <section className="space-y-3">
               <h2 className="text-2xl font-bold flex items-center gap-2">
-                <CalendarCheck className="h-5 w-5 text-primary" /> Disponibilidad Próximos 14 Días
+                <CalendarCheck className="h-5 w-5 text-primary" /> Disponibilidad Proximos 14 Dias
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-7 gap-2">
                 {calendarDays.map((d) => (
@@ -175,7 +175,7 @@ export default async function RoomDetailPage({
 
             {roomType.reviews.length > 0 && (
               <section className="space-y-4">
-                <h2 className="text-2xl font-bold">Reseñas de esta habitación</h2>
+                <h2 className="text-2xl font-bold">Reseñas de esta habitacion</h2>
                 <div className="space-y-3">
                   {roomType.reviews.map((rev) => (
                     <Card key={rev.id}>
@@ -205,10 +205,10 @@ export default async function RoomDetailPage({
 
           <aside className="space-y-4">
             <Card className="p-6 space-y-4 sticky top-24">
-              <Badge variant="accent">Políticas de la Habitación</Badge>
+              <Badge variant="accent">Politicas de la Habitacion</Badge>
               <p className="text-sm text-muted-foreground">
                 {roomType.policies ||
-                  `Check-in ${settings.check_in_time} / Check-out ${settings.check_out_time}. Cancelación sin costo hasta ${settings.cancellation_hours} horas antes.`}
+                  `Check-in ${settings.check_in_time} / Check-out ${settings.check_out_time}. Cancelacion sin costo hasta ${settings.cancellation_hours} horas antes.`}
               </p>
               <div className="border-t border-border pt-4 space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -228,7 +228,7 @@ export default async function RoomDetailPage({
               </div>
               <Link href={`/reservar?roomType=${roomType.slug}`} className="block">
                 <Button variant="accent" className="w-full" size="lg">
-                  Reservar Esta Habitación
+                  Reservar Esta Habitacion
                 </Button>
               </Link>
             </Card>

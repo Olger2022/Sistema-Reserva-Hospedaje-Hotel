@@ -26,9 +26,9 @@ export default function GlobalError({
           <p className="text-sm font-bold uppercase tracking-widest text-accent">
             Error 500
           </p>
-          <h1 className="text-2xl font-bold">Algo salió mal</h1>
+          <h1 className="text-2xl font-bold">Algo salio mal</h1>
           <p className="text-sm text-muted-foreground">
-            Ocurrió un inconveniente inesperado. Nuestro equipo técnico ha registrado el evento.
+            Ocurrio un inconveniente inesperado. Nuestro equipo tecnico ha registrado el evento.
           </p>
         </div>
         <div className="flex gap-3 justify-center">

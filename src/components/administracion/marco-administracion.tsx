@@ -46,7 +46,7 @@ const ELEMENTOS_MENU_ADMIN = [
   { href: "/admin/reservas", etiqueta: "Reservas y Calendario", modulo: "reservations", icono: CalendarRange },
   { href: "/admin/habitaciones", etiqueta: "Habitaciones e iCal", modulo: "rooms", icono: BedDouble },
   { href: "/admin/tarifas", etiqueta: "Tarifas y Promociones", modulo: "rates", icono: Tags },
-  { href: "/admin/huespedes", etiqueta: "Huéspedes (CRM)", modulo: "guests", icono: Users },
+  { href: "/admin/huespedes", etiqueta: "Huespedes (CRM)", modulo: "guests", icono: Users },
   { href: "/admin/pagos", etiqueta: "Pagos y Facturas", modulo: "payments", icono: CreditCard },
   { href: "/admin/housekeeping", etiqueta: "Limpieza y Mantenimiento", modulo: "housekeeping", icono: Sparkles },
   { href: "/admin/servicios", etiqueta: "Servicios y Consumos", modulo: "services", icono: Utensils },
@@ -54,11 +54,11 @@ const ELEMENTOS_MENU_ADMIN = [
   { href: "/admin/contenido", etiqueta: "Contenido y Reseñas", modulo: "content", icono: FileText },
   { href: "/admin/reportes", etiqueta: "Reportes (PDF/Excel)", modulo: "reports", icono: BarChart3 },
   { href: "/admin/usuarios", etiqueta: "Usuarios y Roles", modulo: "users", icono: Shield },
-  { href: "/admin/configuracion", etiqueta: "Configuración", modulo: "settings", icono: Settings },
+  { href: "/admin/configuracion", etiqueta: "Configuracion", modulo: "settings", icono: Settings },
 ];
 
 /**
- * Contenedor principal del panel administrativo con menú lateral por permisos y notificaciones.
+ * Contenedor principal del panel administrativo con menu lateral por permisos y notificaciones.
  */
 export function MarcoAdministracion({ children, hotelName, user }: MarcoAdministracionProps) {
   const pathname = usePathname();
@@ -123,7 +123,7 @@ export function MarcoAdministracion({ children, hotelName, user }: MarcoAdminist
           </Link>
           <button
             type="button"
-            aria-label="Cerrar menú lateral"
+            aria-label="Cerrar menu lateral"
             className="lg:hidden p-1"
             onClick={() => setMenuLateralAbierto(false)}
           >
@@ -161,7 +161,7 @@ export function MarcoAdministracion({ children, hotelName, user }: MarcoAdminist
             href="/"
             className="flex items-center justify-between rounded-xl border border-border px-3 py-2 text-xs font-semibold hover:bg-muted"
           >
-            <span>Ver Sitio Público</span>
+            <span>Ver Sitio Publico</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </Link>
           <Button
@@ -171,7 +171,7 @@ export function MarcoAdministracion({ children, hotelName, user }: MarcoAdminist
             className="w-full justify-start text-red-600 hover:text-red-700"
             onClick={() => signOut({ callbackUrl: "/login" })}
           >
-            <LogOut className="h-4 w-4" /> Cerrar Sesión
+            <LogOut className="h-4 w-4" /> Cerrar Sesion
           </Button>
         </div>
       </aside>
@@ -183,7 +183,7 @@ export function MarcoAdministracion({ children, hotelName, user }: MarcoAdminist
               type="button"
               variant="ghost"
               size="icon"
-              aria-label="Abrir menú lateral"
+              aria-label="Abrir menu lateral"
               className="lg:hidden"
               onClick={() => setMenuLateralAbierto(true)}
             >
@@ -222,7 +222,7 @@ export function MarcoAdministracion({ children, hotelName, user }: MarcoAdminist
                     onClick={marcarTodasLeidas}
                     className="text-xs text-primary hover:underline"
                   >
-                    Marcar leídas
+                    Marcar leidas
                   </button>
                 </div>
                 <div className="max-h-64 overflow-y-auto space-y-2">

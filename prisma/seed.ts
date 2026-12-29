@@ -28,31 +28,31 @@ const ROLE_DEFINITIONS = [
   {
     slug: "SUPER_ADMIN",
     name: "Super Administrador",
-    description: "Control total del sistema, seguridad, roles y configuración",
+    description: "Control total del sistema, seguridad, roles y configuracion",
     isSystem: true,
   },
   {
     slug: "ADMIN",
     name: "Administrador",
-    description: "Administración general del hotel, finanzas y personal",
+    description: "Administracion general del hotel, finanzas y personal",
     isSystem: true,
   },
   {
     slug: "MANAGER",
     name: "Gerente",
-    description: "Supervisión operativa, tarifas, reportes y ocupación",
+    description: "Supervision operativa, tarifas, reportes y ocupacion",
     isSystem: true,
   },
   {
     slug: "RECEPTIONIST",
     name: "Recepcionista",
-    description: "Reservas, check-in/check-out, timeline y atención en chat",
+    description: "Reservas, check-in/check-out, timeline y atencion en chat",
     isSystem: true,
   },
   {
     slug: "FINANCE",
     name: "Contador / Finanzas",
-    description: "Pagos, conciliación, transferencias, facturas y reembolsos",
+    description: "Pagos, conciliacion, transferencias, facturas y reembolsos",
     isSystem: true,
   },
   {
@@ -69,8 +69,8 @@ const ROLE_DEFINITIONS = [
   },
   {
     slug: "GUEST",
-    name: "Cliente (Huésped)",
-    description: "Huésped con acceso a sus reservas, perfil y comprobantes",
+    name: "Cliente (Huesped)",
+    description: "Huesped con acceso a sus reservas, perfil y comprobantes",
     isSystem: true,
   },
 ];
@@ -195,20 +195,20 @@ async function main() {
       twoFactorEnabled: false,
     },
     {
-      name: "María Fernanda Viteri",
+      name: "Maria Fernanda Viteri",
       email: "admin@hospedajecaballerito.com",
       roleSlug: "ADMIN",
       phone: "+593961167613",
       twoFactorEnabled: false,
     },
     {
-      name: "Diego Guamán",
+      name: "Diego Guaman",
       email: "gerente@hospedajecaballerito.com",
       roleSlug: "MANAGER",
       phone: "+593987654321",
     },
     {
-      name: "Lucía Jaramillo",
+      name: "Lucia Jaramillo",
       email: "recepcion@hospedajecaballerito.com",
       roleSlug: "RECEPTIONIST",
       phone: "+593981112233",
@@ -226,13 +226,13 @@ async function main() {
       phone: "+593987778899",
     },
     {
-      name: "Mateo Ordóñez",
+      name: "Mateo Ordoñez",
       email: "marketing@hospedajecaballerito.com",
       roleSlug: "MARKETING",
       phone: "+593982223344",
     },
     {
-      name: "Sofía Zambrano",
+      name: "Sofia Zambrano",
       email: "huesped@hospedajecaballerito.com",
       roleSlug: "GUEST",
       phone: "+593991234567",
@@ -266,32 +266,32 @@ async function main() {
   // 4. Settings
   const settingsData = [
     { key: "hotel_name", value: "Hospedaje Caballerito", type: "STRING", group: "HOTEL", label: "Nombre del Hotel", isPublic: true },
-    { key: "hotel_slogan", value: "Tu refugio cálido en el corazón de la Amazonía ecuatoriana", type: "STRING", group: "HOTEL", label: "Slogan", isPublic: true },
-    { key: "hotel_description", value: "Hospitalidad amazónica en Logroño, Morona Santiago. Descansa rodeado de ríos cristalinos, cascadas sagradas, selva viva y gastronomía auténtica.", type: "STRING", group: "HOTEL", label: "Descripción", isPublic: true },
-    { key: "hotel_address", value: "Av. 24 de Mayo y Calle Amazonas, Logroño", type: "STRING", group: "HOTEL", label: "Dirección", isPublic: true },
+    { key: "hotel_slogan", value: "Tu refugio calido en el corazon de la Amazonia ecuatoriana", type: "STRING", group: "HOTEL", label: "Slogan", isPublic: true },
+    { key: "hotel_description", value: "Hospitalidad amazonica en Logroño, Morona Santiago. Descansa rodeado de rios cristalinos, cascadas sagradas, selva viva y gastronomia autentica.", type: "STRING", group: "HOTEL", label: "Descripcion", isPublic: true },
+    { key: "hotel_address", value: "Av. 24 de Mayo y Calle Amazonas, Logroño", type: "STRING", group: "HOTEL", label: "Direccion", isPublic: true },
     { key: "hotel_city", value: "Logroño", type: "STRING", group: "HOTEL", label: "Ciudad", isPublic: true },
     { key: "hotel_province", value: "Morona Santiago", type: "STRING", group: "HOTEL", label: "Provincia", isPublic: true },
-    { key: "hotel_country", value: "Ecuador", type: "STRING", group: "HOTEL", label: "País", isPublic: true },
-    { key: "hotel_phone", value: "+593961167612", type: "STRING", group: "HOTEL", label: "Teléfono", isPublic: true },
+    { key: "hotel_country", value: "Ecuador", type: "STRING", group: "HOTEL", label: "Pais", isPublic: true },
+    { key: "hotel_phone", value: "+593961167612", type: "STRING", group: "HOTEL", label: "Telefono", isPublic: true },
     { key: "hotel_whatsapp", value: "+593961167612", type: "STRING", group: "WHATSAPP", label: "WhatsApp oficial", isPublic: true },
     { key: "hotel_email", value: "reservas@hospedajecaballerito.com", type: "STRING", group: "HOTEL", label: "Correo de reservas", isPublic: true },
     { key: "hotel_ruc", value: "1490001234001", type: "STRING", group: "HOTEL", label: "RUC del Hotel", isPublic: true },
     { key: "hotel_timezone", value: "America/Guayaquil", type: "STRING", group: "HOTEL", label: "Zona Horaria", isPublic: true },
     { key: "currency", value: "USD", type: "STRING", group: "TAX", label: "Moneda", isPublic: true },
     { key: "tax_rate", value: "15", type: "NUMBER", group: "TAX", label: "Porcentaje IVA (%)", isPublic: true },
-    { key: "deposit_percent", value: "30", type: "NUMBER", group: "BOOKING", label: "Anticipo mínimo (%)", isPublic: true },
+    { key: "deposit_percent", value: "30", type: "NUMBER", group: "BOOKING", label: "Anticipo minimo (%)", isPublic: true },
     { key: "check_in_time", value: "14:00", type: "STRING", group: "BOOKING", label: "Hora Check-in", isPublic: true },
     { key: "check_out_time", value: "12:00", type: "STRING", group: "BOOKING", label: "Hora Check-out", isPublic: true },
     { key: "cancellation_hours", value: "48", type: "NUMBER", group: "BOOKING", label: "Horas sin penalidad para cancelar", isPublic: true },
-    { key: "cancellation_penalty_percent", value: "30", type: "NUMBER", group: "BOOKING", label: "Penalidad cancelación tardía (%)", isPublic: true },
+    { key: "cancellation_penalty_percent", value: "30", type: "NUMBER", group: "BOOKING", label: "Penalidad cancelacion tardia (%)", isPublic: true },
     { key: "hero_image_url", value: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80", type: "STRING", group: "SEO", label: "Imagen Hero", isPublic: true },
     { key: "ai_assistant_name", value: "Kuri — Asistente de Hospedaje Caballerito", type: "STRING", group: "AI", label: "Nombre del Asistente IA", isPublic: true },
-    { key: "ai_welcome_message", value: "¡Hola! Soy Kuri, asistente virtual de Hospedaje Caballerito en Logroño, Morona Santiago. ¿En qué puedo ayudarte hoy con tu estadía?", type: "STRING", group: "AI", label: "Mensaje de bienvenida IA", isPublic: true },
+    { key: "ai_welcome_message", value: "¡Hola! Soy Kuri, asistente virtual de Hospedaje Caballerito en Logroño, Morona Santiago. ¿En que puedo ayudarte hoy con tu estadia?", type: "STRING", group: "AI", label: "Mensaje de bienvenida IA", isPublic: true },
     { key: "bank_account_info", value: "Banco Pichincha • Cuenta Corriente #2100984321 • A nombre de: Hospedaje Caballerito S.A.S. • RUC: 1490001234001", type: "STRING", group: "PAYMENT", label: "Datos cuenta bancaria", isPublic: true },
-    { key: "invoice_sequence", value: "4", type: "NUMBER", group: "TAX", label: "Secuencial de facturación", isPublic: false },
+    { key: "invoice_sequence", value: "4", type: "NUMBER", group: "TAX", label: "Secuencial de facturacion", isPublic: false },
     { key: "sri_environment", value: "PRUEBAS", type: "STRING", group: "TAX", label: "Ambiente SRI", isPublic: false },
     { key: "sri_establishment", value: "001", type: "STRING", group: "TAX", label: "Establecimiento SRI", isPublic: false },
-    { key: "sri_emission_point", value: "001", type: "STRING", group: "TAX", label: "Punto de Emisión SRI", isPublic: false },
+    { key: "sri_emission_point", value: "001", type: "STRING", group: "TAX", label: "Punto de Emision SRI", isPublic: false },
   ];
 
   for (const s of settingsData) {
@@ -306,14 +306,14 @@ async function main() {
   const amenitiesSeed = [
     { name: "Wi-Fi Alta Velocidad", slug: "wifi", icon: "Wifi", category: "TECH" },
     { name: "Aire Acondicionado", slug: "aire-acondicionado", icon: "Wind", category: "COMFORT" },
-    { name: "Desayuno Amazónico", slug: "desayuno", icon: "Coffee", category: "GENERAL" },
-    { name: "Balcón con Vista a la Selva", slug: "balcon-selva", icon: "Trees", category: "NATURE" },
+    { name: "Desayuno Amazonico", slug: "desayuno", icon: "Coffee", category: "GENERAL" },
+    { name: "Balcon con Vista a la Selva", slug: "balcon-selva", icon: "Trees", category: "NATURE" },
     { name: "Agua Caliente 24h", slug: "agua-caliente", icon: "Droplets", category: "COMFORT" },
     { name: "Smart TV 50\"", slug: "smart-tv", icon: "Tv", category: "TECH" },
     { name: "Parqueadero Privado", slug: "parqueadero", icon: "Car", category: "GENERAL" },
     { name: "Hamaca Artesanal", slug: "hamaca", icon: "Sun", category: "NATURE" },
     { name: "Caja Fuerte", slug: "caja-fuerte", icon: "ShieldCheck", category: "GENERAL" },
-    { name: "Minibar Amazónico", slug: "minibar", icon: "Wine", category: "COMFORT" },
+    { name: "Minibar Amazonico", slug: "minibar", icon: "Wine", category: "COMFORT" },
   ];
 
   const amenityMap = new Map<string, string>();
@@ -329,25 +329,25 @@ async function main() {
   // 6. RoomTypes, Images, Rooms
   const roomTypesSeed = [
     {
-      name: "Suite Amazónica Caballerito",
+      name: "Suite Amazonica Caballerito",
       slug: "suite-amazonica-caballerito",
-      shortDesc: "Amplia suite con balcón privado, madera de cedro y vista panorámica al bosque húmedo.",
+      shortDesc: "Amplia suite con balcon privado, madera de cedro y vista panoramica al bosque humedo.",
       description:
-        "Nuestra suite insignia combina arquitectura cálida en madera amazónica con confort de primera categoría. Cuenta con cama King ortopédica, balcón con hamaca artesanal frente al verdor de Logroño, zona de descanso, minibar con productos locales (guayusa, cacao fino de aroma) y baño amplio con ducha tipo lluvia.",
+        "Nuestra suite insignia combina arquitectura calida en madera amazonica con confort de primera categoria. Cuenta con cama King ortopedica, balcon con hamaca artesanal frente al verdor de Logroño, zona de descanso, minibar con productos locales (guayusa, cacao fino de aroma) y baño amplio con ducha tipo lluvia.",
       maxAdults: 2,
       maxChildren: 2,
       maxGuests: 4,
       basePrice: 95,
       weekendPrice: 110,
       sizeSqm: 44,
-      bedConfig: "1 Cama King + Sofá cama",
-      viewType: "Vista panorámica a la selva y río",
-      policies: "No fumar en interiores. Check-in 14:00, Check-out 12:00. Incluye desayuno amazónico para 2 personas.",
+      bedConfig: "1 Cama King + Sofa cama",
+      viewType: "Vista panoramica a la selva y rio",
+      policies: "No fumar en interiores. Check-in 14:00, Check-out 12:00. Incluye desayuno amazonico para 2 personas.",
       sortOrder: 1,
       amenities: ["wifi", "aire-acondicionado", "desayuno", "balcon-selva", "agua-caliente", "smart-tv", "hamaca", "caja-fuerte", "minibar", "parqueadero"],
       images: [
-        { url: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80", alt: "Suite Amazónica Caballerito interior cálido", isPrimary: true },
-        { url: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80", alt: "Dormitorio principal de la Suite Amazónica", isPrimary: false },
+        { url: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80", alt: "Suite Amazonica Caballerito interior calido", isPrimary: true },
+        { url: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80", alt: "Dormitorio principal de la Suite Amazonica", isPrimary: false },
         { url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80", alt: "Baño spa con acabados naturales", isPrimary: false },
       ],
       rooms: [
@@ -356,11 +356,11 @@ async function main() {
       ],
     },
     {
-      name: "Cabaña Familiar Río Upano",
+      name: "Cabaña Familiar Rio Upano",
       slug: "cabana-familiar-rio-upano",
       shortDesc: "Espacio acogedor ideal para familias y grupos exploradores de Morona Santiago.",
       description:
-        "Diseñada para compartir aventuras en familia o con amigos después de recorrer las cascadas y cuevas de Logroño. Dispone de dos ambientes conectados, dos camas dobles, terraza techada con vista al jardín tropical, escritorio de trabajo y estacionamiento directo.",
+        "Diseñada para compartir aventuras en familia o con amigos despues de recorrer las cascadas y cuevas de Logroño. Dispone de dos ambientes conectados, dos camas dobles, terraza techada con vista al jardin tropical, escritorio de trabajo y estacionamiento directo.",
       maxAdults: 4,
       maxChildren: 2,
       maxGuests: 5,
@@ -368,13 +368,13 @@ async function main() {
       weekendPrice: 95,
       sizeSqm: 38,
       bedConfig: "2 Camas Dobles + Litera opcional",
-      viewType: "Jardín tropical y sendero natural",
-      policies: "Ideal para familias. Mascotas pequeñas permitidas previa coordinación.",
+      viewType: "Jardin tropical y sendero natural",
+      policies: "Ideal para familias. Mascotas pequeñas permitidas previa coordinacion.",
       sortOrder: 2,
       amenities: ["wifi", "aire-acondicionado", "desayuno", "balcon-selva", "agua-caliente", "smart-tv", "parqueadero"],
       images: [
-        { url: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80", alt: "Cabaña Familiar Río Upano", isPrimary: true },
-        { url: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80", alt: "Detalle de camas y textiles cálidos", isPrimary: false },
+        { url: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80", alt: "Cabaña Familiar Rio Upano", isPrimary: true },
+        { url: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80", alt: "Detalle de camas y textiles calidos", isPrimary: false },
       ],
       rooms: [
         { number: "201", floor: 2 },
@@ -383,11 +383,11 @@ async function main() {
       ],
     },
     {
-      name: "Habitación Matrimonial Selva Viva",
+      name: "Habitacion Matrimonial Selva Viva",
       slug: "habitacion-matrimonial-selva-viva",
-      shortDesc: "Confort íntimo para parejas con iluminación cálida y detalles artesanales Shuar.",
+      shortDesc: "Confort intimo para parejas con iluminacion calida y detalles artesanales Shuar.",
       description:
-        "Pensada para escapadas románticas o viajeros de negocios que valoran el silencio de la Amazonía. Cama Queen con sábanas de algodón peinado, ventana amplia con mosquitero, climatización silenciosa y escritorio ergonómico.",
+        "Pensada para escapadas romanticas o viajeros de negocios que valoran el silencio de la Amazonia. Cama Queen con sabanas de algodon peinado, ventana amplia con mosquitero, climatizacion silenciosa y escritorio ergonomico.",
       maxAdults: 2,
       maxChildren: 1,
       maxGuests: 2,
@@ -395,13 +395,13 @@ async function main() {
       weekendPrice: 68,
       sizeSqm: 26,
       bedConfig: "1 Cama Queen",
-      viewType: "Jardín interior de orquídeas",
-      policies: "Cancelación gratuita hasta 48 horas antes del check-in.",
+      viewType: "Jardin interior de orquideas",
+      policies: "Cancelacion gratuita hasta 48 horas antes del check-in.",
       sortOrder: 3,
       amenities: ["wifi", "aire-acondicionado", "desayuno", "agua-caliente", "smart-tv", "caja-fuerte", "parqueadero"],
       images: [
-        { url: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80", alt: "Habitación Matrimonial Selva Viva", isPrimary: true },
-        { url: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80", alt: "Iluminación nocturna acogedora", isPrimary: false },
+        { url: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80", alt: "Habitacion Matrimonial Selva Viva", isPrimary: true },
+        { url: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80", alt: "Iluminacion nocturna acogedora", isPrimary: false },
       ],
       rooms: [
         { number: "101", floor: 1 },
@@ -410,11 +410,11 @@ async function main() {
       ],
     },
     {
-      name: "Habitación Doble Explorador",
+      name: "Habitacion Doble Explorador",
       slug: "habitacion-doble-explorador",
       shortDesc: "Funcional, fresca y luminosa con dos camas individuales para aventureros y ejecutivos.",
       description:
-        "La base perfecta para recorrer Logroño, Macas y las rutas turísticas de Morona Santiago. Incluye dos camas de plaza y media, armario amplio, agua caliente, Wi-Fi de fibra óptica y desayuno energético incluido.",
+        "La base perfecta para recorrer Logroño, Macas y las rutas turisticas de Morona Santiago. Incluye dos camas de plaza y media, armario amplio, agua caliente, Wi-Fi de fibra optica y desayuno energetico incluido.",
       maxAdults: 2,
       maxChildren: 1,
       maxGuests: 3,
@@ -422,12 +422,12 @@ async function main() {
       weekendPrice: 60,
       sizeSqm: 24,
       bedConfig: "2 Camas Twin (1.5 plazas)",
-      viewType: "Vista al patio amazónico",
+      viewType: "Vista al patio amazonico",
       policies: "Check-in desde las 14:00.",
       sortOrder: 4,
       amenities: ["wifi", "aire-acondicionado", "desayuno", "agua-caliente", "smart-tv", "parqueadero"],
       images: [
-        { url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80", alt: "Habitación Doble Explorador", isPrimary: true },
+        { url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80", alt: "Habitacion Doble Explorador", isPrimary: true },
       ],
       rooms: [
         { number: "104", floor: 1 },
@@ -530,7 +530,7 @@ async function main() {
           description: "Tarifa festiva de fin de año en Ecuador",
         },
         {
-          name: "Carnaval Amazónico 2027",
+          name: "Carnaval Amazonico 2027",
           startDate: new Date("2027-02-06T00:00:00Z"),
           endDate: new Date("2027-02-10T23:59:59Z"),
           multiplier: 1.3,
@@ -554,9 +554,9 @@ async function main() {
     where: { slug: "escapada-amazonica-20" },
     update: {},
     create: {
-      title: "Escapada Amazónica en Logroño",
+      title: "Escapada Amazonica en Logroño",
       slug: "escapada-amazonica-20",
-      description: "Reserva 2 o más noches en nuestra Suite Amazónica y disfruta 20% de descuento + té de guayusa de bienvenida.",
+      description: "Reserva 2 o mas noches en nuestra Suite Amazonica y disfruta 20% de descuento + te de guayusa de bienvenida.",
       badgeText: "-20% DTO",
       discountType: "PERCENTAGE",
       discountValue: 20,
@@ -576,7 +576,7 @@ async function main() {
     create: {
       title: "Aventura Familiar Morona Santiago",
       slug: "aventura-familiar-morona",
-      description: "Descuento especial de $15 por noche en la Cabaña Familiar Río Upano con tour sugerido a las cascadas.",
+      description: "Descuento especial de $15 por noche en la Cabaña Familiar Rio Upano con tour sugerido a las cascadas.",
       badgeText: "$15 OFF",
       discountType: "FIXED",
       discountValue: 15,
@@ -612,7 +612,7 @@ async function main() {
     update: {},
     create: {
       code: "LOGRONO15",
-      description: "$15 USD de descuento directo en estadías desde $100",
+      description: "$15 USD de descuento directo en estadias desde $100",
       discountType: "FIXED",
       discountValue: 15,
       minAmount: 100,
@@ -626,9 +626,9 @@ async function main() {
   // 9. Extra Services
   const extrasSeed = [
     {
-      name: "Desayuno Amazónico Completo",
+      name: "Desayuno Amazonico Completo",
       slug: "desayuno-amazonico",
-      description: "Tigrillo o bolón de verde, huevos al gusto, fruta tropical, café pasado de altura y guayusa caliente.",
+      description: "Tigrillo o bolon de verde, huevos al gusto, fruta tropical, cafe pasado de altura y guayusa caliente.",
       category: "BREAKFAST",
       price: 8,
       pricingUnit: "PER_PERSON",
@@ -652,7 +652,7 @@ async function main() {
     {
       name: "Cama Adicional",
       slug: "cama-adicional",
-      description: "Cama adicional cómoda con lencería completa por noche.",
+      description: "Cama adicional comoda con lenceria completa por noche.",
       category: "EXTRA_BED",
       price: 15,
       pricingUnit: "PER_NIGHT",
@@ -660,13 +660,13 @@ async function main() {
     {
       name: "Tour Guiado Cascadas y Cultura Shuar",
       slug: "tour-cascadas-shuar",
-      description: "Excursión de medio día por cascadas locales, miradores del río Upano y centro cultural comunitario.",
+      description: "Excursion de medio dia por cascadas locales, miradores del rio Upano y centro cultural comunitario.",
       category: "TOUR",
       price: 35,
       pricingUnit: "PER_PERSON",
     },
     {
-      name: "Cena Amazónica (Ayampaco de Tilapia)",
+      name: "Cena Amazonica (Ayampaco de Tilapia)",
       slug: "cena-ayampaco",
       description: "Plato tradicional envuelto en hoja de bijao con yuca, ensalada fresca y bebida natural.",
       category: "RESTAURANT",
@@ -692,7 +692,7 @@ async function main() {
     mainGuest = await prisma.guest.create({
       data: {
         userId: guestUserId,
-        firstName: "Sofía",
+        firstName: "Sofia",
         lastName: "Zambrano",
         email: "huesped@hospedajecaballerito.com",
         phone: "+593991234567",
@@ -701,7 +701,7 @@ async function main() {
         nationality: "Ecuatoriana",
         city: "Cuenca",
         country: "Ecuador",
-        preferences: "Almohadas firmes, habitación tranquila con vista al jardín",
+        preferences: "Almohadas firmes, habitacion tranquila con vista al jardin",
         loyaltyPoints: 320,
         loyaltyTier: "PLATA",
         totalStays: 2,
@@ -719,7 +719,7 @@ async function main() {
     secondGuest = await prisma.guest.create({
       data: {
         firstName: "Juan Carlos",
-        lastName: "Pérez",
+        lastName: "Perez",
         email: "juan.perez@ejemplo.ec",
         phone: "+593987112233",
         documentType: "CEDULA",
@@ -794,7 +794,7 @@ async function main() {
         invoiceNumber: "001-001-000000001",
         reservationId: res1.id,
         guestId: mainGuest.id,
-        customerName: "Sofía Zambrano",
+        customerName: "Sofia Zambrano",
         customerDocument: "0104567890",
         customerDocumentType: "CEDULA",
         customerEmail: mainGuest.email,
@@ -913,7 +913,7 @@ async function main() {
           taskType: "DAILY_CLEANING",
           priority: "NORMAL",
           status: "PENDING",
-          notes: "Cambio de toallas y reposición de agua purificada",
+          notes: "Cambio de toallas y reposicion de agua purificada",
         },
         {
           roomId: roomNumberMap.get("104")!,
@@ -940,9 +940,9 @@ async function main() {
           rating: 5,
           title: "Despertar con el sonido de la selva",
           comment:
-            "Excelente atención en Hospedaje Caballerito. La suite es impecable, el desayuno con ayampaco y café amazónico estuvo delicioso y nos ayudaron a coordinar el tour a las cascadas de Logroño.",
+            "Excelente atencion en Hospedaje Caballerito. La suite es impecable, el desayuno con ayampaco y cafe amazonico estuvo delicioso y nos ayudaron a coordinar el tour a las cascadas de Logroño.",
           status: "APPROVED",
-          adminReply: "¡Muchas gracias Valentina! Qué alegría saber que disfrutaste la magia de Logroño. Te esperamos pronto.",
+          adminReply: "¡Muchas gracias Valentina! Que alegria saber que disfrutaste la magia de Logroño. Te esperamos pronto.",
           repliedAt: new Date(),
         },
         {
@@ -952,7 +952,7 @@ async function main() {
           rating: 5,
           title: "Perfecto para viajar en familia",
           comment:
-            "Muy limpio, seguro y con parqueadero privado. La ubicación en Logroño permite moverse rápido hacia Macas, Méndez y el río Upano.",
+            "Muy limpio, seguro y con parqueadero privado. La ubicacion en Logroño permite moverse rapido hacia Macas, Mendez y el rio Upano.",
           status: "APPROVED",
         },
         {
@@ -972,33 +972,33 @@ async function main() {
   // 13. Blog Posts
   const blogSeed = [
     {
-      title: "Qué hacer en Logroño, Morona Santiago: Guía de cascadas y ríos amazónicos",
+      title: "Que hacer en Logroño, Morona Santiago: Guia de cascadas y rios amazonicos",
       slug: "que-hacer-en-logrono-morona-santiago",
-      excerpt: "Descubre los paisajes imperdibles del cantón Logroño: senderos ecológicos, balnearios del río Upano y cultura viva Shuar.",
+      excerpt: "Descubre los paisajes imperdibles del canton Logroño: senderos ecologicos, balnearios del rio Upano y cultura viva Shuar.",
       content:
-        "Logroño es uno de los tesoros mejor guardados de Morona Santiago. Rodeado por la cordillera del Kutukú y bañado por las aguas del río Upano y el río Yaupi, este cantón amazónico ofrece turismo de naturaleza auténtico sin aglomeraciones.\n\nDesde Hospedaje Caballerito puedes planificar excursiones hacia miradores panorámicos, cavernas naturales, rutas de observación de aves y encuentros culturales con comunidades locales. Recomendamos iniciar tus mañanas con un té energizante de guayusa y calzado cómodo para senderismo.",
+        "Logroño es uno de los tesoros mejor guardados de Morona Santiago. Rodeado por la cordillera del Kutuku y bañado por las aguas del rio Upano y el rio Yaupi, este canton amazonico ofrece turismo de naturaleza autentico sin aglomeraciones.\n\nDesde Hospedaje Caballerito puedes planificar excursiones hacia miradores panoramicos, cavernas naturales, rutas de observacion de aves y encuentros culturales con comunidades locales. Recomendamos iniciar tus mañanas con un te energizante de guayusa y calzado comodo para senderismo.",
       coverImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-      category: "Turismo Amazónico",
+      category: "Turismo Amazonico",
       isPublished: true,
     },
     {
-      title: "Gastronomía de Morona Santiago: Ayampaco, guayusa y cacao fino",
+      title: "Gastronomia de Morona Santiago: Ayampaco, guayusa y cacao fino",
       slug: "gastronomia-morona-santiago-ayampaco-guayusa",
-      excerpt: "Un recorrido por los sabores ancestrales de la Amazonía ecuatoriana que puedes disfrutar durante tu estadía.",
+      excerpt: "Un recorrido por los sabores ancestrales de la Amazonia ecuatoriana que puedes disfrutar durante tu estadia.",
       content:
-        "La cocina amazónica de Logroño destaca por sus ingredientes frescos envueltos en aromas de selva. El ayampaco —pescado o pollo sazonado con especias locales y cocido al carbón en hojas de bijao— es el plato emblemático.\n\nEn el restaurante de Hospedaje Caballerito preparamos desayunos y cenas con productos locales de productores de Morona Santiago, incluyendo chontaduro de temporada, yuca, plátano verde y chocolate artesanal.",
+        "La cocina amazonica de Logroño destaca por sus ingredientes frescos envueltos en aromas de selva. El ayampaco —pescado o pollo sazonado con especias locales y cocido al carbon en hojas de bijao— es el plato emblematico.\n\nEn el restaurante de Hospedaje Caballerito preparamos desayunos y cenas con productos locales de productores de Morona Santiago, incluyendo chontaduro de temporada, yuca, platano verde y chocolate artesanal.",
       coverImage: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80",
-      category: "Gastronomía",
+      category: "Gastronomia",
       isPublished: true,
     },
     {
-      title: "Consejos para viajar a la Amazonía Ecuatoriana todo el año",
+      title: "Consejos para viajar a la Amazonia Ecuatoriana todo el año",
       slug: "consejos-viajar-amazonia-ecuatoriana",
-      excerpt: "Qué empacar, mejor época para visitar Logroño y cómo disfrutar una estadía cómoda y segura.",
+      excerpt: "Que empacar, mejor epoca para visitar Logroño y como disfrutar una estadia comoda y segura.",
       content:
-        "El clima tropical húmedo de Logroño mantiene temperaturas agradables entre 20 °C y 28 °C durante todo el año. Te recomendamos traer ropa ligera de secado rápido, poncho impermeable, repelente biodegradable, protector solar y traje de baño para disfrutar de las pozas y cascadas.\n\nNuestras habitaciones cuentan con aire acondicionado, agua caliente y Wi-Fi estable para que combines aventura y descanso.",
+        "El clima tropical humedo de Logroño mantiene temperaturas agradables entre 20 °C y 28 °C durante todo el año. Te recomendamos traer ropa ligera de secado rapido, poncho impermeable, repelente biodegradable, protector solar y traje de baño para disfrutar de las pozas y cascadas.\n\nNuestras habitaciones cuentan con aire acondicionado, agua caliente y Wi-Fi estable para que combines aventura y descanso.",
       coverImage: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
-      category: "Guías de Viaje",
+      category: "Guias de Viaje",
       isPublished: true,
     },
   ];
@@ -1017,33 +1017,33 @@ async function main() {
     await prisma.faq.createMany({
       data: [
         {
-          question: "¿Cuáles son los horarios de Check-in y Check-out?",
+          question: "¿Cuales son los horarios de Check-in y Check-out?",
           answer: "El Check-in es desde las 14:00 y el Check-out hasta las 12:00 (hora de Ecuador, America/Guayaquil). Ofrecemos Early Check-in y Late Check-out sujetos a disponibilidad.",
           category: "HORARIOS",
           sortOrder: 1,
         },
         {
-          question: "¿Cómo llego a Hospedaje Caballerito en Logroño?",
-          answer: "Estamos ubicados en la Av. 24 de Mayo y Calle Amazonas en Logroño, Morona Santiago, a unos 35 minutos al sur de Macas por la vía Troncal Amazónica (E45). También ofrecemos traslado privado bajo reserva.",
-          category: "UBICACIÓN",
+          question: "¿Como llego a Hospedaje Caballerito en Logroño?",
+          answer: "Estamos ubicados en la Av. 24 de Mayo y Calle Amazonas en Logroño, Morona Santiago, a unos 35 minutos al sur de Macas por la via Troncal Amazonica (E45). Tambien ofrecemos traslado privado bajo reserva.",
+          category: "UBICACION",
           sortOrder: 2,
         },
         {
-          question: "¿Qué métodos de pago aceptan?",
-          answer: "Aceptamos tarjetas de crédito/débito (Stripe), PayPal, PayPhone (Ecuador), transferencia o depósito bancario (con carga de comprobante) y pago en efectivo o tarjeta al llegar según modalidad de garantía.",
+          question: "¿Que metodos de pago aceptan?",
+          answer: "Aceptamos tarjetas de credito/debito (Stripe), PayPal, PayPhone (Ecuador), transferencia o deposito bancario (con carga de comprobante) y pago en efectivo o tarjeta al llegar segun modalidad de garantia.",
           category: "PAGOS",
           sortOrder: 3,
         },
         {
           question: "¿El precio incluye el IVA del 15% y desayuno?",
-          answer: "Durante el proceso de reserva desglosamos claramente el subtotal, descuentos, IVA vigente (15% por defecto en Ecuador) y los extras elegidos. Todas nuestras tarifas estándar incluyen desayuno amazónico de cortesía.",
+          answer: "Durante el proceso de reserva desglosamos claramente el subtotal, descuentos, IVA vigente (15% por defecto en Ecuador) y los extras elegidos. Todas nuestras tarifas estandar incluyen desayuno amazonico de cortesia.",
           category: "TARIFAS",
           sortOrder: 4,
         },
         {
-          question: "¿Cuál es la política de cancelación?",
-          answer: "Puedes cancelar sin penalidad hasta 48 horas antes de tu fecha de llegada. Cancelaciones tardías aplican un cargo equivalente al anticipo configurado (30%).",
-          category: "POLÍTICAS",
+          question: "¿Cual es la politica de cancelacion?",
+          answer: "Puedes cancelar sin penalidad hasta 48 horas antes de tu fecha de llegada. Cancelaciones tardias aplican un cargo equivalente al anticipo configurado (30%).",
+          category: "POLITICAS",
           sortOrder: 5,
         },
       ],
@@ -1054,18 +1054,18 @@ async function main() {
   const templates = [
     {
       code: "BOOKING_CONFIRMED",
-      name: "Confirmación de Reserva",
+      name: "Confirmacion de Reserva",
       channel: "WHATSAPP",
       subject: "Reserva Confirmada - Hospedaje Caballerito",
-      body: "Hola {{guestName}}, tu reserva {{code}} en Hospedaje Caballerito (Logroño, Morona Santiago) está confirmada del {{checkIn}} al {{checkOut}}. Total: ${{total}}. ¡Te esperamos!",
+      body: "Hola {{guestName}}, tu reserva {{code}} en Hospedaje Caballerito (Logroño, Morona Santiago) esta confirmada del {{checkIn}} al {{checkOut}}. Total: ${{total}}. ¡Te esperamos!",
       variables: "guestName,code,checkIn,checkOut,total",
     },
     {
       code: "PRE_ARRIVAL_REMINDER",
       name: "Recordatorio Previo a la Llegada",
       channel: "WHATSAPP",
-      subject: "Tu estadía en Logroño comienza mañana",
-      body: "Hola {{guestName}}, mañana te esperamos en Hospedaje Caballerito (Check-in {{checkInTime}}). Si necesitas traslado desde Macas o indicaciones, escríbenos por aquí.",
+      subject: "Tu estadia en Logroño comienza mañana",
+      body: "Hola {{guestName}}, mañana te esperamos en Hospedaje Caballerito (Check-in {{checkInTime}}). Si necesitas traslado desde Macas o indicaciones, escribenos por aqui.",
       variables: "guestName,checkInTime",
     },
     {
@@ -1073,15 +1073,15 @@ async function main() {
       name: "Comprobante de Pago Recibido",
       channel: "EMAIL",
       subject: "Comprobante de pago - Reserva {{code}}",
-      body: "Estimado/a {{guestName}}, hemos registrado tu pago de ${{amount}} USD correspondiente a la reserva {{code}}. Puedes descargar tu comprobante en tu panel de huésped.",
+      body: "Estimado/a {{guestName}}, hemos registrado tu pago de ${{amount}} USD correspondiente a la reserva {{code}}. Puedes descargar tu comprobante en tu panel de huesped.",
       variables: "guestName,code,amount",
     },
     {
       code: "POST_STAY_SURVEY",
-      name: "Encuesta Post-Estadía",
+      name: "Encuesta Post-Estadia",
       channel: "WHATSAPP",
-      subject: "¿Cómo estuvo tu estadía en Hospedaje Caballerito?",
-      body: "Gracias por visitarnos en Logroño, {{guestName}}! Nos encantaría conocer tu opinión y calificación sobre Hospedaje Caballerito.",
+      subject: "¿Como estuvo tu estadia en Hospedaje Caballerito?",
+      body: "Gracias por visitarnos en Logroño, {{guestName}}! Nos encantaria conocer tu opinion y calificacion sobre Hospedaje Caballerito.",
       variables: "guestName",
     },
   ];
@@ -1097,7 +1097,7 @@ async function main() {
   // Ensure unused variable warning is avoided
   void promoSuite;
 
-  console.log("✅ Seed completado con éxito para Hospedaje Caballerito.");
+  console.log("✅ Seed completado con exito para Hospedaje Caballerito.");
 }
 
 main()

@@ -170,5 +170,5 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ ok: true, message: result.message });
   }
 
-  return NextResponse.json({ error: "Acción inválida" }, { status: 400 });
+  return NextResponse.json({ error: "Accion invalida" }, { status: 400 });
 }

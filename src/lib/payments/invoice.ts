@@ -10,7 +10,7 @@ import { formatCurrency, formatDateEC } from "@/lib/utils";
 export function generateSriAccessKey(params: {
   issuedAt: Date;
   ruc: string;
-  environment: string; // "1" Pruebas | "2" Producción
+  environment: string; // "1" Pruebas | "2" Produccion
   establishment: string;
   emissionPoint: string;
   sequential: string;
@@ -69,7 +69,7 @@ export async function issueSequentialInvoice(reservationId: string) {
         value: String(nextSeq),
         type: "NUMBER",
         group: "TAX",
-        label: "Secuencial de facturación",
+        label: "Secuencial de facturacion",
         isPublic: false,
       },
     });
@@ -139,16 +139,16 @@ export async function generateInvoicePdfBuffer(invoiceId: string): Promise<Buffe
   doc.text(settings.hotel_name, 14, 14);
   doc.setFontSize(9);
   doc.text(`RUC: ${settings.hotel_ruc} | ${settings.hotel_address}, ${settings.hotel_city}`, 14, 21);
-  doc.text(`COMPROBANTE DE VENTA / PRE-FACTURA ELECTRÓNICA SRI # ${invoice.invoiceNumber}`, 14, 27);
+  doc.text(`COMPROBANTE DE VENTA / PRE-FACTURA ELECTRONICA SRI # ${invoice.invoiceNumber}`, 14, 27);
 
   doc.setTextColor(24, 35, 28);
   doc.setFontSize(10);
   doc.text(`Cliente: ${invoice.customerName}`, 14, 42);
   doc.text(`${invoice.customerDocumentType}: ${invoice.customerDocument}`, 14, 48);
   doc.text(`Correo: ${invoice.customerEmail}`, 14, 54);
-  doc.text(`Fecha Emisión: ${formatDateEC(invoice.issuedAt)}`, 14, 60);
+  doc.text(`Fecha Emision: ${formatDateEC(invoice.issuedAt)}`, 14, 60);
   doc.setFontSize(8);
-  doc.text(`Clave Acceso SRI (49 dígitos): ${invoice.sriAccessKey || "PENDIENTE"}`, 14, 67);
+  doc.text(`Clave Acceso SRI (49 digitos): ${invoice.sriAccessKey || "PENDIENTE"}`, 14, 67);
 
   const rows: Array<[string, string, string, string]> = invoice.reservation.rooms.map((r) => [
     `Hospedaje ${r.roomType.name} (Hab ${r.room.number})`,
@@ -168,7 +168,7 @@ export async function generateInvoicePdfBuffer(invoiceId: string): Promise<Buffe
 
   autoTable(doc, {
     startY: 74,
-    head: [["Descripción", "Cant.", "P. Unitario", "Total"]],
+    head: [["Descripcion", "Cant.", "P. Unitario", "Total"]],
     body: rows,
     headStyles: { fillColor: [20, 83, 45] },
   });

@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n/context";
 import type { HotelSettingsMap } from "@/lib/settings";
 
 /**
- * Barra de navegación principal para el sitio público y acceso de huéspedes o personal.
+ * Barra de navegacion principal para el sitio publico y acceso de huespedes o personal.
  */
 export function BarraNavegacion({ settings }: { settings: HotelSettingsMap }) {
   const { data: session } = useSession();
@@ -39,7 +39,7 @@ export function BarraNavegacion({ settings }: { settings: HotelSettingsMap }) {
         </Link>
 
         <nav
-          aria-label="Navegación principal"
+          aria-label="Navegacion principal"
           className="hidden md:flex items-center gap-6 text-sm font-medium"
         >
           <Link href="/#habitaciones" className="hover:text-primary transition-colors">
@@ -90,7 +90,7 @@ export function BarraNavegacion({ settings }: { settings: HotelSettingsMap }) {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Cerrar sesión"
+                aria-label="Cerrar sesion"
                 onClick={() => signOut({ callbackUrl: "/" })}
               >
                 <LogOut className="h-4 w-4" />
@@ -116,7 +116,7 @@ export function BarraNavegacion({ settings }: { settings: HotelSettingsMap }) {
           <Button
             variant="ghost"
             size="icon"
-            aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+            aria-label={menuAbierto ? "Cerrar menu" : "Abrir menu"}
             onClick={() => setMenuAbierto(!menuAbierto)}
           >
             {menuAbierto ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -21,11 +21,11 @@ export default function RegisterPage() {
   const [devVerifyUrl, setDevVerifyUrl] = useState<string | null>(null);
 
   const checks = [
-    { ok: password.length >= 8, label: "Mínimo 8 caracteres" },
-    { ok: /[A-Z]/.test(password), label: "Una mayúscula" },
-    { ok: /[a-z]/.test(password), label: "Una minúscula" },
-    { ok: /[0-9]/.test(password), label: "Un número" },
-    { ok: /[^A-Za-z0-9]/.test(password), label: "Un símbolo (!@#$)" },
+    { ok: password.length >= 8, label: "Minimo 8 caracteres" },
+    { ok: /[A-Z]/.test(password), label: "Una mayuscula" },
+    { ok: /[a-z]/.test(password), label: "Una minuscula" },
+    { ok: /[0-9]/.test(password), label: "Un numero" },
+    { ok: /[^A-Za-z0-9]/.test(password), label: "Un simbolo (!@#$)" },
   ];
 
   async function handleSubmit(e: React.FormEvent) {
@@ -73,7 +73,7 @@ export default function RegisterPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Crear Cuenta de Huésped</CardTitle>
+            <CardTitle>Crear Cuenta de Huesped</CardTitle>
             <CardDescription>
               Gestiona tus reservas, descargas de comprobantes y beneficios en Logroño
             </CardDescription>
@@ -92,12 +92,12 @@ export default function RegisterPage() {
                       href={devVerifyUrl.replace(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000", "")}
                       className="text-primary underline break-all"
                     >
-                      Haz clic aquí para verificar tu correo ahora
+                      Haz clic aqui para verificar tu correo ahora
                     </Link>
                   </div>
                 )}
                 <Link href="/login">
-                  <Button className="w-full">Ir a Iniciar Sesión</Button>
+                  <Button className="w-full">Ir a Iniciar Sesion</Button>
                 </Link>
               </div>
             ) : (
@@ -116,11 +116,11 @@ export default function RegisterPage() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Ej. Sofía Zambrano"
+                      placeholder="Ej. Sofia Zambrano"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="email">Correo electrónico</Label>
+                    <Label htmlFor="email">Correo electronico</Label>
                     <Input
                       id="email"
                       type="email"
@@ -131,7 +131,7 @@ export default function RegisterPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="phone">Teléfono / WhatsApp</Label>
+                    <Label htmlFor="phone">Telefono / WhatsApp</Label>
                     <Input
                       id="phone"
                       value={phone}
@@ -146,13 +146,13 @@ export default function RegisterPage() {
                       value={documentType}
                       onChange={(e) => setDocumentType(e.target.value as "CEDULA" | "PASAPORTE" | "RUC")}
                     >
-                      <option value="CEDULA">Cédula</option>
+                      <option value="CEDULA">Cedula</option>
                       <option value="PASAPORTE">Pasaporte</option>
                       <option value="RUC">RUC</option>
                     </Select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="docNum">Número de Documento</Label>
+                    <Label htmlFor="docNum">Numero de Documento</Label>
                     <Input
                       id="docNum"
                       value={documentNumber}
@@ -170,7 +170,7 @@ export default function RegisterPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Mínimo 8 caracteres"
+                    placeholder="Minimo 8 caracteres"
                   />
                   <div className="flex flex-wrap gap-2 pt-1">
                     {checks.map((c) => (
@@ -199,11 +199,11 @@ export default function RegisterPage() {
                   <span>
                     Acepto los{" "}
                     <Link href="/terminos" className="text-primary underline">
-                      Términos y Condiciones
+                      Terminos y Condiciones
                     </Link>{" "}
                     y autorizo el tratamiento de mis datos personales conforme la{" "}
                     <Link href="/privacidad" className="text-primary underline">
-                      Política de Privacidad (LOPDP Ecuador)
+                      Politica de Privacidad (LOPDP Ecuador)
                     </Link>
                     .
                   </span>
@@ -217,7 +217,7 @@ export default function RegisterPage() {
                 <p className="text-center text-sm text-muted-foreground">
                   ¿Ya tienes cuenta?{" "}
                   <Link href="/login" className="text-primary font-semibold hover:underline">
-                    Inicia sesión
+                    Inicia sesion
                   </Link>
                 </p>
               </form>

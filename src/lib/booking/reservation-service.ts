@@ -45,7 +45,7 @@ export async function createAtomicReservation(input: CreateReservationInput) {
   const settings = await getHotelSettings();
   const nights = diffNights(input.checkIn, input.checkOut);
   if (nights <= 0) {
-    throw new Error("Fechas de estadía inválidas");
+    throw new Error("Fechas de estadia invalidas");
   }
 
   const stayPricing = await calculateRoomTypeStayPrice({
@@ -58,7 +58,7 @@ export async function createAtomicReservation(input: CreateReservationInput) {
   const maxTotalCapacity = stayPricing.roomType.maxGuests * input.roomsCount;
   if (input.adults + input.children > maxTotalCapacity) {
     throw new Error(
-      `La capacidad máxima para ${input.roomsCount} habitación(es) de este tipo es ${maxTotalCapacity} huéspedes.`
+      `La capacidad maxima para ${input.roomsCount} habitacion(es) de este tipo es ${maxTotalCapacity} huespedes.`
     );
   }
 
@@ -117,11 +117,11 @@ export async function createAtomicReservation(input: CreateReservationInput) {
       coupon.validTo < now ||
       coupon.usedCount >= coupon.maxUses
     ) {
-      throw new Error("El código de cupón no es válido o ha expirado");
+      throw new Error("El codigo de cupon no es valido o ha expirado");
     }
     if (roomsSubtotal < coupon.minAmount) {
       throw new Error(
-        `El cupón requiere un monto mínimo de $${coupon.minAmount.toFixed(2)}`
+        `El cupon requiere un monto minimo de $${coupon.minAmount.toFixed(2)}`
       );
     }
     couponDiscount =
@@ -173,7 +173,7 @@ export async function createAtomicReservation(input: CreateReservationInput) {
 
     if (freeRooms.length < input.roomsCount) {
       throw new Error(
-        "Lo sentimos, las habitaciones seleccionadas acaban de ser reservadas para esas fechas. Intenta con otro tipo o únete a la lista de espera."
+        "Lo sentimos, las habitaciones seleccionadas acaban de ser reservadas para esas fechas. Intenta con otro tipo o unete a la lista de espera."
       );
     }
 
@@ -203,7 +203,7 @@ export async function createAtomicReservation(input: CreateReservationInput) {
       });
     } else if (guestRecord.isBlacklisted) {
       throw new Error(
-        "No es posible completar la reserva. Contacta con la administración del hotel."
+        "No es posible completar la reserva. Contacta con la administracion del hotel."
       );
     }
 
@@ -279,7 +279,7 @@ export async function createAtomicReservation(input: CreateReservationInput) {
       data: {
         roleSlug: "RECEPTIONIST",
         title: `Nueva Reserva ${created.code}`,
-        message: `${guestRecord.firstName} ${guestRecord.lastName} reservó ${input.roomsCount} hab. por ${nights} noches.`,
+        message: `${guestRecord.firstName} ${guestRecord.lastName} reservo ${input.roomsCount} hab. por ${nights} noches.`,
         type: "INFO",
         link: `/admin/reservas`,
       },

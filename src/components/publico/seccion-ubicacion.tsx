@@ -5,7 +5,7 @@ import { normalizeWhatsAppLink } from "@/lib/utils";
 import type { HotelSettingsMap } from "@/lib/settings";
 
 /**
- * Mapa interactivo y accesos rápidos para llegar al hospedaje en Logroño.
+ * Mapa interactivo y accesos rapidos para llegar al hospedaje en Logroño.
  */
 export function SeccionUbicacion({ settings }: { settings: HotelSettingsMap }) {
   return (
@@ -14,15 +14,15 @@ export function SeccionUbicacion({ settings }: { settings: HotelSettingsMap }) {
         <div className="lg:col-span-2 p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
             <Badge>
-              <MapPin className="h-3 w-3 mr-1" /> Cómo Llegar
+              <MapPin className="h-3 w-3 mr-1" /> Como Llegar
             </Badge>
             <h2 className="text-2xl font-extrabold">
-              Encuéntranos en {settings.hotel_city}
+              Encuentranos en {settings.hotel_city}
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Estamos en el corazón de {settings.hotel_city}, provincia de{" "}
+              Estamos en el corazon de {settings.hotel_city}, provincia de{" "}
               {settings.hotel_province}, {settings.hotel_country}. Acceso directo por la
-              Troncal Amazónica E45 a 35 minutos de Macas.
+              Troncal Amazonica E45 a 35 minutos de Macas.
             </p>
             <p className="text-sm font-medium">
               📍 {settings.hotel_address}
@@ -47,14 +47,14 @@ export function SeccionUbicacion({ settings }: { settings: HotelSettingsMap }) {
               rel="noreferrer"
             >
               <Button variant="accent" size="sm">
-                <Trees className="h-4 w-4" /> Pedir Ubicación por WhatsApp
+                <Trees className="h-4 w-4" /> Pedir Ubicacion por WhatsApp
               </Button>
             </a>
           </div>
         </div>
         <div className="lg:col-span-3 min-h-[320px] bg-muted">
           <iframe
-            title={`Mapa de ubicación de ${settings.hotel_name} en ${settings.hotel_city}`}
+            title={`Mapa de ubicacion de ${settings.hotel_name} en ${settings.hotel_city}`}
             className="w-full h-full min-h-[320px] border-0"
             loading="lazy"
             src={`https://www.openstreetmap.org/export/embed.html?bbox=${Number(settings.map_lng) - 0.025}%2C${Number(settings.map_lat) - 0.02}%2C${Number(settings.map_lng) + 0.025}%2C${Number(settings.map_lat) + 0.02}&layer=mapnik&marker=${settings.map_lat}%2C${settings.map_lng}`}

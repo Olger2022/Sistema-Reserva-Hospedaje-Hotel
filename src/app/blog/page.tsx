@@ -25,7 +25,7 @@ export default async function BlogIndexPage() {
             Descubre {settings.hotel_city} y {settings.hotel_province}
           </h1>
           <p className="text-muted-foreground mt-2">
-            Guías locales, rutas naturales, gastronomía amazónica y noticias de {settings.hotel_name}.
+            Guias locales, rutas naturales, gastronomia amazonica y noticias de {settings.hotel_name}.
           </p>
         </div>
 

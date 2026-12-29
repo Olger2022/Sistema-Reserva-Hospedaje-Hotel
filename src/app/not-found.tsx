@@ -15,7 +15,7 @@ export default function NotFoundPage() {
           </p>
           <h1 className="text-2xl font-bold">Sendero no encontrado</h1>
           <p className="text-sm text-muted-foreground">
-            La página que buscas no existe o ha sido movida dentro de la selva amazónica.
+            La pagina que buscas no existe o ha sido movida dentro de la selva amazonica.
           </p>
         </div>
         <Link href="/">

@@ -41,7 +41,7 @@ export function TablaReservas({
     () => [
       {
         accessorKey: "code",
-        header: "Código",
+        header: "Codigo",
         cell: ({ row }) => (
           <div>
             <span className="font-mono font-bold text-primary">{row.original.code}</span>
@@ -53,7 +53,7 @@ export function TablaReservas({
       },
       {
         id: "guestName",
-        header: "Huésped",
+        header: "Huesped",
         accessorFn: (r) => `${r.guest.firstName} ${r.guest.lastName} ${r.guest.email}`,
         cell: ({ row }) => (
           <div>
@@ -66,7 +66,7 @@ export function TablaReservas({
       },
       {
         id: "room",
-        header: "Habitación",
+        header: "Habitacion",
         cell: ({ row }) => (
           <div className="text-xs">
             {row.original.rooms.map((rm) => (
@@ -79,7 +79,7 @@ export function TablaReservas({
       },
       {
         id: "dates",
-        header: "Estadía",
+        header: "Estadia",
         cell: ({ row }) => (
           <div className="text-xs">
             {formatDateEC(row.original.checkIn)} → {formatDateEC(row.original.checkOut)}
@@ -115,7 +115,7 @@ export function TablaReservas({
       },
       {
         id: "actions",
-        header: "Operación",
+        header: "Operacion",
         cell: ({ row }) => {
           const r = row.original;
           return (
@@ -177,7 +177,7 @@ export function TablaReservas({
         <div className="relative w-full sm:max-w-xs">
           <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
           <Input
-            placeholder="Buscar código o huésped..."
+            placeholder="Buscar codigo o huesped..."
             value={filtroGlobal}
             onChange={(e) => alCambiarFiltroGlobal(e.target.value)}
             className="pl-9"
@@ -191,7 +191,7 @@ export function TablaReservas({
           <option value="ALL">Todos los estados</option>
           <option value="PENDING">Pendientes</option>
           <option value="CONFIRMED">Confirmadas</option>
-          <option value="CHECKED_IN">En estadía</option>
+          <option value="CHECKED_IN">En estadia</option>
           <option value="CHECKED_OUT">Finalizadas</option>
           <option value="CANCELLED">Canceladas</option>
         </Select>

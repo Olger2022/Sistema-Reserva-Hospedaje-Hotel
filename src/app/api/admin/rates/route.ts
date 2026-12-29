@@ -78,5 +78,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ coupon }, { status: 201 });
   }
 
-  return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
+  return NextResponse.json({ error: "Tipo invalido" }, { status: 400 });
 }

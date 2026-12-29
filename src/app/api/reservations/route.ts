@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     const parsed = createReservationSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Datos inválidos" },
+        { error: parsed.error.issues[0]?.message || "Datos invalidos" },
         { status: 400 }
       );
     }
@@ -124,14 +124,14 @@ export async function POST(req: Request) {
           <div style="font-family:sans-serif;max-width:600px;margin:auto;padding:24px;border:1px solid #e2d9c8;border-radius:12px;">
             <h2 style="color:#14532d;">¡Gracias por reservar en ${settings.hotel_name}!</h2>
             <p>Hola <strong>${reservation.guest.firstName} ${reservation.guest.lastName}</strong>,</p>
-            <p>Tu código de reserva es: <strong style="font-size:18px;color:#b45309;">${reservation.code}</strong></p>
+            <p>Tu codigo de reserva es: <strong style="font-size:18px;color:#b45309;">${reservation.code}</strong></p>
             <ul>
               <li>Llegada: ${formatDateEC(reservation.checkIn)} (${settings.check_in_time})</li>
               <li>Salida: ${formatDateEC(reservation.checkOut)} (${settings.check_out_time})</li>
               <li>Total: ${formatCurrency(reservation.totalAmount, settings.currency)}</li>
               <li>Anticipo requerido: ${formatCurrency(reservation.depositRequired, settings.currency)}</li>
             </ul>
-            <p>Adjuntamos tu comprobante PDF con código QR. Ubicación: ${settings.hotel_address}, ${settings.hotel_city}.</p>
+            <p>Adjuntamos tu comprobante PDF con codigo QR. Ubicacion: ${settings.hotel_address}, ${settings.hotel_city}.</p>
           </div>
         `,
         attachments: [

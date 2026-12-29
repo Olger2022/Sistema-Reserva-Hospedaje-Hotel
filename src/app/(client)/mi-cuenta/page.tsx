@@ -62,7 +62,7 @@ export default async function MiCuentaPage() {
             documentType: user.documentType,
             documentNumber: user.documentNumber,
             twoFactorEnabled: user.twoFactorEnabled,
-            roleName: user.role?.name || "Huésped",
+            roleName: user.role?.name || "Huesped",
           }}
           reservations={reservations.map((r) => ({
             id: r.id,

@@ -11,7 +11,7 @@ export interface ElementoPreguntaFrecuente {
 }
 
 /**
- * Acordeón de preguntas frecuentes sobre reservas, pagos y estadía.
+ * Acordeon de preguntas frecuentes sobre reservas, pagos y estadia.
  */
 export function SeccionPreguntasFrecuentes({ faqs }: { faqs: ElementoPreguntaFrecuente[] }) {
   const [idAbierto, setIdAbierto] = useState<string | null>(faqs[0]?.id ?? null);
@@ -23,7 +23,7 @@ export function SeccionPreguntasFrecuentes({ faqs }: { faqs: ElementoPreguntaFre
           Preguntas Frecuentes
         </h2>
         <p className="text-muted-foreground mt-2">
-          Resolvemos tus dudas sobre reservas, pagos y estadía en Logroño.
+          Resolvemos tus dudas sobre reservas, pagos y estadia en Logroño.
         </p>
       </div>
 

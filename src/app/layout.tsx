@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       settings.hotel_country,
       "hotel en Logroño",
       "hospedaje Morona Santiago",
-      "turismo Amazonía Ecuador",
+      "turismo Amazonia Ecuador",
       "reservas hotel Ecuador",
     ],
     openGraph: {

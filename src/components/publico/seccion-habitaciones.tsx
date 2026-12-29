@@ -18,7 +18,7 @@ export interface TarjetaTipoHabitacion {
 }
 
 /**
- * Muestra la vitrina principal de tipos de habitación del hospedaje.
+ * Muestra la vitrina principal de tipos de habitacion del hospedaje.
  */
 export function SeccionHabitaciones({
   tiposHabitacion,
@@ -38,7 +38,7 @@ export function SeccionHabitaciones({
             Nuestras Habitaciones
           </h2>
           <p className="text-muted-foreground mt-1">
-            Espacios diseñados con calidez amazónica para descansar después de explorar Logroño.
+            Espacios diseñados con calidez amazonica para descansar despues de explorar Logroño.
           </p>
         </div>
         <Link href="/reservar">
@@ -75,7 +75,7 @@ export function SeccionHabitaciones({
                 <CardContent className="p-5 space-y-3">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-primary" /> Hasta {rt.maxGuests} huéspedes
+                      <Users className="h-3.5 w-3.5 text-primary" /> Hasta {rt.maxGuests} huespedes
                     </span>
                     {rt.sizeSqm && <span>{rt.sizeSqm} m²</span>}
                   </div>

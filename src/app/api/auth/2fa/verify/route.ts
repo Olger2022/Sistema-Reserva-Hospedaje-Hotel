@@ -57,7 +57,7 @@ export async function POST(req: Request) {
 
   if (!user.twoFactorSecret || !code) {
     return NextResponse.json(
-      { error: "Genera el código QR e ingresa el código de 6 dígitos" },
+      { error: "Genera el codigo QR e ingresa el codigo de 6 digitos" },
       { status: 400 }
     );
   }
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   const secret = decryptSensitive(user.twoFactorSecret);
   if (!verifyTotpCode(secret, code)) {
     return NextResponse.json(
-      { error: "Código TOTP incorrecto o expirado" },
+      { error: "Codigo TOTP incorrecto o expirado" },
       { status: 400 }
     );
   }
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
   });
 
   return NextResponse.json({
-    message: "Autenticación en dos pasos activada correctamente",
+    message: "Autenticacion en dos pasos activada correctamente",
     enabled: true,
   });
 }

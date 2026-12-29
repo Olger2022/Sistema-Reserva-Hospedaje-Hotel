@@ -38,7 +38,7 @@ interface PasoSeleccionHabitacionProps {
 }
 
 /**
- * Paso 1 del asistente: filtros de búsqueda, habitaciones disponibles y lista de espera.
+ * Paso 1 del asistente: filtros de busqueda, habitaciones disponibles y lista de espera.
  */
 export function PasoSeleccionHabitacion({
   llegada,
@@ -116,7 +116,7 @@ export function PasoSeleccionHabitacion({
               onChange={(e) => alCambiarCantidadHabitaciones(Number(e.target.value))}
             >
               {[1, 2, 3, 4].map((n) => (
-                <option key={n} value={n}>{n} Habitación(es)</option>
+                <option key={n} value={n}>{n} Habitacion(es)</option>
               ))}
             </Select>
           </div>
@@ -124,7 +124,7 @@ export function PasoSeleccionHabitacion({
             {cargandoDisponibilidad ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              "Actualizar Búsqueda"
+              "Actualizar Busqueda"
             )}
           </Button>
         </CardContent>
@@ -164,7 +164,7 @@ export function PasoSeleccionHabitacion({
                         {rt.isAvailable
                           ? `${rt.availableCount} disponible(s)`
                           : !rt.fitsCapacity
-                          ? `Cap. máx ${rt.maxGuests}/hab`
+                          ? `Cap. max ${rt.maxGuests}/hab`
                           : "Agotada"}
                       </Badge>
                       {rt.pricing.appliedPromoTitle && (
@@ -174,7 +174,7 @@ export function PasoSeleccionHabitacion({
                     <h3 className="font-bold text-lg">{rt.name}</h3>
                     <p className="text-xs text-muted-foreground">{rt.shortDesc}</p>
                     <p className="text-xs text-muted-foreground">
-                      {rt.bedConfig} • Hasta {rt.maxGuests} huéspedes
+                      {rt.bedConfig} • Hasta {rt.maxGuests} huespedes
                     </p>
                   </div>
 
@@ -209,11 +209,11 @@ export function PasoSeleccionHabitacion({
       {!cargandoDisponibilidad && !hayDisponibles && (
         <Card className="p-6 space-y-4 border-amber-500/30 bg-amber-500/5">
           <h3 className="font-bold text-lg">
-            ¿Sin disponibilidad para estas fechas? Únete a la Lista de Espera
+            ¿Sin disponibilidad para estas fechas? Unete a la Lista de Espera
           </h3>
           {listaEsperaEnviada ? (
             <p className="text-sm text-emerald-600 font-semibold">
-              ✓ Te registramos en la lista de espera. Te avisaremos apenas se libere una habitación.
+              ✓ Te registramos en la lista de espera. Te avisaremos apenas se libere una habitacion.
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">

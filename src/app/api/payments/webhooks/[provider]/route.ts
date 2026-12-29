@@ -25,7 +25,7 @@ export async function POST(
   const verification = await gateway.verifyWebhook(rawBody, signature);
 
   if (!verification.valid) {
-    return NextResponse.json({ error: "Firma inválida" }, { status: 401 });
+    return NextResponse.json({ error: "Firma invalida" }, { status: 401 });
   }
 
   // Idempotency check

@@ -15,14 +15,14 @@ export async function POST(req: Request) {
 
     if (!record || record.type !== "EMAIL_VERIFY") {
       return NextResponse.json(
-        { error: "Enlace de verificación inválido" },
+        { error: "Enlace de verificacion invalido" },
         { status: 400 }
       );
     }
 
     if (record.expires < new Date()) {
       return NextResponse.json(
-        { error: "El enlace de verificación ha expirado" },
+        { error: "El enlace de verificacion ha expirado" },
         { status: 400 }
       );
     }

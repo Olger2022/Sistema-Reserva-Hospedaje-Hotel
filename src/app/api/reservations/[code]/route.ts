@@ -108,7 +108,7 @@ export async function PATCH(
       data: {
         status: "CANCELLED",
         cancelledAt: new Date(),
-        cancelReason: body.reason || "Cancelada por el huésped",
+        cancelReason: body.reason || "Cancelada por el huesped",
       },
     });
 
@@ -121,8 +121,8 @@ export async function PATCH(
             reservationId: reservation.id,
             amount: refundable,
             reason: penaltyApplies
-              ? `Cancelación tardía (penalidad $${penaltyAmount})`
-              : "Cancelación gratuita dentro de política",
+              ? `Cancelacion tardia (penalidad $${penaltyAmount})`
+              : "Cancelacion gratuita dentro de politica",
             status: "PENDING",
           },
         });
@@ -146,5 +146,5 @@ export async function PATCH(
     });
   }
 
-  return NextResponse.json({ error: "Acción inválida" }, { status: 400 });
+  return NextResponse.json({ error: "Accion invalida" }, { status: 400 });
 }

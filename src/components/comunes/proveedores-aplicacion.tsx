@@ -7,7 +7,7 @@ import { I18nProvider } from "@/lib/i18n/context";
 import type { Locale } from "@/lib/i18n/dictionaries";
 
 /**
- * Envuelve la aplicación con los proveedores globales de sesión, tema e idioma.
+ * Envuelve la aplicacion con los proveedores globales de sesion, tema e idioma.
  */
 export function ProveedoresAplicacion({
   children,

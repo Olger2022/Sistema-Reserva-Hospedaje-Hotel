@@ -46,7 +46,7 @@ function ResetForm() {
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
               <p className="text-sm">Tu contraseña ha sido actualizada.</p>
               <Link href="/login">
-                <Button className="w-full">Iniciar Sesión</Button>
+                <Button className="w-full">Iniciar Sesion</Button>
               </Link>
             </div>
           ) : (
@@ -64,7 +64,7 @@ function ResetForm() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Mín. 8 chars, mayús, minús, número y símbolo"
+                  placeholder="Min. 8 chars, mayus, minus, numero y simbolo"
                 />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>

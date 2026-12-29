@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
         <CardHeader>
           <CardTitle>Recuperar Contraseña</CardTitle>
           <CardDescription>
-            Te enviaremos un enlace seguro válido por 1 hora
+            Te enviaremos un enlace seguro valido por 1 hora
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="email">Correo electrónico</Label>
+                <Label htmlFor="email">Correo electronico</Label>
                 <div className="relative">
                   <Mail className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
                   <Input
@@ -73,10 +73,10 @@ export default function ForgotPasswordPage() {
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-                Enviar enlace de recuperación
+                Enviar enlace de recuperacion
               </Button>
               <Link href="/login" className="block text-center text-xs text-muted-foreground hover:underline">
-                Volver a Iniciar Sesión
+                Volver a Iniciar Sesion
               </Link>
             </form>
           )}

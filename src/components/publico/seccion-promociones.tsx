@@ -25,7 +25,7 @@ function CuentaRegresiva({ fechaFin }: { fechaFin: string }) {
     const actualizar = () => {
       const diff = new Date(fechaFin).getTime() - Date.now();
       if (diff <= 0) {
-        setTexto("Últimas horas");
+        setTexto("Ultimas horas");
         return;
       }
       const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -49,7 +49,7 @@ function CuentaRegresiva({ fechaFin }: { fechaFin: string }) {
 }
 
 /**
- * Sección de promociones destacadas con cuenta regresiva en tiempo real.
+ * Seccion de promociones destacadas con cuenta regresiva en tiempo real.
  */
 export function SeccionPromociones({ promotions }: { promotions: ElementoPromocion[] }) {
   if (promotions.length === 0) return null;
@@ -97,7 +97,7 @@ export function SeccionPromociones({ promotions }: { promotions: ElementoPromoci
                 <h3 className="text-xl font-bold">{promo.title}</h3>
                 <p className="text-sm text-muted-foreground">{promo.description}</p>
                 <p className="text-xs font-medium text-primary">
-                  Estadía mínima: {promo.minNights} {promo.minNights === 1 ? "noche" : "noches"}
+                  Estadia minima: {promo.minNights} {promo.minNights === 1 ? "noche" : "noches"}
                 </p>
               </div>
               <Link href={promo.roomTypeSlug ? `/habitaciones/${promo.roomTypeSlug}` : "/reservar"}>

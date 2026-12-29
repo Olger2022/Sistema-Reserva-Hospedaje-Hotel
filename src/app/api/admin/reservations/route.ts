@@ -127,7 +127,7 @@ export async function PATCH(req: Request) {
     });
     if (!targetRoom || ["MAINTENANCE", "BLOCKED"].includes(targetRoom.status)) {
       return NextResponse.json(
-        { error: "Habitación destino no disponible" },
+        { error: "Habitacion destino no disponible" },
         { status: 400 }
       );
     }
@@ -146,7 +146,7 @@ export async function PATCH(req: Request) {
 
     if (overlap) {
       return NextResponse.json(
-        { error: `La habitación #${targetRoom.number} ya está ocupada en esas fechas.` },
+        { error: `La habitacion #${targetRoom.number} ya esta ocupada en esas fechas.` },
         { status: 409 }
       );
     }
@@ -167,7 +167,7 @@ export async function PATCH(req: Request) {
       details: { targetRoom: targetRoom.number },
     });
 
-    return NextResponse.json({ ok: true, message: `Movida a habitación #${targetRoom.number}` });
+    return NextResponse.json({ ok: true, message: `Movida a habitacion #${targetRoom.number}` });
   }
 
   // Status update (Check-in / Check-out / Cancel / No-Show)

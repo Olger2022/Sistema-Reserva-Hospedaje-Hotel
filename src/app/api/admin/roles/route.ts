@@ -51,7 +51,7 @@ export async function PATCH(req: Request) {
   };
 
   if (!roleId || !permissionId || typeof isAllowed !== "boolean") {
-    return NextResponse.json({ error: "Parámetros inválidos" }, { status: 400 });
+    return NextResponse.json({ error: "Parametros invalidos" }, { status: 400 });
   }
 
   const role = await prisma.role.findUnique({ where: { id: roleId } });

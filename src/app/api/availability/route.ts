@@ -22,7 +22,7 @@ export async function GET(req: Request) {
     const checkOut = new Date(`${checkOutStr}T12:00:00Z`);
 
     if (Number.isNaN(checkIn.getTime()) || Number.isNaN(checkOut.getTime())) {
-      return NextResponse.json({ error: "Fechas inválidas" }, { status: 400 });
+      return NextResponse.json({ error: "Fechas invalidas" }, { status: 400 });
     }
 
     const [{ nights, results, settings }, extras] = await Promise.all([

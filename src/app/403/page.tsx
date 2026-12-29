@@ -15,8 +15,8 @@ export default function ForbiddenPage() {
           </p>
           <h1 className="text-2xl font-bold">Acceso Denegado</h1>
           <p className="text-sm text-muted-foreground">
-            No cuentas con permisos suficientes para acceder a este módulo o sección.
-            Si necesitas acceso, solicita autorización al Administrador.
+            No cuentas con permisos suficientes para acceder a este modulo o seccion.
+            Si necesitas acceso, solicita autorizacion al Administrador.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 justify-center">

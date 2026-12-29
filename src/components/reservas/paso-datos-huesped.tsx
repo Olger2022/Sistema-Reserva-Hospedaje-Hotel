@@ -33,7 +33,7 @@ interface PasoDatosHuespedProps {
 }
 
 /**
- * Paso 2 del asistente: formulario del huésped principal, acompañantes y solicitudes especiales.
+ * Paso 2 del asistente: formulario del huesped principal, acompañantes y solicitudes especiales.
  */
 export function PasoDatosHuesped({
   nombres,
@@ -62,7 +62,7 @@ export function PasoDatosHuesped({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Datos del Huésped Principal y Acompañantes</CardTitle>
+        <CardTitle>Datos del Huesped Principal y Acompañantes</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -75,11 +75,11 @@ export function PasoDatosHuesped({
             <Input required value={apellidos} onChange={(e) => alCambiarApellidos(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label>Correo electrónico *</Label>
+            <Label>Correo electronico *</Label>
             <Input type="email" required value={correo} onChange={(e) => alCambiarCorreo(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label>Teléfono / WhatsApp *</Label>
+            <Label>Telefono / WhatsApp *</Label>
             <Input
               required
               value={telefono}
@@ -93,13 +93,13 @@ export function PasoDatosHuesped({
               value={tipoDocumento}
               onChange={(e) => alCambiarTipoDocumento(e.target.value as TipoDocumentoHuesped)}
             >
-              <option value="CEDULA">Cédula de Identidad</option>
+              <option value="CEDULA">Cedula de Identidad</option>
               <option value="PASAPORTE">Pasaporte</option>
               <option value="RUC">RUC (para factura empresarial)</option>
             </Select>
           </div>
           <div className="space-y-1.5">
-            <Label>Número de Documento *</Label>
+            <Label>Numero de Documento *</Label>
             <Input
               required
               value={numeroDocumento}
@@ -115,7 +115,7 @@ export function PasoDatosHuesped({
             />
           </div>
           <div className="space-y-1.5">
-            <Label>País</Label>
+            <Label>Pais</Label>
             <Input value={pais} onChange={(e) => alCambiarPais(e.target.value)} />
           </div>
         </div>
@@ -159,7 +159,7 @@ export function PasoDatosHuesped({
                   alCambiarAcompanantes(siguiente);
                 }}
               >
-                <option value="CEDULA">Cédula</option>
+                <option value="CEDULA">Cedula</option>
                 <option value="PASAPORTE">Pasaporte</option>
               </Select>
               <Input
@@ -204,7 +204,7 @@ export function PasoDatosHuesped({
           <Textarea
             value={solicitudesEspeciales}
             onChange={(e) => alCambiarSolicitudesEspeciales(e.target.value)}
-            placeholder="Ej. Llegaremos desde Macas a las 16:00, habitación en planta baja si es posible."
+            placeholder="Ej. Llegaremos desde Macas a las 16:00, habitacion en planta baja si es posible."
           />
         </div>
 

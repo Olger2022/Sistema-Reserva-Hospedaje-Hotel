@@ -34,9 +34,9 @@ export async function GET(req: Request) {
       type === "cancellations"
         ? "Reporte de Cancelaciones"
         : type === "occupancy"
-        ? "Reporte de Ocupación por Reserva"
+        ? "Reporte de Ocupacion por Reserva"
         : "Reporte de Ingresos";
-    headers = ["Código", "Huésped", "Canal", "Habitación", "Llegada", "Salida", "Noches", "Estado", "Total USD", "Pagado USD"];
+    headers = ["Codigo", "Huesped", "Canal", "Habitacion", "Llegada", "Salida", "Noches", "Estado", "Total USD", "Pagado USD"];
     rows = reservations.map((r) => [
       r.code,
       `${r.guest.firstName} ${r.guest.lastName}`,
@@ -73,7 +73,7 @@ export async function GET(req: Request) {
       orderBy: { createdAt: "desc" },
     });
     title = "Productividad Housekeeping";
-    headers = ["Habitación", "Tipo Tarea", "Prioridad", "Estado", "Responsable", "Fecha"];
+    headers = ["Habitacion", "Tipo Tarea", "Prioridad", "Estado", "Responsable", "Fecha"];
     rows = tasks.map((t) => [
       `#${t.room.number}`,
       t.taskType,

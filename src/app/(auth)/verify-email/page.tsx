@@ -14,7 +14,7 @@ function VerifyContent() {
     token ? "loading" : "error"
   );
   const [message, setMessage] = useState(
-    token ? "Verificando tu correo electrónico..." : "Token de verificación no encontrado."
+    token ? "Verificando tu correo electronico..." : "Token de verificacion no encontrado."
   );
 
   useEffect(() => {
@@ -37,7 +37,7 @@ function VerifyContent() {
       })
       .catch(() => {
         setStatus("error");
-        setMessage("Error de conexión.");
+        setMessage("Error de conexion.");
       });
   }, [token]);
 
@@ -45,7 +45,7 @@ function VerifyContent() {
     <main className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-md text-center">
         <CardHeader>
-          <CardTitle>Verificación de Correo</CardTitle>
+          <CardTitle>Verificacion de Correo</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {status === "loading" && <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary" />}
@@ -53,7 +53,7 @@ function VerifyContent() {
           {status === "error" && <XCircle className="w-12 h-12 mx-auto text-red-600" />}
           <p className="text-sm text-muted-foreground">{message}</p>
           <Link href="/login">
-            <Button className="w-full">Ir a Iniciar Sesión</Button>
+            <Button className="w-full">Ir a Iniciar Sesion</Button>
           </Link>
         </CardContent>
       </Card>

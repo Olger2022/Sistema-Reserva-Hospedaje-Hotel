@@ -83,14 +83,14 @@ export default function AdminDashboardPage() {
   }
 
   if (!data) {
-    return <div className="py-12 text-center text-muted-foreground">Cargando métricas del hotel...</div>;
+    return <div className="py-12 text-center text-muted-foreground">Cargando metricas del hotel...</div>;
   }
 
   const { kpis } = data;
 
   const cards = [
     {
-      title: "Ocupación Actual",
+      title: "Ocupacion Actual",
       value: `${kpis.occupancyRate}%`,
       sub: `${kpis.occupiedRooms} de ${kpis.totalRooms} habitaciones`,
       icon: BedDouble,
@@ -123,13 +123,13 @@ export default function AdminDashboardPage() {
             Panel de Control Operativo
           </h1>
           <p className="text-sm text-muted-foreground">
-            KPIs en tiempo real: ocupación, ADR, RevPAR, canales y movimientos del día.
+            KPIs en tiempo real: ocupacion, ADR, RevPAR, canales y movimientos del dia.
           </p>
         </div>
         <div className="flex gap-2">
           <Link href="/admin/reservas">
             <Button size="sm">
-              <Clock className="h-4 w-4" /> Ir a Recepción y Calendario
+              <Clock className="h-4 w-4" /> Ir a Recepcion y Calendario
             </Button>
           </Link>
         </div>
@@ -161,7 +161,7 @@ export default function AdminDashboardPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-primary" /> Ocupación (%) e Ingresos Estimados (Últimos 7 días)
+              <TrendingUp className="h-4 w-4 text-primary" /> Ocupacion (%) e Ingresos Estimados (Ultimos 7 dias)
             </CardTitle>
           </CardHeader>
           <CardContent className="h-72">
@@ -182,7 +182,7 @@ export default function AdminDashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="ocupacion"
-                  name="Ocupación (%)"
+                  name="Ocupacion (%)"
                   stroke="#b45309"
                   fill="#f59e0b"
                   fillOpacity={0.2}
@@ -223,8 +223,8 @@ export default function AdminDashboardPage() {
             <table className="w-full text-sm text-left">
               <thead className="border-b border-border text-xs text-muted-foreground">
                 <tr>
-                  <th className="py-2 pr-4">Código</th>
-                  <th className="py-2 pr-4">Huésped</th>
+                  <th className="py-2 pr-4">Codigo</th>
+                  <th className="py-2 pr-4">Huesped</th>
                   <th className="py-2 pr-4">Canal</th>
                   <th className="py-2 pr-4">Fechas</th>
                   <th className="py-2 pr-4">Estado</th>

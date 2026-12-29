@@ -11,7 +11,7 @@ export interface ArticuloBlogResumen {
 }
 
 /**
- * Vista previa de los artículos recientes del blog turístico en la página de inicio.
+ * Vista previa de los articulos recientes del blog turistico en la pagina de inicio.
  */
 export function SeccionBlog({
   articulos,
@@ -27,14 +27,14 @@ export function SeccionBlog({
       <div className="flex items-end justify-between mb-8">
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight">
-            Noticias y Guías de Viaje
+            Noticias y Guias de Viaje
           </h2>
           <p className="text-muted-foreground mt-1">
             Rutas recomendadas y novedades de {nombreHotel}.
           </p>
         </div>
         <Link href="/blog" className="text-sm font-semibold text-primary hover:underline">
-          Ver todos los artículos →
+          Ver todos los articulos →
         </Link>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

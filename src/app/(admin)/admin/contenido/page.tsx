@@ -14,7 +14,7 @@ export default function AdminContentPage() {
   const [faqs, setFaqs] = useState<Array<{ id: string; question: string; answer: string }>>([]);
   const [templates, setTemplates] = useState<Array<{ id: string; code: string; name: string; channel: string; body: string }>>([]);
 
-  const [blogForm, setBlogForm] = useState({ title: "", category: "Turismo Amazónico", content: "" });
+  const [blogForm, setBlogForm] = useState({ title: "", category: "Turismo Amazonico", content: "" });
   const [faqForm, setFaqForm] = useState({ question: "", answer: "" });
   const [replyText, setReplyText] = useState<Record<string, string>>({});
 
@@ -66,7 +66,7 @@ export default function AdminContentPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind: "BLOG", ...blogForm }),
     });
-    setBlogForm({ title: "", category: "Turismo Amazónico", content: "" });
+    setBlogForm({ title: "", category: "Turismo Amazonico", content: "" });
     load();
   }
 
@@ -88,7 +88,7 @@ export default function AdminContentPage() {
           <FileText className="h-6 w-6 text-primary" /> Contenido, Reseñas, Blog y Plantillas
         </h1>
         <p className="text-sm text-muted-foreground">
-          Modera opiniones de huéspedes, publica artículos de Logroño, edita FAQs y plantillas de comunicación.
+          Modera opiniones de huespedes, publica articulos de Logroño, edita FAQs y plantillas de comunicacion.
         </p>
       </div>
 
@@ -96,7 +96,7 @@ export default function AdminContentPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Star className="h-4 w-4 text-amber-500" /> Moderación de Reseñas ({reviews.length})
+            <Star className="h-4 w-4 text-amber-500" /> Moderacion de Reseñas ({reviews.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -133,18 +133,18 @@ export default function AdminContentPage() {
             <form onSubmit={createBlog} className="space-y-2">
               <Input
                 required
-                placeholder="Título del artículo"
+                placeholder="Titulo del articulo"
                 value={blogForm.title}
                 onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
               />
               <Textarea
                 required
-                placeholder="Contenido del artículo..."
+                placeholder="Contenido del articulo..."
                 value={blogForm.content}
                 onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
               />
               <Button type="submit" size="sm">
-                <Plus className="h-4 w-4" /> Publicar Artículo
+                <Plus className="h-4 w-4" /> Publicar Articulo
               </Button>
             </form>
             <div className="space-y-1 text-xs">
@@ -173,7 +173,7 @@ export default function AdminContentPage() {
               />
               <Textarea
                 required
-                placeholder="Respuesta oficial (usada también por el Chatbot IA)"
+                placeholder="Respuesta oficial (usada tambien por el Chatbot IA)"
                 value={faqForm.answer}
                 onChange={(e) => setFaqForm({ ...faqForm, answer: e.target.value })}
               />

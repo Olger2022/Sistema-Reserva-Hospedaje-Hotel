@@ -79,7 +79,7 @@ export default function AdminRoomsPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ roomId, status }),
     });
-    setMsg("Estado de habitación actualizado");
+    setMsg("Estado de habitacion actualizado");
     load();
   }
 
@@ -92,7 +92,7 @@ export default function AdminRoomsPage() {
     });
     if (res.ok) {
       setNewRoomNum("");
-      setMsg("Habitación agregada");
+      setMsg("Habitacion agregada");
       load();
     }
   }
@@ -120,9 +120,9 @@ export default function AdminRoomsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold">Habitaciones, Tipos y Sincronización iCal</h1>
+        <h1 className="text-2xl font-extrabold">Habitaciones, Tipos y Sincronizacion iCal</h1>
         <p className="text-sm text-muted-foreground">
-          Control de inventario físico, bloqueo por mantenimiento y conexión iCal con Booking/Airbnb.
+          Control de inventario fisico, bloqueo por mantenimiento y conexion iCal con Booking/Airbnb.
         </p>
       </div>
 
@@ -137,7 +137,7 @@ export default function AdminRoomsPage() {
         {roomTypes.map((rt) => (
           <Card key={rt.id} className="p-4 space-y-2">
             <h3 className="font-bold text-sm">{rt.name}</h3>
-            <p className="text-xs text-muted-foreground">{rt.bedConfig} • Máx {rt.maxGuests} huéspedes</p>
+            <p className="text-xs text-muted-foreground">{rt.bedConfig} • Max {rt.maxGuests} huespedes</p>
             <p className="text-lg font-extrabold text-primary">
               {formatCurrency(rt.basePrice)}
               {rt.weekendPrice && (
@@ -154,7 +154,7 @@ export default function AdminRoomsPage() {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <CardTitle className="text-base flex items-center gap-2">
-            <BedDouble className="h-5 w-5 text-primary" /> Habitaciones Físicas ({rooms.length})
+            <BedDouble className="h-5 w-5 text-primary" /> Habitaciones Fisicas ({rooms.length})
           </CardTitle>
           <form onSubmit={createRoom} className="flex gap-2">
             <Input
@@ -240,7 +240,7 @@ export default function AdminRoomsPage() {
         <CardContent className="space-y-4">
           <form onSubmit={importIcal} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
             <div>
-              <Label className="text-xs">Habitación</Label>
+              <Label className="text-xs">Habitacion</Label>
               <Select value={icalRoomId} onChange={(e) => setIcalRoomId(e.target.value)}>
                 {rooms.map((r) => (
                   <option key={r.id} value={r.id}>Hab. #{r.number}</option>

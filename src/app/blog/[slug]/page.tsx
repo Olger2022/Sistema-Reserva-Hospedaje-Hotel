@@ -52,7 +52,7 @@ export default async function BlogDetailPage({
             </p>
           </div>
           <Link href="/reservar">
-            <Button variant="accent">Reservar Estadía</Button>
+            <Button variant="accent">Reservar Estadia</Button>
           </Link>
         </div>
       </main>

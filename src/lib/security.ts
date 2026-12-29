@@ -50,12 +50,12 @@ export interface PasswordValidationResult {
 
 export function validatePasswordPolicy(password: string): PasswordValidationResult {
   const errors: string[] = [];
-  if (password.length < 8) errors.push("Mínimo 8 caracteres");
-  if (!/[A-Z]/.test(password)) errors.push("Al menos una letra mayúscula");
-  if (!/[a-z]/.test(password)) errors.push("Al menos una letra minúscula");
-  if (!/[0-9]/.test(password)) errors.push("Al menos un número");
+  if (password.length < 8) errors.push("Minimo 8 caracteres");
+  if (!/[A-Z]/.test(password)) errors.push("Al menos una letra mayuscula");
+  if (!/[a-z]/.test(password)) errors.push("Al menos una letra minuscula");
+  if (!/[0-9]/.test(password)) errors.push("Al menos un numero");
   if (!/[^A-Za-z0-9]/.test(password))
-    errors.push("Al menos un carácter especial (!@#$%^&*)");
+    errors.push("Al menos un caracter especial (!@#$%^&*)");
   return { valid: errors.length === 0, errors };
 }
 

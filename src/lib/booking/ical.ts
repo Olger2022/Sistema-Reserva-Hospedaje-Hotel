@@ -29,7 +29,7 @@ export async function generateRoomIcal(roomId: string): Promise<string> {
   ]);
 
   if (!room) {
-    throw new Error("Habitación no encontrada");
+    throw new Error("Habitacion no encontrada");
   }
 
   const lines = [
@@ -38,7 +38,7 @@ export async function generateRoomIcal(roomId: string): Promise<string> {
     `PRODID:-//${settings.hotel_name}//Booking Engine//ES`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    `X-WR-CALNAME:${settings.hotel_name} - Habitación ${room.number}`,
+    `X-WR-CALNAME:${settings.hotel_name} - Habitacion ${room.number}`,
   ];
 
   for (const rr of room.reservationRooms) {

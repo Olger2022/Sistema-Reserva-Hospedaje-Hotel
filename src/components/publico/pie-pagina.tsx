@@ -9,7 +9,7 @@ import { normalizeWhatsAppLink } from "@/lib/utils";
 import type { HotelSettingsMap } from "@/lib/settings";
 
 /**
- * Pie de página institucional con datos de contacto, políticas y suscripción al boletín.
+ * Pie de pagina institucional con datos de contacto, politicas y suscripcion al boletin.
  */
 export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
   const [correo, setCorreo] = useState("");
@@ -69,7 +69,7 @@ export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
               <a
                 href={normalizeWhatsAppLink(
                   settings.hotel_whatsapp,
-                  `Hola, quiero información sobre ${settings.hotel_name}`
+                  `Hola, quiero informacion sobre ${settings.hotel_name}`
                 )}
                 target="_blank"
                 rel="noreferrer"
@@ -82,7 +82,7 @@ export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
 
           <div className="space-y-3">
             <h4 className="font-bold text-sm uppercase tracking-wider text-accent">
-              Ubicación y Contacto
+              Ubicacion y Contacto
             </h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
@@ -115,12 +115,12 @@ export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
 
           <div className="space-y-3">
             <h4 className="font-bold text-sm uppercase tracking-wider text-accent">
-              Explorar y Políticas
+              Explorar y Politicas
             </h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link href="/reservar" className="hover:text-primary">
-                  Motor de Reservas en Línea
+                  Motor de Reservas en Linea
                 </Link>
               </li>
               <li>
@@ -130,17 +130,17 @@ export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
               </li>
               <li>
                 <Link href="/blog" className="hover:text-primary">
-                  Guía Turística de Logroño
+                  Guia Turistica de Logroño
                 </Link>
               </li>
               <li>
                 <Link href="/privacidad" className="hover:text-primary">
-                  Política de Privacidad (LOPDP Ecuador)
+                  Politica de Privacidad (LOPDP Ecuador)
                 </Link>
               </li>
               <li>
                 <Link href="/terminos" className="hover:text-primary">
-                  Términos y Condiciones
+                  Terminos y Condiciones
                 </Link>
               </li>
             </ul>
@@ -148,15 +148,15 @@ export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
 
           <div className="space-y-3">
             <h4 className="font-bold text-sm uppercase tracking-wider text-accent">
-              Ofertas Amazónicas (Boletín)
+              Ofertas Amazonicas (Boletin)
             </h4>
             <p className="text-xs text-muted-foreground">
-              Recibe promociones de temporada, feriados de Ecuador y guías de aventura en Morona Santiago.
+              Recibe promociones de temporada, feriados de Ecuador y guias de aventura en Morona Santiago.
             </p>
             {estadoSuscripcion === "done" ? (
               <div className="flex items-center gap-2 text-xs text-emerald-600 font-semibold p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                ¡Suscripción confirmada! Gracias por unirte.
+                ¡Suscripcion confirmada! Gracias por unirte.
               </div>
             ) : (
               <form onSubmit={manejarSuscripcion} className="flex gap-2">
@@ -166,7 +166,7 @@ export function PiePagina({ settings }: { settings: HotelSettingsMap }) {
                   value={correo}
                   onChange={(e) => setCorreo(e.target.value)}
                   placeholder="tu@correo.com"
-                  aria-label="Correo para boletín informativo"
+                  aria-label="Correo para boletin informativo"
                 />
                 <Button type="submit" size="icon" aria-label="Suscribirse" disabled={estadoSuscripcion === "loading"}>
                   <Send className="h-4 w-4" />

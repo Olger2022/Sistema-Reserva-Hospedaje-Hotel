@@ -13,5 +13,5 @@ if ($pgRunning) {
     Copy-Item ".\dev.db" ".\backups\caballerito-dev-$timestamp.db"
     Write-Host "Backup SQLite creado en .\backups\caballerito-dev-$timestamp.db"
 } else {
-    Write-Host "No se encontró contenedor PostgreSQL activo ni base SQLite local."
+    Write-Host "No se encontro contenedor PostgreSQL activo ni base SQLite local."
 }

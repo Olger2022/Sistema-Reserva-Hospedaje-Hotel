@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Datos inválidos" },
+        { error: parsed.error.issues[0]?.message || "Datos invalidos" },
         { status: 400 }
       );
     }

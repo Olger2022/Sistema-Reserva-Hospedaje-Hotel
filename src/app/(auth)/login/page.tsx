@@ -12,10 +12,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 const ERROR_MESSAGES: Record<string, string> = {
   INVALID_CREDENTIALS: "Correo o contraseña incorrectos.",
   ACCOUNT_LOCKED: "Cuenta bloqueada temporalmente (15 min) tras varios intentos fallidos.",
-  EMAIL_NOT_VERIFIED: "Debes verificar tu correo electrónico antes de iniciar sesión.",
-  ACCOUNT_DISABLED: "Tu cuenta está desactivada. Contacta al administrador.",
-  "2FA_REQUIRED": "Ingresa tu código de verificación en dos pasos (6 dígitos).",
-  INVALID_2FA: "El código 2FA es incorrecto o ha expirado.",
+  EMAIL_NOT_VERIFIED: "Debes verificar tu correo electronico antes de iniciar sesion.",
+  ACCOUNT_DISABLED: "Tu cuenta esta desactivada. Contacta al administrador.",
+  "2FA_REQUIRED": "Ingresa tu codigo de verificacion en dos pasos (6 digitos).",
+  INVALID_2FA: "El codigo 2FA es incorrecto o ha expirado.",
   CredentialsSignin: "Correo o contraseña incorrectos.",
 };
 
@@ -27,7 +27,7 @@ const DEMO_ACCOUNTS = [
   { role: "Finanzas", email: "finanzas@hospedajecaballerito.com" },
   { role: "Limpieza", email: "limpieza@hospedajecaballerito.com" },
   { role: "Marketing", email: "marketing@hospedajecaballerito.com" },
-  { role: "Huésped", email: "huesped@hospedajecaballerito.com" },
+  { role: "Huesped", email: "huesped@hospedajecaballerito.com" },
 ];
 
 function LoginForm() {
@@ -61,7 +61,7 @@ function LoginForm() {
           setNeeds2FA(true);
           setError(ERROR_MESSAGES["2FA_REQUIRED"]);
         } else {
-          setError(ERROR_MESSAGES[code] || ERROR_MESSAGES[res.error] || "No se pudo iniciar sesión.");
+          setError(ERROR_MESSAGES[code] || ERROR_MESSAGES[res.error] || "No se pudo iniciar sesion.");
         }
         setLoading(false);
         return;
@@ -83,7 +83,7 @@ function LoginForm() {
       }
       router.refresh();
     } catch {
-      setError("Error de conexión al iniciar sesión.");
+      setError("Error de conexion al iniciar sesion.");
       setLoading(false);
     }
   }
@@ -103,7 +103,7 @@ function LoginForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Iniciar Sesión</CardTitle>
+            <CardTitle>Iniciar Sesion</CardTitle>
             <CardDescription>
               Accede a tus reservas o al panel administrativo
             </CardDescription>
@@ -117,7 +117,7 @@ function LoginForm() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="email">Correo electrónico</Label>
+                <Label htmlFor="email">Correo electronico</Label>
                 <div className="relative">
                   <Mail className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
                   <Input
@@ -158,7 +158,7 @@ function LoginForm() {
 
               {needs2FA && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="totpCode">Código 2FA (Google Authenticator)</Label>
+                  <Label htmlFor="totpCode">Codigo 2FA (Google Authenticator)</Label>
                   <div className="relative">
                     <KeyRound className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
                     <Input
@@ -186,7 +186,7 @@ function LoginForm() {
                 <span className="w-full border-t border-border" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-card px-2 text-muted-foreground">o continúa con</span>
+                <span className="bg-card px-2 text-muted-foreground">o continua con</span>
               </div>
             </div>
 
@@ -202,7 +202,7 @@ function LoginForm() {
             <p className="text-center text-sm text-muted-foreground">
               ¿No tienes cuenta?{" "}
               <Link href="/register" className="text-primary font-semibold hover:underline">
-                Regístrate aquí
+                Registrate aqui
               </Link>
             </p>
           </CardContent>

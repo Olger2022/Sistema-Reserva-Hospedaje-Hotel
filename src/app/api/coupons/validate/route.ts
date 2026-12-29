@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     };
 
     if (!code) {
-      return NextResponse.json({ error: "Código requerido" }, { status: 400 });
+      return NextResponse.json({ error: "Codigo requerido" }, { status: 400 });
     }
 
     const coupon = await prisma.coupon.findUnique({
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
       coupon.usedCount >= coupon.maxUses
     ) {
       return NextResponse.json(
-        { error: "Cupón no válido o expirado" },
+        { error: "Cupon no valido o expirado" },
         { status: 404 }
       );
     }
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     if (base < coupon.minAmount) {
       return NextResponse.json(
         {
-          error: `Este cupón requiere un monto mínimo de $${coupon.minAmount.toFixed(2)}`,
+          error: `Este cupon requiere un monto minimo de $${coupon.minAmount.toFixed(2)}`,
         },
         { status: 400 }
       );

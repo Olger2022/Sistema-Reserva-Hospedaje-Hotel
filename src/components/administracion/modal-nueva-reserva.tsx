@@ -18,7 +18,7 @@ interface ModalNuevaReservaProps {
 }
 
 /**
- * Formulario rápido para registrar reservas presenciales, telefónicas o por WhatsApp desde recepción.
+ * Formulario rapido para registrar reservas presenciales, telefonicas o por WhatsApp desde recepcion.
  */
 export function ModalNuevaReserva({
   tiposHabitacion,
@@ -31,13 +31,13 @@ export function ModalNuevaReserva({
     <Card className="border-primary/40">
       <CardHeader>
         <CardTitle className="text-base">
-          Registrar Reserva Presencial o Telefónica
+          Registrar Reserva Presencial o Telefonica
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={alEnviar} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <Label className="text-xs">Tipo de Habitación</Label>
+            <Label className="text-xs">Tipo de Habitacion</Label>
             <Select
               value={datosFormulario.roomTypeId}
               onChange={(e) =>
@@ -97,14 +97,14 @@ export function ModalNuevaReserva({
             }
           />
           <Input
-            placeholder="Teléfono"
+            placeholder="Telefono"
             value={datosFormulario.phone}
             onChange={(e) =>
               alCambiarFormulario({ ...datosFormulario, phone: e.target.value })
             }
           />
           <Input
-            placeholder="Cédula / Pasaporte"
+            placeholder="Cedula / Pasaporte"
             value={datosFormulario.documentNumber}
             onChange={(e) =>
               alCambiarFormulario({ ...datosFormulario, documentNumber: e.target.value })
@@ -116,8 +116,8 @@ export function ModalNuevaReserva({
               alCambiarFormulario({ ...datosFormulario, source: e.target.value })
             }
           >
-            <option value="RECEPTION">Presencial (Recepción)</option>
-            <option value="PHONE">Telefónica</option>
+            <option value="RECEPTION">Presencial (Recepcion)</option>
+            <option value="PHONE">Telefonica</option>
             <option value="WHATSAPP">WhatsApp</option>
           </Select>
           <div className="sm:col-span-3 flex justify-end gap-2">

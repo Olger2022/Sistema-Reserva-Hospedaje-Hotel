@@ -47,7 +47,7 @@ function TwoFactorSetupContent() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Código inválido");
+      setError(data.error || "Codigo invalido");
     } else {
       setMessage(data.message);
       await update();
@@ -61,7 +61,7 @@ function TwoFactorSetupContent() {
         <CardHeader>
           <div className="flex items-center gap-2 text-primary">
             <ShieldCheck className="w-6 h-6" />
-            <CardTitle>Autenticación en Dos Pasos (2FA)</CardTitle>
+            <CardTitle>Autenticacion en Dos Pasos (2FA)</CardTitle>
           </div>
           <CardDescription>
             {required
@@ -93,7 +93,7 @@ function TwoFactorSetupContent() {
             <div className="space-y-3">
               <Button onClick={handleGenerate} className="w-full" disabled={loading}>
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-                Generar Código QR 2FA
+                Generar Codigo QR 2FA
               </Button>
               {!required && (
                 <Link href="/mi-cuenta" className="block text-center text-xs text-muted-foreground hover:underline">
@@ -102,7 +102,7 @@ function TwoFactorSetupContent() {
               )}
               {required && (
                 <Link href="/admin" className="block text-center text-xs text-muted-foreground hover:underline">
-                  Configurar más tarde en Seguridad (solo entorno demo)
+                  Configurar mas tarde en Seguridad (solo entorno demo)
                 </Link>
               )}
             </div>
@@ -116,7 +116,7 @@ function TwoFactorSetupContent() {
                 </p>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="code">Código de 6 dígitos</Label>
+                <Label htmlFor="code">Codigo de 6 digitos</Label>
                 <div className="relative">
                   <KeyRound className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
                   <Input

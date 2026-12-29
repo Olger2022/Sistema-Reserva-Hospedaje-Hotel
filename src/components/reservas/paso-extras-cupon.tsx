@@ -23,7 +23,7 @@ interface PasoExtrasCuponProps {
 }
 
 /**
- * Paso 3 del asistente: selección de servicios adicionales y aplicación de cupones.
+ * Paso 3 del asistente: seleccion de servicios adicionales y aplicacion de cupones.
  */
 export function PasoExtrasCupon({
   serviciosExtra,
@@ -41,7 +41,7 @@ export function PasoExtrasCupon({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Servicios Adicionales y Cupón de Descuento</CardTitle>
+        <CardTitle>Servicios Adicionales y Cupon de Descuento</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -63,7 +63,7 @@ export function PasoExtrasCupon({
                         ? "por noche"
                         : svc.pricingUnit === "PER_PERSON"
                         ? "por persona"
-                        : "por estadía"}
+                        : "por estadia"}
                       )
                     </span>
                   </p>
@@ -101,13 +101,13 @@ export function PasoExtrasCupon({
 
         <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-2">
           <Label className="flex items-center gap-1.5">
-            <Tag className="h-4 w-4 text-accent" /> ¿Tienes un código promocional? (Ej. AMAZONIA10)
+            <Tag className="h-4 w-4 text-accent" /> ¿Tienes un codigo promocional? (Ej. AMAZONIA10)
           </Label>
           <div className="flex gap-2 max-w-md">
             <Input
               value={codigoCupon}
               onChange={(e) => alCambiarCodigoCupon(e.target.value)}
-              placeholder="Código de cupón"
+              placeholder="Codigo de cupon"
             />
             <Button type="button" variant="secondary" onClick={alValidarCupon}>
               Aplicar
@@ -116,7 +116,7 @@ export function PasoExtrasCupon({
           {errorCupon && <p className="text-xs text-red-600">{errorCupon}</p>}
           {cuponAplicado && (
             <p className="text-xs text-emerald-600 font-semibold">
-              ✓ Cupón {cuponAplicado.code} aplicado: -
+              ✓ Cupon {cuponAplicado.code} aplicado: -
               {formatCurrency(cuponAplicado.discountAmount, moneda)} ({cuponAplicado.description})
             </p>
           )}

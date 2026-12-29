@@ -98,7 +98,7 @@ export default function AdminHousekeepingPage() {
           <Sparkles className="h-6 w-6 text-primary" /> Limpieza y Mantenimiento
         </h1>
         <p className="text-sm text-muted-foreground">
-          Control de estado de limpieza por habitación, tareas asignadas e incidencias técnicas.
+          Control de estado de limpieza por habitacion, tareas asignadas e incidencias tecnicas.
         </p>
       </div>
 
@@ -187,7 +187,7 @@ export default function AdminHousekeepingPage() {
               </Select>
               <Input
                 required
-                placeholder="Descripción incidencia (bloquea hab.)"
+                placeholder="Descripcion incidencia (bloquea hab.)"
                 value={ticketTitle}
                 onChange={(e) => setTicketTitle(e.target.value)}
               />

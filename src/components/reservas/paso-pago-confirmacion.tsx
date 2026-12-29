@@ -34,13 +34,13 @@ const METODOS_PAGO: Array<{
 }> = [
   { id: "PAYPHONE", etiqueta: "PayPhone Ecuador", subtitulo: "Tarjetas locales e internacionales", icono: Wallet },
   { id: "STRIPE", etiqueta: "Tarjeta (Stripe)", subtitulo: "Visa / Mastercard / Amex", icono: CreditCard },
-  { id: "PAYPAL", etiqueta: "PayPal", subtitulo: "Pago internacional rápido", icono: Wallet },
+  { id: "PAYPAL", etiqueta: "PayPal", subtitulo: "Pago internacional rapido", icono: Wallet },
   { id: "BANK_TRANSFER", etiqueta: "Transferencia Bancaria", subtitulo: "Sube tu comprobante", icono: Building2 },
-  { id: "HOTEL_CASH", etiqueta: "Pago en el Hotel", subtitulo: "Reserva con garantía", icono: CheckCircle2 },
+  { id: "HOTEL_CASH", etiqueta: "Pago en el Hotel", subtitulo: "Reserva con garantia", icono: CheckCircle2 },
 ];
 
 /**
- * Paso 5 del asistente: elección de modalidad, pasarela de pago y confirmación final.
+ * Paso 5 del asistente: eleccion de modalidad, pasarela de pago y confirmacion final.
  */
 export function PasoPagoConfirmacion({
   settings,
@@ -93,7 +93,7 @@ export function PasoPagoConfirmacion({
         </div>
 
         <div className="space-y-2">
-          <Label>Selecciona tu método de pago</Label>
+          <Label>Selecciona tu metodo de pago</Label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {METODOS_PAGO.map((metodo) => {
               const Icono = metodo.icono;
@@ -120,14 +120,14 @@ export function PasoPagoConfirmacion({
         {proveedorPago === "BANK_TRANSFER" && (
           <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-3">
             <p className="text-sm font-semibold">
-              Datos para Transferencia / Depósito:
+              Datos para Transferencia / Deposito:
             </p>
             <p className="text-xs text-muted-foreground">
               {String(settings.bank_account_info || "Banco Pichincha • Cuenta Corriente • Hospedaje Caballerito")}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label>Número de Comprobante / Referencia *</Label>
+                <Label>Numero de Comprobante / Referencia *</Label>
                 <Input
                   required
                   value={referenciaBancaria}
@@ -148,7 +148,7 @@ export function PasoPagoConfirmacion({
         )}
 
         <p className="text-xs text-muted-foreground">
-          🔒 Seguridad PCI-DSS: Nunca almacenamos números completos ni códigos CVV de tu tarjeta en nuestros servidores.
+          🔒 Seguridad PCI-DSS: Nunca almacenamos numeros completos ni codigos CVV de tu tarjeta en nuestros servidores.
         </p>
 
         <div className="flex justify-between">

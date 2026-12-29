@@ -51,7 +51,7 @@ export async function POST(req: Request) {
         quantity: qty,
         unitPrice: service.price,
         totalPrice: chargeTotal,
-        notes: body.notes || "Consumo cargado a habitación",
+        notes: body.notes || "Consumo cargado a habitacion",
       },
     });
 

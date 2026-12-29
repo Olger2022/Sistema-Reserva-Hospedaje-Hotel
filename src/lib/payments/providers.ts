@@ -24,7 +24,7 @@ class StripeGateway implements PaymentGateway {
       return {
         status: "COMPLETED",
         transactionId: `STR-DEMO-${Date.now()}`,
-        message: "Pago con tarjeta procesado vía Stripe (Modo Sandbox/Demo).",
+        message: "Pago con tarjeta procesado via Stripe (Modo Sandbox/Demo).",
       };
     }
 
@@ -120,14 +120,14 @@ class PayPalGateway implements PaymentGateway {
       return {
         status: "COMPLETED",
         transactionId: `PPAL-DEMO-${Date.now()}`,
-        message: "Pago aprobado vía PayPal Sandbox.",
+        message: "Pago aprobado via PayPal Sandbox.",
       };
     }
 
     return {
       status: "COMPLETED",
       transactionId: `PPAL-${input.reservationCode}-${Date.now()}`,
-      message: "Pago aprobado vía PayPal.",
+      message: "Pago aprobado via PayPal.",
     };
   }
 
@@ -165,14 +165,14 @@ class PayPhoneGateway implements PaymentGateway {
       return {
         status: "COMPLETED",
         transactionId: `PAYPHONE-EC-${Date.now()}`,
-        message: "Pago local Ecuador procesado vía PayPhone (Modo Demo).",
+        message: "Pago local Ecuador procesado via PayPhone (Modo Demo).",
       };
     }
 
     return {
       status: "COMPLETED",
       transactionId: `PAYPHONE-${input.reservationCode}-${Date.now()}`,
-      message: "Transacción aprobada vía PayPhone Ecuador.",
+      message: "Transaccion aprobada via PayPhone Ecuador.",
     };
   }
 
@@ -208,7 +208,7 @@ class BankTransferGateway implements PaymentGateway {
       status: "UNDER_REVIEW",
       transactionId: input.bankReference || `TRF-${Date.now()}`,
       message:
-        "Comprobante de transferencia recibido. Finanzas validará el depósito para confirmar tu reserva.",
+        "Comprobante de transferencia recibido. Finanzas validara el deposito para confirmar tu reserva.",
     };
   }
 
@@ -220,7 +220,7 @@ class BankTransferGateway implements PaymentGateway {
     return {
       success: true,
       providerRefundId: `TRF-REF-${transactionId}`,
-      message: `Devolución bancaria programada por $${amount.toFixed(2)}`,
+      message: `Devolucion bancaria programada por $${amount.toFixed(2)}`,
     };
   }
 }
@@ -233,7 +233,7 @@ class HotelCashGateway implements PaymentGateway {
       status: "PENDING",
       transactionId: `HOTEL-GAR-${Date.now()}`,
       message:
-        "Reserva registrada con garantía de pago en recepción al momento del Check-in.",
+        "Reserva registrada con garantia de pago en recepcion al momento del Check-in.",
     };
   }
 
@@ -245,7 +245,7 @@ class HotelCashGateway implements PaymentGateway {
     return {
       success: true,
       providerRefundId: `CASH-REF-${transactionId}`,
-      message: `Devolución en caja por $${amount.toFixed(2)}`,
+      message: `Devolucion en caja por $${amount.toFixed(2)}`,
     };
   }
 }

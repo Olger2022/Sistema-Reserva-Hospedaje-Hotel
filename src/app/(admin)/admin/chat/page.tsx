@@ -37,8 +37,8 @@ interface Conversation {
 }
 
 const QUICK_REPLIES = [
-  "¡Hola! Bienvenido a Hospedaje Caballerito en Logroño. ¿Para qué fechas buscas hospedaje?",
-  "Nuestro Check-in es desde las 14:00 y el Check-out hasta las 12:00. Incluye desayuno amazónico.",
+  "¡Hola! Bienvenido a Hospedaje Caballerito en Logroño. ¿Para que fechas buscas hospedaje?",
+  "Nuestro Check-in es desde las 14:00 y el Check-out hasta las 12:00. Incluye desayuno amazonico.",
   "Puedes reservar directo en nuestra web con tarjeta, PayPhone o transferencia bancaria.",
 ];
 
@@ -140,7 +140,7 @@ export default function AdminChatPage() {
             variant={agentStatus === "ONLINE" ? "default" : "outline"}
             onClick={() => setAgentStatus(agentStatus === "ONLINE" ? "AWAY" : "ONLINE")}
           >
-            Estado Agente: {agentStatus === "ONLINE" ? "🟢 En línea" : "🟡 Ausente"}
+            Estado Agente: {agentStatus === "ONLINE" ? "🟢 En linea" : "🟡 Ausente"}
           </Button>
         </div>
       </div>
@@ -177,7 +177,7 @@ export default function AdminChatPage() {
           </CardHeader>
           <CardContent className="space-y-2 max-h-[480px] overflow-y-auto">
             {conversations.length === 0 ? (
-              <p className="text-xs text-muted-foreground">Aún no hay conversaciones activas.</p>
+              <p className="text-xs text-muted-foreground">Aun no hay conversaciones activas.</p>
             ) : (
               conversations.map((c) => (
                 <button
@@ -210,7 +210,7 @@ export default function AdminChatPage() {
           <CardHeader className="border-b border-border flex flex-row items-center justify-between">
             <div>
               <CardTitle className="text-base">
-                {activeConv ? activeConv.guestName || activeConv.sessionKey : "Selecciona una conversación"}
+                {activeConv ? activeConv.guestName || activeConv.sessionKey : "Selecciona una conversacion"}
               </CardTitle>
               {activeConv?.guestEmail && (
                 <p className="text-xs text-muted-foreground">
@@ -285,7 +285,7 @@ export default function AdminChatPage() {
                     placeholder={
                       isInternalNote
                         ? "Escribir nota interna (solo visible para equipo)..."
-                        : "Responder al huésped..."
+                        : "Responder al huesped..."
                     }
                   />
                   <Button type="submit" size="icon">
@@ -307,7 +307,7 @@ export default function AdminChatPage() {
           {leads.map((l) => (
             <div key={l.id} className="flex justify-between border-b border-border/50 pb-2">
               <span>
-                <strong>{l.name}</strong> — {l.email || "Sin correo"} • {l.phone || "Sin teléfono"}
+                <strong>{l.name}</strong> — {l.email || "Sin correo"} • {l.phone || "Sin telefono"}
               </span>
               <span className="text-muted-foreground">{formatDateEC(l.createdAt)}</span>
             </div>

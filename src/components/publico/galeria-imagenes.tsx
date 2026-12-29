@@ -12,7 +12,7 @@ export interface ElementoGaleria {
 }
 
 /**
- * Carrusel de fotografías con visor ampliado en pantalla completa.
+ * Carrusel de fotografias con visor ampliado en pantalla completa.
  */
 export function GaleriaImagenes({ images }: { images: ElementoGaleria[] }) {
   const [indiceActivo, setIndiceActivo] = useState(0);
@@ -38,10 +38,10 @@ export function GaleriaImagenes({ images }: { images: ElementoGaleria[] }) {
       <div className="mb-8 flex items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight">
-            Galería Fotográfica
+            Galeria Fotografica
           </h2>
           <p className="text-muted-foreground mt-1">
-            Nuestros espacios cálidos en madera amazónica y entornos naturales.
+            Nuestros espacios calidos en madera amazonica y entornos naturales.
           </p>
         </div>
         <div className="flex gap-2">
@@ -113,7 +113,7 @@ export function GaleriaImagenes({ images }: { images: ElementoGaleria[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Visor de fotografía"
+          aria-label="Visor de fotografia"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
         >
           <button

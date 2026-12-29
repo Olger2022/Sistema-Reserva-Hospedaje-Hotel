@@ -15,13 +15,13 @@ import { logAudit } from "@/lib/audit";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Nombre muy corto").max(100),
-  email: z.string().email("Correo inválido"),
+  email: z.string().email("Correo invalido"),
   password: z.string().min(8),
   phone: z.string().min(6).max(25).optional(),
   documentType: z.enum(["CEDULA", "PASAPORTE", "RUC"]).optional(),
   documentNumber: z.string().max(25).optional(),
   consentAccepted: z.boolean().refine((v) => v === true, {
-    message: "Debes aceptar la Política de Privacidad (LOPDP Ecuador)",
+    message: "Debes aceptar la Politica de Privacidad (LOPDP Ecuador)",
   }),
 });
 
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Datos inválidos" },
+        { error: parsed.error.issues[0]?.message || "Datos invalidos" },
         { status: 400 }
       );
     }
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
       return NextResponse.json(
-        { error: "Este correo electrónico ya está registrado" },
+        { error: "Este correo electronico ya esta registrado" },
         { status: 409 }
       );
     }
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
     const guestRole = await prisma.role.findUnique({ where: { slug: "GUEST" } });
     if (!guestRole) {
       return NextResponse.json(
-        { error: "Rol de huésped no inicializado en BD" },
+        { error: "Rol de huesped no inicializado en BD" },
         { status: 500 }
       );
     }
@@ -126,7 +126,7 @@ export async function POST(req: Request) {
         <div style="font-family:sans-serif;max-width:560px;margin:auto;padding:24px;border:1px solid #e2d9c8;border-radius:12px;">
           <h2 style="color:#14532d;">Bienvenido a ${settings.hotel_name}</h2>
           <p>Hola <strong>${cleanName}</strong>, gracias por registrarte.</p>
-          <p>Haz clic en el siguiente botón para verificar tu correo electrónico:</p>
+          <p>Haz clic en el siguiente boton para verificar tu correo electronico:</p>
           <p style="margin:24px 0;">
             <a href="${verifyUrl}" style="background:#14532d;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">
               Verificar mi correo
@@ -149,7 +149,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         message:
-          "Cuenta creada. Revisa tu correo electrónico para verificar tu cuenta.",
+          "Cuenta creada. Revisa tu correo electronico para verificar tu cuenta.",
         devVerifyUrl:
           mailRes.preview === "DEV_CONSOLE_LOGGED" ? verifyUrl : undefined,
       },

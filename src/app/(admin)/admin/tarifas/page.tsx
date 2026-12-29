@@ -70,7 +70,7 @@ export default function AdminRatesPage() {
     });
     if (res.ok) {
       setCouponForm({ code: "", description: "", discountValue: "10", validFrom: "2026-01-01", validTo: "2028-12-31" });
-      setMsg("Cupón creado");
+      setMsg("Cupon creado");
       load();
     }
   }
@@ -80,7 +80,7 @@ export default function AdminRatesPage() {
       <div>
         <h1 className="text-2xl font-extrabold">Tarifas, Temporadas, Feriados y Cupones</h1>
         <p className="text-sm text-muted-foreground">
-          Configura multiplicadores de temporada, feriados nacionales de Ecuador, promociones y códigos de descuento.
+          Configura multiplicadores de temporada, feriados nacionales de Ecuador, promociones y codigos de descuento.
         </p>
       </div>
 
@@ -160,7 +160,7 @@ export default function AdminRatesPage() {
             <form onSubmit={createCoupon} className="grid grid-cols-2 gap-2">
               <Input
                 required
-                placeholder="Código (ej. VERANO20)"
+                placeholder="Codigo (ej. VERANO20)"
                 value={couponForm.code}
                 onChange={(e) => setCouponForm({ ...couponForm, code: e.target.value })}
               />
@@ -173,13 +173,13 @@ export default function AdminRatesPage() {
               />
               <Input
                 required
-                placeholder="Descripción"
+                placeholder="Descripcion"
                 value={couponForm.description}
                 onChange={(e) => setCouponForm({ ...couponForm, description: e.target.value })}
                 className="col-span-2"
               />
               <Button type="submit" size="sm" className="col-span-2">
-                <Plus className="h-4 w-4" /> Crear Cupón
+                <Plus className="h-4 w-4" /> Crear Cupon
               </Button>
             </form>
 

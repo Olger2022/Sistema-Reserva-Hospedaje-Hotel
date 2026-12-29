@@ -1,6 +1,6 @@
 # Diagramas del Sistema — Hospedaje Caballerito
 
-## 1. Diagrama Entidad-Relación (ER)
+## 1. Diagrama Entidad-Relacion (ER)
 
 ```mermaid
 erDiagram
@@ -12,7 +12,7 @@ erDiagram
     User ||--o{ AuditLog : "registra"
 
     RoomType ||--o{ Room : "contiene"
-    RoomType ||--o{ RoomImage : "galería"
+    RoomType ||--o{ RoomImage : "galeria"
     RoomType ||--o{ RoomTypeAmenity : "incluye"
     Amenity ||--o{ RoomTypeAmenity : "asociada"
     RoomType ||--o{ Rate : "tarifas"
@@ -49,18 +49,18 @@ flowchart TD
     A["Inicio: Buscador Hero / /reservar"] --> B["GET /api/availability\nConsulta habitaciones libres, temporadas, feriados EC y promos"]
     B --> C{"¿Hay disponibilidad?"}
     C -- No --> W["POST /api/waitlist\nLista de Espera"]
-    C -- Sí --> D["Paso 1: Elegir Habitación"]
-    D --> E["Paso 2: Datos del Huésped + Acompañantes + LOPDP"]
-    E --> F["Paso 3: Extras y Cupón\nPOST /api/coupons/validate"]
+    C -- Si --> D["Paso 1: Elegir Habitacion"]
+    D --> E["Paso 2: Datos del Huesped + Acompañantes + LOPDP"]
+    E --> F["Paso 3: Extras y Cupon\nPOST /api/coupons/validate"]
     F --> G["Paso 4: Resumen (Subtotal + Extras - Descuento + IVA 15%)"]
-    G --> H["Paso 5: Selección de Pago\n(Total o Anticipo 30%)"]
-    H --> I["POST /api/reservations\nTransacción atómica anti-sobreventa"]
+    G --> H["Paso 5: Seleccion de Pago\n(Total o Anticipo 30%)"]
+    H --> I["POST /api/reservations\nTransaccion atomica anti-sobreventa"]
     I --> J["POST /api/payments/checkout"]
     J --> K{"Pasarela elegida"}
-    K -- "Stripe / PayPal / PayPhone" --> L["Pago Aprobado / Webhook Idempotente\nEmisión Factura Secuencial SRI"]
-    K -- "Transferencia Bancaria" --> M["Estado UNDER_REVIEW\nAprobación por Finanzas"]
-    K -- "Pago en Hotel" --> N["Reserva CONFIRMED con garantía\nPago pendiente al Check-in"]
-    L --> O["Confirmación /reservar/confirmacion/CODE\nQR + Descarga PDF + WhatsApp"]
+    K -- "Stripe / PayPal / PayPhone" --> L["Pago Aprobado / Webhook Idempotente\nEmision Factura Secuencial SRI"]
+    K -- "Transferencia Bancaria" --> M["Estado UNDER_REVIEW\nAprobacion por Finanzas"]
+    K -- "Pago en Hotel" --> N["Reserva CONFIRMED con garantia\nPago pendiente al Check-in"]
+    L --> O["Confirmacion /reservar/confirmacion/CODE\nQR + Descarga PDF + WhatsApp"]
     M --> O
     N --> O
 ```

@@ -73,7 +73,7 @@ export async function POST(req: Request) {
           phone: body.lead.phone ? sanitizeInput(body.lead.phone) : null,
           source: "CHATBOT",
           conversationId: conv.id,
-          interest: `Página: ${body.currentPage || "/"}`,
+          interest: `Pagina: ${body.currentPage || "/"}`,
         },
       });
 
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
           conversationId: conv.id,
           senderType: "SYSTEM",
           content:
-            "Has solicitado hablar con un asesor en vivo. Un recepcionista de Hospedaje Caballerito te atenderá en breve.",
+            "Has solicitado hablar con un asesor en vivo. Un recepcionista de Hospedaje Caballerito te atendera en breve.",
         },
       });
 
@@ -103,7 +103,7 @@ export async function POST(req: Request) {
         data: {
           roleSlug: "RECEPTIONIST",
           title: "Chat en vivo en espera",
-          message: `${conv.guestName || "Un visitante"} solicitó atención humana.`,
+          message: `${conv.guestName || "Un visitante"} solicito atencion humana.`,
           type: "ALERT",
           link: "/admin/chat",
         },
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
     }
 
     if (!body.message?.trim()) {
-      return NextResponse.json({ error: "Mensaje vacío" }, { status: 400 });
+      return NextResponse.json({ error: "Mensaje vacio" }, { status: 400 });
     }
 
     const cleanMsg = sanitizeInput(body.message);

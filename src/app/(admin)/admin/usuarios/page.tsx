@@ -115,10 +115,10 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold flex items-center gap-2">
-          <Shield className="h-6 w-6 text-primary" /> Usuarios, Matriz RBAC y Auditoría
+          <Shield className="h-6 w-6 text-primary" /> Usuarios, Matriz RBAC y Auditoria
         </h1>
         <p className="text-sm text-muted-foreground">
-          Gestiona cuentas del personal, edita permisos por módulo/acción en vivo y revisa la bitácora.
+          Gestiona cuentas del personal, edita permisos por modulo/accion en vivo y revisa la bitacora.
         </p>
       </div>
 
@@ -180,7 +180,7 @@ export default function AdminUsersPage() {
                     <p className="text-xs text-muted-foreground">{u.email}</p>
                   </td>
                   <td className="py-2.5 pr-4">
-                    <Badge variant="outline">{u.role?.name || "Huésped"}</Badge>
+                    <Badge variant="outline">{u.role?.name || "Huesped"}</Badge>
                   </td>
                   <td className="py-2.5 pr-4 text-xs">
                     {u.twoFactorEnabled ? "Activo ✓" : "Inactivo"}
@@ -206,7 +206,7 @@ export default function AdminUsersPage() {
           <table className="w-full text-xs border-collapse">
             <thead>
               <tr className="border-b border-border text-muted-foreground">
-                <th className="p-2 text-left">Módulo</th>
+                <th className="p-2 text-left">Modulo</th>
                 {matrixRoles.filter((r) => r.slug !== "GUEST").map((r) => (
                   <th key={r.id} className="p-2 text-center">{r.name}</th>
                 ))}
@@ -249,7 +249,7 @@ export default function AdminUsersPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Activity className="h-4 w-4 text-primary" /> Bitácora de Auditoría
+            <Activity className="h-4 w-4 text-primary" /> Bitacora de Auditoria
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-xs max-h-80 overflow-y-auto">
@@ -257,7 +257,7 @@ export default function AdminUsersPage() {
             <div key={log.id} className="flex justify-between border-b border-border/50 pb-1.5">
               <div>
                 <span className="font-bold text-primary">{log.action}</span> ({log.module}) —{" "}
-                <span>{log.user?.name || "Sistema / Anónimo"}</span>
+                <span>{log.user?.name || "Sistema / Anonimo"}</span>
                 {log.details && <span className="text-muted-foreground"> • {log.details}</span>}
               </div>
               <span className="text-muted-foreground shrink-0">

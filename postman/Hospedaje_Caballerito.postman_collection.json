@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a1b2c3d4-e5f6-4789-90ab-caballerito001",
     "name": "Hospedaje Caballerito — API REST",
-    "description": "Colección oficial de endpoints REST para Hospedaje Caballerito (Logroño, Morona Santiago, Ecuador). Ejecuta primero '01. Salud y Público -> Disponibilidad' y '02. Autenticación -> 1) Obtener CSRF Token + 2) Login SuperAdmin' para poblar automáticamente las variables y cookies de sesión.",
+    "description": "Coleccion oficial de endpoints REST para Hospedaje Caballerito (Logroño, Morona Santiago, Ecuador). Ejecuta primero '01. Salud y Publico -> Disponibilidad' y '02. Autenticacion -> 1) Obtener CSRF Token + 2) Login SuperAdmin' para poblar automaticamente las variables y cookies de sesion.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -10,7 +10,7 @@
   ],
   "item": [
     {
-      "name": "01. Salud y Público",
+      "name": "01. Salud y Publico",
       "item": [
         {
           "name": "Health Check (App + PostgreSQL)",
@@ -59,7 +59,7 @@
           }
         },
         {
-          "name": "Validar Cupón (AMAZONIA10)",
+          "name": "Validar Cupon (AMAZONIA10)",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -89,7 +89,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"guestName\": \"María Loja\",\n  \"guestEmail\": \"maria.loja@ejemplo.ec\",\n  \"guestPhone\": \"+593991234567\",\n  \"checkIn\": \"2027-05-01\",\n  \"checkOut\": \"2027-05-03\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"notes\": \"Preferencia vista al jardín amazónico\"\n}"
+              "raw": "{\n  \"guestName\": \"Maria Loja\",\n  \"guestEmail\": \"maria.loja@ejemplo.ec\",\n  \"guestPhone\": \"+593991234567\",\n  \"checkIn\": \"2027-05-01\",\n  \"checkOut\": \"2027-05-03\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"notes\": \"Preferencia vista al jardin amazonico\"\n}"
             },
             "url": "{{baseUrl}}/api/waitlist"
           }
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "02. Autenticación y Cuenta",
+      "name": "02. Autenticacion y Cuenta",
       "item": [
         {
           "name": "1) Obtener CSRF Token (Auth.js)",
@@ -146,7 +146,7 @@
           }
         },
         {
-          "name": "Consultar Sesión Actual",
+          "name": "Consultar Sesion Actual",
           "request": {
             "method": "GET",
             "header": [],
@@ -154,19 +154,19 @@
           }
         },
         {
-          "name": "Registrar Nuevo Huésped",
+          "name": "Registrar Nuevo Huesped",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Carlos Guamán\",\n  \"email\": \"carlos.guaman@ejemplo.ec\",\n  \"password\": \"Caballerito2026!\",\n  \"phone\": \"+593987654321\",\n  \"documentType\": \"CEDULA\",\n  \"documentNumber\": \"1400123456\",\n  \"consentAccepted\": true\n}"
+              "raw": "{\n  \"name\": \"Carlos Guaman\",\n  \"email\": \"carlos.guaman@ejemplo.ec\",\n  \"password\": \"Caballerito2026!\",\n  \"phone\": \"+593987654321\",\n  \"documentType\": \"CEDULA\",\n  \"documentNumber\": \"1400123456\",\n  \"consentAccepted\": true\n}"
             },
             "url": "{{baseUrl}}/api/auth/register"
           }
         },
         {
-          "name": "Solicitar Recuperación de Contraseña",
+          "name": "Solicitar Recuperacion de Contraseña",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -204,10 +204,10 @@
       ]
     },
     {
-      "name": "03. Reservas, Pagos y Facturación",
+      "name": "03. Reservas, Pagos y Facturacion",
       "item": [
         {
-          "name": "Crear Reserva Atómica ($transaction)",
+          "name": "Crear Reserva Atomica ($transaction)",
           "event": [
             {
               "listen": "test",
@@ -228,7 +228,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"roomTypeId\": \"{{roomTypeId}}\",\n  \"roomsCount\": 1,\n  \"checkIn\": \"{{checkIn}}\",\n  \"checkOut\": \"{{checkOut}}\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"couponCode\": \"AMAZONIA10\",\n  \"guest\": {\n    \"firstName\": \"Andrés\",\n    \"lastName\": \"Mendoza\",\n    \"email\": \"andres.postman@ejemplo.ec\",\n    \"phone\": \"+593991112233\",\n    \"documentType\": \"CEDULA\",\n    \"documentNumber\": \"0109876543\",\n    \"city\": \"Cuenca\",\n    \"country\": \"Ecuador\"\n  },\n  \"specialRequests\": \"Llegada alrededor de las 15:00\"\n}"
+              "raw": "{\n  \"roomTypeId\": \"{{roomTypeId}}\",\n  \"roomsCount\": 1,\n  \"checkIn\": \"{{checkIn}}\",\n  \"checkOut\": \"{{checkOut}}\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"couponCode\": \"AMAZONIA10\",\n  \"guest\": {\n    \"firstName\": \"Andres\",\n    \"lastName\": \"Mendoza\",\n    \"email\": \"andres.postman@ejemplo.ec\",\n    \"phone\": \"+593991112233\",\n    \"documentType\": \"CEDULA\",\n    \"documentNumber\": \"0109876543\",\n    \"city\": \"Cuenca\",\n    \"country\": \"Ecuador\"\n  },\n  \"specialRequests\": \"Llegada alrededor de las 15:00\"\n}"
             },
             "url": "{{baseUrl}}/api/reservations"
           }
@@ -242,7 +242,7 @@
           }
         },
         {
-          "name": "Consultar Reserva por Código",
+          "name": "Consultar Reserva por Codigo",
           "request": {
             "method": "GET",
             "header": [],
@@ -303,7 +303,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"sessionKey\": \"{{chatSessionKey}}\",\n  \"action\": \"MESSAGE\",\n  \"message\": \"¿Cuáles son sus habitaciones disponibles y precios?\",\n  \"currentPage\": \"/\"\n}"
+              "raw": "{\n  \"sessionKey\": \"{{chatSessionKey}}\",\n  \"action\": \"MESSAGE\",\n  \"message\": \"¿Cuales son sus habitaciones disponibles y precios?\",\n  \"currentPage\": \"/\"\n}"
             },
             "url": "{{baseUrl}}/api/chat"
           }
@@ -317,7 +317,7 @@
           }
         },
         {
-          "name": "Verificación Webhook WhatsApp Cloud API",
+          "name": "Verificacion Webhook WhatsApp Cloud API",
           "request": {
             "method": "GET",
             "header": [],
@@ -338,7 +338,7 @@
       "name": "05. Panel Administrativo (Requiere Login Admin)",
       "item": [
         {
-          "name": "Dashboard KPIs (Ocupación, ADR, RevPAR)",
+          "name": "Dashboard KPIs (Ocupacion, ADR, RevPAR)",
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/overview" }
         },
         {
@@ -354,7 +354,7 @@
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/rates" }
         },
         {
-          "name": "CRM Huéspedes y Fidelidad",
+          "name": "CRM Huespedes y Fidelidad",
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/guests" }
         },
         {
@@ -374,7 +374,7 @@
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/content" }
         },
         {
-          "name": "Usuarios y Bitácora de Auditoría",
+          "name": "Usuarios y Bitacora de Auditoria",
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/users" }
         },
         {
@@ -382,7 +382,7 @@
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/roles" }
         },
         {
-          "name": "Configuración Global del Hotel",
+          "name": "Configuracion Global del Hotel",
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/admin/settings" }
         },
         {

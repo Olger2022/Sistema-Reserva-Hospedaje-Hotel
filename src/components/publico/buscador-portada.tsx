@@ -14,7 +14,7 @@ function obtenerFechaIso(diasOffset: number) {
 }
 
 /**
- * Portada principal con imagen o video de fondo y barra de búsqueda de disponibilidad.
+ * Portada principal con imagen o video de fondo y barra de busqueda de disponibilidad.
  */
 export function BuscadorPortada({ settings }: { settings: HotelSettingsMap }) {
   const router = useRouter();
@@ -153,7 +153,7 @@ export function BuscadorPortada({ settings }: { settings: HotelSettingsMap }) {
                 className="w-full h-11 rounded-xl border border-border bg-background px-3 text-sm font-medium"
               >
                 {[1, 2, 3, 4].map((n) => (
-                  <option key={n} value={n}>{n} {n === 1 ? "Habitación" : "Habitaciones"}</option>
+                  <option key={n} value={n}>{n} {n === 1 ? "Habitacion" : "Habitaciones"}</option>
                 ))}
               </select>
             </div>

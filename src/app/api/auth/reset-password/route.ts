@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Datos inválidos" }, { status: 400 });
+      return NextResponse.json({ error: "Datos invalidos" }, { status: 400 });
     }
 
     const policy = validatePasswordPolicy(parsed.data.password);
@@ -32,14 +32,14 @@ export async function POST(req: Request) {
 
     if (!record || record.type !== "PASSWORD_RESET") {
       return NextResponse.json(
-        { error: "Token de recuperación inválido" },
+        { error: "Token de recuperacion invalido" },
         { status: 400 }
       );
     }
 
     if (record.expires < new Date()) {
       return NextResponse.json(
-        { error: "El enlace de recuperación ha expirado" },
+        { error: "El enlace de recuperacion ha expirado" },
         { status: 400 }
       );
     }
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({
-      message: "Contraseña restablecida correctamente. Ya puedes iniciar sesión.",
+      message: "Contraseña restablecida correctamente. Ya puedes iniciar sesion.",
     });
   } catch (error) {
     console.error("[Reset Password Error]", error);

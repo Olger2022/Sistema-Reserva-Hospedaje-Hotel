@@ -18,7 +18,7 @@
       "MaintenanceDB": "postgres",
       "Username": "postgres",
       "SSLMode": "require",
-      "Comment": "Base de datos en producción Supabase (https://hhhesgncvvrugxosynja.supabase.co)"
+      "Comment": "Base de datos en produccion Supabase (https://hhhesgncvvrugxosynja.supabase.co)"
     }
   }
 }
