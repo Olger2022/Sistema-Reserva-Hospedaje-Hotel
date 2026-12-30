@@ -6,6 +6,7 @@ import { checkRateLimit, getRequestClientInfo } from "@/lib/security";
 import { sendEmail } from "@/lib/mailer";
 import { getHotelSettings } from "@/lib/settings";
 import { logAudit } from "@/lib/audit";
+import { getAppUrl } from "@/lib/utils";
 
 const schema = z.object({
   email: z.string().email(),
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
     });
 
     const settings = await getHotelSettings();
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = getAppUrl();
     const resetUrl = `${appUrl}/reset-password?token=${token}`;
 
     const mailRes = await sendEmail({

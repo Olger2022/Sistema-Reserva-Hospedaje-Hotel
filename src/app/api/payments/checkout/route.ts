@@ -6,6 +6,7 @@ import { getPaymentGateway } from "@/lib/payments/providers";
 import type { PaymentProviderName } from "@/lib/payments/types";
 import { issueSequentialInvoice } from "@/lib/payments/invoice";
 import { logAudit } from "@/lib/audit";
+import { getAppUrl } from "@/lib/utils";
 
 const schema = z.object({
   reservationCode: z.string().min(4),
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
       isDeposit = chargeAmount < pendingBalance;
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = getAppUrl();
     const gateway = getPaymentGateway(d.provider as PaymentProviderName);
     const result = await gateway.initPayment({
       reservationId: reservation.id,

@@ -5,6 +5,7 @@ import "./globals.css";
 import { ProveedoresAplicacion } from "@/components/comunes/proveedores-aplicacion";
 import { WidgetsFlotantes } from "@/components/chat/widgets-flotantes";
 import { getPublicHotelSettings } from "@/lib/settings";
+import { getAppUrl } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/dictionaries";
 
 const geistSans = Geist({
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicHotelSettings();
   const title = `${settings.hotel_name} | ${settings.hotel_city}, ${settings.hotel_province}`;
   return {
+    metadataBase: new URL(getAppUrl()),
     title: {
       default: title,
       template: `%s | ${settings.hotel_name}`,

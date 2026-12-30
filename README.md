@@ -73,7 +73,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## Despliegue con Docker, PostgreSQL, pgAdmin, Supabase y Vercel
+## Despliegue con Render, Docker, PostgreSQL, pgAdmin, Supabase y Vercel
 
 ```bash
 # Levantar aplicacion + PostgreSQL 16 (puerto host 5433 -> 5432 interno, enlazado a red postgres-net para pgAdmin)
@@ -87,6 +87,7 @@ docker compose --profile pgadmin up -d
 ./scripts/backup-db.sh
 ```
 
+- **Render (Produccion Principal)**: configurado mediante Blueprint IaC en [`render.yaml`](./render.yaml) (`runtime: node`, `region: oregon` junto a Supabase `us-west-2`, `NODE_VERSION=22.14.0`, `healthCheckPath: /api/health`, `start:render` en `0.0.0.0:$PORT`, auto-deploy en `main`), conectado a Supabase Pooler IPv4.
 - **URL de ejecucion web (Docker)**: `http://localhost:3000`
 - **PostgreSQL 17 (Docker)**: contenedor `caballerito` (`--restart always`) → `postgresql://caballerito:caballerito@localhost:5433/reservas-caballerito?schema=public`
 - **pgAdmin 4**: `http://localhost:5050` (servidores registrados en grupo **Hospedaje Caballerito**: Docker Local `caballerito:5432` / BD `reservas-caballerito` y Supabase Cloud `db.hhhesgncvvrugxosynja.supabase.co:5432`; definicion versionada en [`pgadmin/servers.json`](./pgadmin/servers.json))

@@ -12,6 +12,7 @@ import {
 import { sendEmail } from "@/lib/mailer";
 import { getHotelSettings } from "@/lib/settings";
 import { logAudit } from "@/lib/audit";
+import { getAppUrl } from "@/lib/utils";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Nombre muy corto").max(100),
@@ -116,7 +117,7 @@ export async function POST(req: Request) {
     });
 
     const settings = await getHotelSettings();
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = getAppUrl();
     const verifyUrl = `${appUrl}/verify-email?token=${token}`;
 
     const mailRes = await sendEmail({

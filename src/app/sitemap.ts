@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { getAppUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const baseUrl = getAppUrl();
 
   const [rooms, posts] = await Promise.all([
     prisma.roomType.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),

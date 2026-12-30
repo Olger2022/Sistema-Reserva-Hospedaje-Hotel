@@ -7,6 +7,15 @@ export function cn(...inputs: ClassValue[]) {
 
 export const ECUADOR_TIMEZONE = "America/Guayaquil";
 
+export function getAppUrl(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    process.env.AUTH_URL ||
+    "http://localhost:3000";
+  return raw.replace(/\/+$/, "");
+}
+
 export function formatCurrency(amount: number, currency = "USD"): string {
   return new Intl.NumberFormat("es-EC", {
     style: "currency",

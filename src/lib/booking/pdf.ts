@@ -2,7 +2,7 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import QRCode from "qrcode";
 import { getHotelSettings } from "@/lib/settings";
-import { formatCurrency, formatDateEC } from "@/lib/utils";
+import { formatCurrency, formatDateEC, getAppUrl } from "@/lib/utils";
 
 export async function generateReservationPdfBuffer(reservation: {
   code: string;
@@ -64,7 +64,7 @@ export async function generateReservationPdfBuffer(reservation: {
   );
 
   // QR Code
-  const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reservar/confirmacion/${reservation.code}`;
+  const verifyUrl = `${getAppUrl()}/reservar/confirmacion/${reservation.code}`;
   const qrDataUrl = await QRCode.toDataURL(verifyUrl, { margin: 1, width: 120 });
   doc.addImage(qrDataUrl, "PNG", 168, 40, 28, 28);
 

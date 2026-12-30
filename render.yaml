@@ -1,0 +1,44 @@
+# ==============================================================================
+# HOSPEDAJE CABALLERITO - RENDER BLUEPRINT (IaC)
+# Logroño, Morona Santiago, Ecuador
+# ==============================================================================
+services:
+  - type: web
+    name: hospedaje-caballerito
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /api/health
+    buildCommand: npm ci --include=dev --legacy-peer-deps && npx prisma generate && npm run build
+    startCommand: npm run start:render
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://hhhesgncvvrugxosynja.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        value: sb_publishable_iHuzc9WRF3lXh7JqeSfMCg_9N04BeJ5
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: AUTH_URL
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: HOTEL_WHATSAPP_NUMBER
+        value: "+593961167612"
+      - key: HOTEL_TIMEZONE
+        value: America/Guayaquil
+      - key: AI_PROVIDER
+        value: local_fallback
+      - key: WHATSAPP_VERIFY_TOKEN
+        value: caballerito_whatsapp_verify_2026

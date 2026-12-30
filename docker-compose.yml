@@ -25,6 +25,7 @@ services:
     build: .
     container_name: caballerito_web
     restart: always
+    command: sh -c "npx prisma db push && npm run db:seed && npm run start"
     ports:
       - "3000:3000"
     env_file:

@@ -4,7 +4,7 @@ import QRCode from "qrcode";
 import { CheckCircle2, FileDown, MessageCircle, Receipt, ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getPublicHotelSettings } from "@/lib/settings";
-import { formatCurrency, formatDateEC, normalizeWhatsAppLink } from "@/lib/utils";
+import { formatCurrency, formatDateEC, getAppUrl, normalizeWhatsAppLink } from "@/lib/utils";
 import { BarraNavegacion } from "@/components/publico/barra-navegacion";
 import { PiePagina } from "@/components/publico/pie-pagina";
 import { traducirEstadoPago, traducirEstadoReserva, traducirProveedorPago } from "@/lib/estados-es";
@@ -35,7 +35,7 @@ export default async function ReservationConfirmationPage({
 
   if (!reservation) notFound();
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const appUrl = getAppUrl();
   const qrDataUrl = await QRCode.toDataURL(
     `${appUrl}/reservar/confirmacion/${reservation.code}`,
     { width: 180, margin: 1 }
