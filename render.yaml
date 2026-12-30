@@ -4,7 +4,7 @@
 # ==============================================================================
 services:
   - type: web
-    name: hospedaje-caballerito
+    name: sistema-reserva-hospedaje-hotel
     runtime: node
     plan: free
     region: oregon
@@ -27,9 +27,9 @@ services:
       - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
         value: sb_publishable_iHuzc9WRF3lXh7JqeSfMCg_9N04BeJ5
       - key: NEXT_PUBLIC_APP_URL
-        sync: false
+        value: https://sistema-reserva-hospedaje-hotel.onrender.com
       - key: AUTH_URL
-        sync: false
+        value: https://sistema-reserva-hospedaje-hotel.onrender.com
       - key: AUTH_SECRET
         generateValue: true
       - key: ENCRYPTION_KEY

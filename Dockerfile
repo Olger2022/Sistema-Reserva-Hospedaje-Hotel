@@ -9,6 +9,12 @@ RUN npm ci --legacy-peer-deps
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+ARG NEXT_PUBLIC_APP_URL="https://sistema-reserva-hospedaje-hotel.onrender.com"
+ARG NEXT_PUBLIC_SUPABASE_URL="https://hhhesgncvvrugxosynja.supabase.co"
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY="sb_publishable_iHuzc9WRF3lXh7JqeSfMCg_9N04BeJ5"
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
+ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
 ENV DATABASE_URL="postgresql://postgres:postgres@localhost:5432/hospedaje_caballerito?schema=public"
 ENV DIRECT_URL="postgresql://postgres:postgres@localhost:5432/hospedaje_caballerito?schema=public"
 ENV AUTH_SECRET="build-time-placeholder-secret-32-chars"

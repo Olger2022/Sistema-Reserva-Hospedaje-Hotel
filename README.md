@@ -87,7 +87,7 @@ docker compose --profile pgadmin up -d
 ./scripts/backup-db.sh
 ```
 
-- **Render (Produccion Principal)**: configurado mediante Blueprint IaC en [`render.yaml`](./render.yaml) (`runtime: node`, `region: oregon` junto a Supabase `us-west-2`, `NODE_VERSION=22.14.0`, `healthCheckPath: /api/health`, `start:render` en `0.0.0.0:$PORT`, auto-deploy en `main`), conectado a Supabase Pooler IPv4.
+- **Render (Produccion Principal)**: `https://sistema-reserva-hospedaje-hotel.onrender.com` — configurado con [`Dockerfile`](./Dockerfile) y Blueprint IaC en [`render.yaml`](./render.yaml) (`healthCheckPath: /api/health`, auto-deploy en `main`), conectado a Supabase Pooler IPv4 (`caballerito_render`).
 - **URL de ejecucion web (Docker)**: `http://localhost:3000`
 - **PostgreSQL 17 (Docker)**: contenedor `caballerito` (`--restart always`) → `postgresql://caballerito:caballerito@localhost:5433/reservas-caballerito?schema=public`
 - **pgAdmin 4**: `http://localhost:5050` (servidores registrados en grupo **Hospedaje Caballerito**: Docker Local `caballerito:5432` / BD `reservas-caballerito` y Supabase Cloud `db.hhhesgncvvrugxosynja.supabase.co:5432`; definicion versionada en [`pgadmin/servers.json`](./pgadmin/servers.json))
@@ -101,6 +101,7 @@ docker compose --profile pgadmin up -d
 Importa en Postman los archivos listos en la carpeta `postman/`:
 - [Coleccion API REST (`Hospedaje_Caballerito.postman_collection.json`)](./postman/Hospedaje_Caballerito.postman_collection.json)
 - [Entorno Local Docker (`Hospedaje_Caballerito.postman_environment.json`)](./postman/Hospedaje_Caballerito.postman_environment.json)
+- [Entorno Render Produccion (`Hospedaje_Caballerito_Render.postman_environment.json`)](./postman/Hospedaje_Caballerito_Render.postman_environment.json)
 
 ---
 
